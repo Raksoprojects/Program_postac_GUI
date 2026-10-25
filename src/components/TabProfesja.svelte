@@ -73,7 +73,10 @@
     }
     const r = store.advanceCareer(selProfession.trim(), selLevel);
     if (!r.ok) {
-      actionMsg = `Za mało PD na awans (koszt ${r.cost} PD).`;
+      actionMsg =
+        r.reason === "same"
+          ? "To obecna profesja i poziom (albo niższy) — wybierz wyższy poziom albo inną profesję. Do poprawki bez kosztu służy „Ustaw / popraw”."
+          : `Za mało PD na awans (koszt ${r.cost} PD).`;
       return;
     }
     actionMsg = `Awansowano do: ${selProfession} (poziom ${selLevel}). Koszt: ${r.cost} PD.`;
@@ -175,11 +178,11 @@
         <select bind:value={selProfession}>
           <option value="">— wybierz —</option>
           {#each professionsForClass as p (p)}
-            <option value={p}>{gameData.withSource(store.professionLabel(p), gameData.professionSource(p))}</option>
+            <option value={p} title={gameData.professionOrigin(p)}>{gameData.withSource(store.professionLabel(p), gameData.professionSource(p))}</option>
           {/each}
           {#each evilGroups as g (g.cls)}
             <optgroup label={`Profesje zła — ${g.cls}`}>
-              {#each g.names as p (p)}<option value={p}>{gameData.withSource(store.professionLabel(p), gameData.professionSource(p))}</option>{/each}
+              {#each g.names as p (p)}<option value={p} title={gameData.professionOrigin(p)}>{gameData.withSource(store.professionLabel(p), gameData.professionSource(p))}</option>{/each}
             </optgroup>
           {/each}
         </select>
@@ -210,6 +213,12 @@
         Profesje zła
       </label>
     </div>
+    {#if selProfession && gameData.getProfession(selProfession)}
+      <p class="origin text-dim">
+        <b>Źródło:</b> {gameData.professionSourceFull(selProfession)}
+        {#if gameData.professionOrigin(selProfession)} · <b>Wywodzi się z:</b> {gameData.professionOrigin(selProfession)}{/if}
+      </p>
+    {/if}
     <div class="ed-actions">
       <button class="ghost" onclick={onSetCareer}>Ustaw / popraw (bez kosztu)</button>
       <button class="primary" onclick={onAdvance}>Awansuj profesję (koszt PD)</button>
@@ -258,6 +267,10 @@
   {/if}
 
   {#if profSchema}
+    <p class="origin text-dim">
+      <b>Źródło:</b> {gameData.professionSourceFull(currentCareer) || "—"}
+      {#if gameData.professionOrigin(currentCareer)} · <b>Wywodzi się z:</b> {gameData.professionOrigin(currentCareer)}{/if}
+    </p>
     <div class="levels">
       {#each profSchema.levels as lvl (lvl.level)}
         <div class="lvl panel" class:current={lvl.level === currentLevel}>
@@ -417,6 +430,10 @@
     margin-left: var(--space-1);
   }
 
+  .origin {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
   .levels {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(calc(280px * var(--ui-scale)), 1fr));

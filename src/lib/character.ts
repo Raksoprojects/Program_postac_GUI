@@ -23,6 +23,8 @@ import type { PdfMapping, PdfSpellRow, PdfWritePayload } from "./pdfIo";
 import type { Artefact } from "./artefacts";
 import {
   LOCATIONS,
+  armourFromPdfRow,
+  weaponFromPdfRow,
   armourPoints,
   damageValue,
   locationsLabel,
@@ -425,6 +427,27 @@ export class DataManager {
     }
   }
 
+  /**
+   * Zatwierdza stan po przywroceniu autozapisu: niezatwierdzone wydatki do
+   * "wydanych", poziomy bazowe = biezace, pozycje bez znacznika "nowa".
+   */
+  finalizePending(pendingSpent: number): void {
+    if (pendingSpent > 0) this.experience.spent += pendingSpent;
+    for (const a of Object.values(this.attributes)) {
+      a.base_advanced = a.advanced;
+      a.is_new = false;
+    }
+    for (const s of Object.values(this.skills)) {
+      s.base_advanced = s.advanced;
+      s.is_new = false;
+    }
+    for (const t of Object.values(this.talents)) {
+      t.base_advances = t.advances;
+      t.is_new = false;
+    }
+    this.experience.total = this.experience.available + this.experience.spent;
+  }
+
   /** Wykupienia talentu Szczescie (podnosi maksimum Punktow Szczescia). */
   luckTalentAdvances(): number {
     const owned = gameData.findOwnedName(this.talents, "Szczęście");
@@ -807,6 +830,33 @@ export class DataManager {
 
   // ----- Import / eksport PDF -------------------------------------------
 
+  /**
+   * Nazwy umiejetnosci i talentow z karty w zapisie z bazy (wielkosc liter,
+   * polskie znaki): "odpornosc na magie" -> "Odporność na Magię". Klucze
+   * mapowania pol PDF przenoszone razem z nazwa (eksport pisze w ten sam wiersz).
+   */
+  private canonicalizePdfNames(): void {
+    const rename = <T>(
+      obj: Record<string, T>,
+      mapping: Record<string, unknown> | undefined,
+      canon: (n: string) => string
+    ): Record<string, T> => {
+      const out: Record<string, T> = {};
+      for (const [name, value] of Object.entries(obj)) {
+        const target = canon(name);
+        const key = target in out ? name : target;
+        out[key] = value;
+        if (mapping && key !== name && name in mapping) {
+          mapping[key] = mapping[name];
+          delete mapping[name];
+        }
+      }
+      return out;
+    };
+    this.skills = rename(this.skills, this.pdfMappingTyped?.skills, gameData.canonicalSkillName);
+    this.talents = rename(this.talents, this.pdfMappingTyped?.talents, gameData.canonicalTalentName);
+  }
+
   /** Wczytuje dane postaci z formularza PDF. Zwraca true przy sukcesie. */
   async loadFromPdf(bytes: Uint8Array): Promise<boolean> {
     try {
@@ -831,8 +881,9 @@ export class DataManager {
       this.spells = {};
       this.miracles = {};
       this.magicItems = [];
-      this.weapons = [];
-      this.armour = [];
+      this.weapons = (payload.weapons ?? []).map(weaponFromPdfRow);
+      this.armour = (payload.armour ?? []).map(armourFromPdfRow);
+      this.canonicalizePdfNames();
       this.enrichTalents();
       this.loadProfession(payload.profession_info);
       this.recompute();
@@ -955,7 +1006,7 @@ export class DataManager {
    * Eksportuje postac do PDF. Dla postaci wczytanej z PDF uzywa jej jako wzorca;
    * w przeciwnym razie wymaga przekazania bajtow pustego szablonu karty.
    */
-  async exportToPdf(emptyTemplateBytes?: Uint8Array): Promise<Uint8Array> {
+  async exportToPdf(emptyTemplateBytes?: Uint8Array, pendingSpent = 0): Promise<Uint8Array> {
     const { extractPdfCharacterData, writePdfCharacterData } = await import(
       "./pdfIo"
     );
@@ -975,7 +1026,13 @@ export class DataManager {
       sourceBytes = emptyTemplateBytes;
       mapping = (await extractPdfCharacterData(emptyTemplateBytes)).pdf_mapping;
     }
-    return writePdfCharacterData(sourceBytes, this.pdfWritePayload(), mapping);
+    const payload = this.pdfWritePayload();
+    // Niezatwierdzone zakupy: "dostepne" juz pomniejszone - koszt liczymy do "wydanych".
+    if (pendingSpent) {
+      const spent = this.experience.spent + pendingSpent;
+      payload.experience = { ...payload.experience, spent, total: this.experience.available + spent };
+    }
+    return writePdfCharacterData(sourceBytes, payload, mapping);
   }
 
   // ----- Serializacja JSON ----------------------------------------------

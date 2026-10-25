@@ -61,6 +61,7 @@ let prayersData: PrayersData = { deities: {}, blessings: [], miracles: [] };
 let namesData: NamesData = {};
 let titlesData: ProfessionTitlesData = { professions: {}, titles: {} };
 let weaponsData: WeaponsData = { melee: {}, ranged: {}, armour: {}, qualities: {} };
+let originsData: Record<string, string> = {};
 
 // Dane surowe (z wariantami) + nakladka domowa z pliku + aktywny wariant.
 let rawProfessions: ProfessionsData | null = null;
@@ -83,6 +84,7 @@ export function setGameData(data: {
   names?: NamesData;
   professionTitles?: ProfessionTitlesData;
   weapons?: WeaponsData;
+  professionOrigins?: Record<string, string>;
   ruleset?: Ruleset;
 }): void {
   rawProfessions = data.professions;
@@ -98,6 +100,7 @@ export function setGameData(data: {
   namesData = data.names ?? {};
   titlesData = data.professionTitles ?? { professions: {}, titles: {} };
   weaponsData = data.weapons ?? { melee: {}, ranged: {}, armour: {}, qualities: {} };
+  originsData = data.professionOrigins ?? {};
   activeRuleset = data.ruleset ?? "core";
   applyRuleset();
 }
@@ -113,7 +116,7 @@ export async function loadGameData(
   ruleset: Ruleset = "core"
 ): Promise<void> {
   const prefix = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
-  const [p, c, t, s, r, dom, org, mods, sp, pr, nm, ti, wp] = await Promise.all([
+  const [p, c, t, s, r, dom, org, mods, sp, pr, nm, ti, wp, po] = await Promise.all([
     fetch(`${prefix}data/professions.json`).then((r) => r.json() as Promise<ProfessionsData>),
     fetch(`${prefix}data/classes.json`).then((r) => r.json() as Promise<ClassesData>),
     fetch(`${prefix}data/talents.json`).then((r) => r.json() as Promise<TalentsData>),
@@ -133,7 +136,9 @@ export async function loadGameData(
     // Formy meskie/zenskie nazw profesji i tytulow poziomow - opcjonalne.
     fetchOptionalJson<ProfessionTitlesData>(`${prefix}data/profession_titles.json`),
     // Bron i pancerz (katalog) - opcjonalne.
-    fetchOptionalJson<WeaponsData>(`${prefix}data/weapons.json`)
+    fetchOptionalJson<WeaponsData>(`${prefix}data/weapons.json`),
+    // Pochodzenie profesji spoza podstawki - opcjonalne.
+    fetchOptionalJson<{ origins: Record<string, string> }>(`${prefix}data/profession_origins.json`)
   ]);
   rawProfessions = p;
   rawTalents = t;
@@ -148,6 +153,7 @@ export async function loadGameData(
   namesData = nm ?? {};
   titlesData = ti ?? { professions: {}, titles: {} };
   weaponsData = wp ?? { melee: {}, ranged: {}, armour: {}, qualities: {} };
+  originsData = po?.origins ?? {};
   activeRuleset = ruleset;
   applyRuleset();
 }
@@ -231,6 +237,18 @@ export function clampProfessionLevel(name: string, level: number): number {
   return Math.max(lv[0], Math.min(lv[lv.length - 1], n));
 }
 
+/** Skad wywodzi sie profesja (profession_origins.json), np. "Czarodziej Kolegium Płomienia...". */
+export function professionOrigin(name: string): string {
+  return originsData[name] ?? "";
+}
+
+/** Zrodlo profesji ze strona, np. "Wiatry Magii, s. 128". */
+export function professionSourceFull(name: string): string {
+  const p = getProfession(name);
+  if (!p?.source) return "";
+  return p.page ? `${p.source}, s. ${p.page}` : p.source;
+}
+
 /** Zrodlo profesji (pole source). */
 export function professionSource(name: string): string {
   return getProfession(name)?.source ?? "";
@@ -309,6 +327,7 @@ function domoweByNormalized(name: string): Profession | undefined {
  */
 function applyRuleset(): void {
   specCache = null;
+  canonCache = null;
   if (rawTalents) {
     const out: TalentsData = {};
     for (const [name, base] of Object.entries(rawTalents)) {
@@ -403,8 +422,16 @@ export function resolveProfessionName(name: string): string | undefined {
   for (const [key, forms] of Object.entries(titlesData.professions)) {
     if (key in profs && forms.some((f) => normalize(f) === target)) return key;
   }
+  // Dawne nazwy z bledem w danych (starsze pliki postaci).
+  const alias = PROFESSION_ALIASES[target];
+  if (alias && alias in profs) return alias;
   return undefined;
 }
+
+/** Dawna nazwa (po normalize) -> obecna nazwa profesji. */
+const PROFESSION_ALIASES: Record<string, string> = {
+  lucznicza: "Łuczniczka"
+};
 
 /** Nazwa profesji w formie dla plci (K = zenska); bez danych - nazwa z bazy. */
 export function professionDisplayName(profession: string, sex?: Sex | ""): string {
@@ -426,7 +453,11 @@ export function getClass(name: string): GameClass | undefined {
 }
 
 export function getTalent(name: string): Talent | undefined {
-  return requireTalents()[name];
+  const all = requireTalents();
+  if (name in all) return all[name];
+  // Wpis z literowka w wielkosci liter / bez polskich znakow.
+  const key = canonMaps().talents.get(normalize(name));
+  return key ? all[key] : undefined;
 }
 
 /**
@@ -545,7 +576,11 @@ export function specializedVariants(base: string): string[] {
 
 /** Pelna definicja umiejetnosci kanonicznej wg nazwy (dokladne dopasowanie). */
 export function getSkillDef(name: string): SkillDef | undefined {
-  return (skills ?? []).find((s) => s.name === name);
+  const list = skills ?? [];
+  const exact = list.find((s) => s.name === name);
+  if (exact) return exact;
+  const key = canonMaps().skills.get(normalize(name));
+  return key ? list.find((s) => s.name === key) : undefined;
 }
 
 /**
@@ -556,9 +591,9 @@ export function skillBaseAttr(name: string): string | undefined {
   const exact = getSkillDef(name);
   if (exact) return exact.attr;
   const paren = name.indexOf("(");
-  const base = (paren > 0 ? name.slice(0, paren) : name).trim();
+  const base = normalize(paren > 0 ? name.slice(0, paren) : name);
   const grouped = (skills ?? []).find(
-    (s) => s.grouped && s.name.slice(0, s.name.indexOf("(")).trim() === base
+    (s) => s.grouped && normalize(s.name.slice(0, s.name.indexOf("("))) === base
   );
   return grouped?.attr;
 }
@@ -808,7 +843,74 @@ export function talentMax(
 /** Normalizuje tekst do porownan: male litery, bez nadmiarowych spacji. */
 export function normalize(text: string | null | undefined): string {
   if (!text) return "";
-  return String(text).trim().toLowerCase().split(/\s+/).join(" ");
+  // Porownania odporne na wielkosc liter, brak polskich znakow ("Odpornosc")
+  // i spacje przy nawiasach ("Magia Tajemna(Ognia)").
+  return String(text)
+    .trim()
+    .toLowerCase()
+    .replace(/ł/g, "l")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/\s*\(\s*/g, " (")
+    .replace(/\s*\)/g, ")")
+    .split(/\s+/)
+    .join(" ")
+    .trim();
+}
+
+/** Mapy znormalizowana nazwa -> nazwa z bazy (talenty, umiejetnosci). */
+let canonCache: { talents: Map<string, string>; skills: Map<string, string> } | null = null;
+
+function canonMaps(): { talents: Map<string, string>; skills: Map<string, string> } {
+  if (!canonCache) {
+    canonCache = {
+      talents: new Map(Object.keys(talents ?? {}).map((k) => [normalize(k), k])),
+      skills: new Map((skills ?? []).map((s) => [normalize(s.name), s.name]))
+    };
+  }
+  return canonCache;
+}
+
+/** Specjalizacja z wielka litera; znana z danych - w zapisie z danych (polskie znaki). */
+function canonicalSpec(base: string, spec: string): string {
+  const hit = specializationSuggestions(base).find((s) => normalize(s) === normalize(spec));
+  if (hit) return hit;
+  const t = spec.trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/**
+ * Nazwa talentu w zapisie z bazy ("magia tajemna (ognia)" -> "Magia Tajemna (Ognia)",
+ * "Odpornosc na Magie" -> "Odporność na Magię"); nieznany - bez zmian.
+ */
+export function canonicalTalentName(name: string): string {
+  const raw = String(name ?? "").trim();
+  if (!raw) return raw;
+  const maps = canonMaps();
+  const exact = maps.talents.get(normalize(raw));
+  if (exact) return exact;
+  const info = parseSpecialization(raw);
+  if (info.base && info.inner !== null) {
+    const baseKey = [...maps.talents.entries()].find(([k]) => k.split(" (")[0] === normalize(info.base))?.[1];
+    if (baseKey) return buildSpecializedName(baseKey.split(" (")[0], canonicalSpec(baseKey.split(" (")[0], info.inner));
+  }
+  return raw;
+}
+
+/** Nazwa umiejetnosci w zapisie z bazy (takze grupowej ze specjalizacja); nieznana - bez zmian. */
+export function canonicalSkillName(name: string): string {
+  const raw = String(name ?? "").trim();
+  if (!raw) return raw;
+  const maps = canonMaps();
+  const exact = maps.skills.get(normalize(raw));
+  if (exact && !exact.includes("(")) return exact;
+  const info = parseSpecialization(raw);
+  const baseKey = maps.skills.get(`${normalize(info.base || raw)} (...)`);
+  if (baseKey && info.inner) {
+    const base = baseKey.split(" (")[0];
+    return buildSpecializedName(base, canonicalSpec(base, info.inner));
+  }
+  return exact ?? raw;
 }
 
 /** Mapa pelnych nazw cech (jak w professions.json) na kody uzywane w GUI. */
@@ -843,8 +945,13 @@ export function characteristicToCode(name: string): string {
   if (!name) return "";
   const raw = String(name).trim();
   if (CHARACTERISTIC_CODES.has(raw)) return raw;
-  return CHARACTERISTIC_NAME_TO_CODE[normalize(raw)] ?? "";
+  return CHARACTERISTIC_CODE_BY_NORM.get(normalize(raw)) ?? "";
 }
+
+/** CHARACTERISTIC_NAME_TO_CODE po normalize() (bez polskich znakow). */
+const CHARACTERISTIC_CODE_BY_NORM = new Map(
+  Object.entries(CHARACTERISTIC_NAME_TO_CODE).map(([k, v]) => [normalize(k), v])
+);
 
 /** Zwraca mape {poziom: tytul} dla danej profesji. */
 export function professionLevelTitles(professionName: string): Record<number, string> {

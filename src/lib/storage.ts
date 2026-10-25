@@ -15,6 +15,8 @@ export interface AutosaveSnapshot {
   history: unknown;
   overrideSkills: string[];
   overrideTalents: string[];
+  /** PD wydane na niezatwierdzone zmiany w chwili zapisu. */
+  pendingSpent?: number;
 }
 
 /** Globalne ustawienia aplikacji (niezalezne od postaci). */

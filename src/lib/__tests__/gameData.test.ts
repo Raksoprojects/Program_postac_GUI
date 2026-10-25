@@ -82,7 +82,10 @@ describe("gameData: pomocnicze", () => {
   });
 
   it("normalize sprowadza do malych liter bez nadmiarowych spacji", () => {
-    expect(normalize("  Walka   Wręcz ")).toBe("walka wręcz");
+    expect(normalize("  Walka   Wręcz ")).toBe("walka wrecz");
+    // Bez polskich znakow i z roznymi spacjami przy nawiasach - ten sam klucz.
+    expect(normalize("Odpornosc na Magie")).toBe(normalize("Odporność na Magię"));
+    expect(normalize("Magia Tajemna(Ognia)")).toBe(normalize("magia tajemna ( ognia )"));
     expect(normalize(null)).toBe("");
   });
 

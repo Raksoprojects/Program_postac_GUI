@@ -37,7 +37,8 @@
     if (picker === "armour") {
       return Object.entries(catalog.armour).map(([name, a]) => ({
         name, kind: "armour" as const, group: a.type,
-        info: `PP ${a.ap} · ${a.locations.join(", ")}${a.qualities.length ? ` · ${a.qualities.join(", ")}` : ""}`
+        info: `PP ${a.ap} · ${a.locations.join(", ")}${a.qualities.length ? ` · ${a.qualities.join(", ")}` : ""}${
+          a.enc ? ` · Obc. ${a.enc}` : ""}${a.price ? ` · ${a.price}` : ""}`
       }));
     }
     if (picker !== "weapon") return [];
@@ -45,7 +46,8 @@
       Object.entries(catalog[kind]).map(([name, w]) => ({
         name, kind, group: w.group,
         info: `${damageLabel(w)} · ${kind === "ranged" ? (w.range ? `${w.range} m` : "") : (w.reach ?? "")}${
-          w.qualities.length || w.flaws.length ? ` · ${[...w.qualities, ...w.flaws].join(", ")}` : ""}`
+          w.qualities.length || w.flaws.length ? ` · ${[...w.qualities, ...w.flaws].join(", ")}` : ""}${
+          w.enc ? ` · Obc. ${w.enc}` : ""}${w.price ? ` · ${w.price}` : ""}`
       }));
     return [...list("melee"), ...list("ranged")];
   });
@@ -143,11 +145,12 @@
               <tr>
                 <td><b>{w.name}</b>{#if w.note}<div class="text-dim small">{w.note}</div>{/if}</td>
                 <td>{w.kind === "ranged" ? "Zasięgowa" : "Biała"} ({w.group})</td>
-                <td title={t.skill}>
-                  <b>{t.value}</b>
-                  {#if !t.trained}<div class="val-warning small" title="Bez umiejętności: test samą cechą, bez Zalet broni (Wady działają)">bez umiej.</div>{/if}
+                <td title={t.note || t.skill}>
+                  {#if t.canUse}<b>{t.value}</b>{:else}<b class="val-danger">—</b>{/if}
+                  {#if !t.canUse}<div class="val-danger small">brak umiej.</div>
+                  {:else if !t.trained}<div class="val-warning small">bez Zalet</div>{/if}
                 </td>
-                <td title={damageLabel(w)}>+{damageValue(w, st.sb)} <span class="text-dim small">({damageLabel(w)})</span></td>
+                <td title={damageLabel(w)}>+{damageValue(w, st.sb)}{#if w.sb} <span class="text-dim small">({damageLabel(w)})</span>{/if}</td>
                 <td>{w.reach}</td>
                 <td>
                   {#each w.qualities as q (q)}<span class="chip success" title={describe(q)}>{q}</span>{/each}

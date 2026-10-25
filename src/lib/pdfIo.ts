@@ -250,6 +250,9 @@ export interface PdfExtractResult {
   stats: CharacterStats;
   profession_info: PdfProfessionInfo;
   pdf_mapping: PdfMapping;
+  /** Bron i pancerz ze strony 2 karty. */
+  weapons?: PdfRawWeapon[];
+  armour?: PdfRawArmour[];
 }
 
 // ---------------------------------------------------------------------------
@@ -468,8 +471,67 @@ export async function extractPdfCharacterData(
     experience,
     stats,
     profession_info: professionInfo,
-    pdf_mapping: pdfMapping
+    pdf_mapping: pdfMapping,
+    ...readEquipmentRows(index)
   };
+}
+
+/** Wiersz broni z karty PDF (surowy tekst pol). */
+export interface PdfRawWeapon {
+  name: string;
+  group: string;
+  enc: string;
+  reach: string;
+  damage: string;
+  qualities: string;
+  carried: boolean;
+}
+
+/** Wiersz pancerza z karty PDF (surowy tekst pol). */
+export interface PdfRawArmour {
+  name: string;
+  locations: string;
+  enc: string;
+  ap: string;
+  qualities: string;
+  worn: boolean;
+}
+
+/** Bron (strona 2, wiersze 1-7) i pancerz (wiersze 1-6) z karty. */
+function readEquipmentRows(index: FieldIndex): { weapons: PdfRawWeapon[]; armour: PdfRawArmour[] } {
+  const rv = (name: string) => readFieldValue(index, normalizePdfFieldName(name));
+  const weapons: PdfRawWeapon[] = [];
+  for (let i = 1; i <= 7; i++) {
+    const name = rv(`NazwaBroń${i}`);
+    if (!name) continue;
+    weapons.push({
+      name,
+      group: rv(`KategoriaRow${i}`),
+      enc: rv(`ObcBrońRow${i}`) || rv(`ObcBroń${i}`),
+      reach: rv(`DługZas${i}`),
+      damage: rv(`ObrażBroni${i}`),
+      qualities: rv(`CechyBroni${i}`),
+      carried: rv(`PrzySobieBroń${i}`) === "Tak"
+    });
+  }
+  // Zaden checkbox "przy sobie" nie zaznaczony (karta wypelniana recznie) - cala bron przy sobie.
+  if (!weapons.some((w) => w.carried)) for (const w of weapons) w.carried = true;
+  const armour: PdfRawArmour[] = [];
+  for (let i = 1; i <= 6; i++) {
+    const name = rv(`NazwaRow${i}`);
+    if (!name) continue;
+    armour.push({
+      name,
+      locations: rv(`LokacjaRow${i}`),
+      enc: rv(`ObcPancBaza${i}`) || rv(`ObcPancerz${i}`),
+      ap: rv(`PPRow${i}`),
+      qualities: rv(`CechyRow${i}`),
+      worn: rv(`NaSobiePanc${i}`) === "Tak"
+    });
+  }
+  // Brak zaznaczen "na sobie" (karta wypelniana recznie) - caly pancerz zalozony.
+  if (!armour.some((a) => a.worn)) for (const a of armour) a.worn = true;
+  return { weapons, armour };
 }
 
 // ---------------------------------------------------------------------------

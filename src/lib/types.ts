@@ -689,6 +689,8 @@ export interface WeaponDef {
   note?: string;
   enc?: string;
   availability?: string;
+  /** Cena wg podrecznika, np. "1 ZK", "16 s". */
+  price?: string;
   /** Wartosc Tarczy (PP do obrony). */
   shield?: number;
   source?: string;
@@ -702,6 +704,10 @@ export interface ArmourDef {
   ap: number;
   qualities: string[];
   penalty?: string;
+  /** Obciazenie, cena i dostepnosc wg podrecznika. */
+  enc?: string;
+  price?: string;
+  availability?: string;
 }
 
 export interface WeaponsData {

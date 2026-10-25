@@ -30,7 +30,8 @@ import {
 import { parseSpecialization, buildSpecializedName } from "./specialization";
 import { modifierEffectLabels } from "./modifiers";
 import type { Artefact } from "./artefacts";
-import { weaponSkill } from "./equipment";
+import { weaponTestFor, type WeaponTest } from "./equipment";
+import { advanceCareer as advanceCareerPending } from "./career";
 import {
   grantedBlessings,
   magicProfile,
@@ -356,7 +357,9 @@ class CharacterStore {
       character: this.dm.toDict(),
       history: this.history,
       overrideSkills: [...this.overrideSkills],
-      overrideTalents: [...this.overrideTalents]
+      overrideTalents: [...this.overrideTalents],
+      // Niezatwierdzone wydatki: po odswiezeniu zaliczane do "wydanych".
+      pendingSpent: this.engine.spent
     });
   }
 
@@ -370,6 +373,9 @@ class CharacterStore {
         : [];
       this.overrideSkills = new Set(snap.overrideSkills ?? []);
       this.overrideTalents = new Set(snap.overrideTalents ?? []);
+      // Zmiany niezatwierdzone przed odswiezeniem nie da sie cofnac (pending nie jest
+      // zapisywany) - zatwierdzamy je: PD do "wydanych", pozycje bez znacznika "nowa".
+      this.dm.finalizePending(Number(snap.pendingSpent) || 0);
       this.engine.reset();
     } catch (e) {
       console.warn("Przywrocenie autozapisu nieudane:", e);
@@ -988,14 +994,16 @@ class CharacterStore {
     this.touch();
   }
 
-  /** Wartosc testu ataku bronia: umiejetnosc albo sama cecha (bez umiejetnosci). */
-  weaponTest(w: CharWeapon): { skill: string; value: number; trained: boolean } {
+  /**
+   * Test ataku bronia wg podrecznika (s. 297): umiejetnosc z grupy broni.
+   * Bron biala bez specjalizacji - sama WW, bez Zalet (korbacze: + Wada
+   * Niebezpieczna). Zasiegowa bez specjalizacji - nie mozna strzelac; wyjatki:
+   * Eksperymentalna z Broni Zasiegowej (Prochowej) bez Zalet, Prochowa
+   * z Broni Zasiegowej (Eksperymentalnej) bez kary.
+   */
+  weaponTest(w: CharWeapon): WeaponTest {
     void this.tick;
-    const skill = weaponSkill(w);
-    const owned = gameData.findOwnedName(this.dm.skills, skill);
-    if (owned) return { skill: owned, value: this.dm.skills[owned].current, trained: true };
-    const attr = w.kind === "ranged" ? "US" : "WW";
-    return { skill, value: this.dm.attributes[attr]?.current ?? 0, trained: false };
+    return weaponTestFor(this.dm, w);
   }
 
   /** Bonus z Sily i z Wytrzymalosci (biezace). */
@@ -1101,7 +1109,10 @@ class CharacterStore {
     return r.ok;
   }
 
-  addSkill(name: string, attribute: string, advanced = 0): boolean {
+  addSkill(rawName: string, attribute: string, advanced = 0): boolean {
+    // Zapis z bazy ("wiedza (medycyna)" -> "Wiedza (Medycyna)"); bez duplikatow innej pisowni.
+    const name = gameData.canonicalSkillName(rawName);
+    if (gameData.findOwnedName(this.dm.skills, name)) return false;
     const ok = this.engine.addNewSkill(name, attribute, this.attributeValue(attribute), 0);
     if (ok) {
       if (advanced > 0) this.engine.increaseSkill(name, advanced);
@@ -1150,9 +1161,11 @@ class CharacterStore {
     return r.ok;
   }
 
-  addTalentFromList(name: string): boolean {
+  addTalentFromList(rawName: string): boolean {
     // Dla talentu ze specjalizacją, np. "Wyczulony Zmysł (Wzrok)", opis/limit
     // pobieramy z wpisu bazowego "Wyczulony Zmysł", zachowując pełną nazwę (pkt 21).
+    const name = gameData.canonicalTalentName(rawName);
+    if (gameData.findOwnedName(this.dm.talents, name)) return false;
     const db = gameData.findTalentDef(name);
     const ok = this.engine.addNewTalent(
       name,
@@ -1175,7 +1188,8 @@ class CharacterStore {
    * Dodaje talent +cecha (pkt 22) ze stalym bonusem do wybranej cechy.
    * Wartosc (np. +5 albo wynik rzutu 1k10) jest wybierana raz i zapisana.
    */
-  addCharacteristicTalent(name: string, code: string, value: number): boolean {
+  addCharacteristicTalent(rawName: string, code: string, value: number): boolean {
+    const name = gameData.canonicalTalentName(rawName);
     const db =
       gameData.findTalentDef(name);
     const ok = this.engine.addNewTalent(
@@ -1202,6 +1216,10 @@ class CharacterStore {
     description: string,
     maxInfo: TalentMax | null
   ): boolean {
+    // Talent z bazy wpisany recznie (literowka w wielkosci liter / bez polskich znakow).
+    if (gameData.getTalent(name) || gameData.canonicalTalentName(name) !== name.trim()) {
+      return this.addTalentFromList(name);
+    }
     const ok = this.engine.addNewTalent(name, description, maxInfo, null, "własny", true);
     if (ok) {
       this.addHistory("Dodano talent", `${name} (własny)`);
@@ -1284,21 +1302,13 @@ class CharacterStore {
   }
 
   advanceCareer(profession: string, level: number): { ok: boolean; cost: number; reason?: string } {
-    const completion = this.dm.currentCareerCompletion();
-    const sameClass =
-      gameData.classOfCareer(profession) === this.dm.characterClass &&
-      this.dm.characterClass !== "";
-    const cost = gameData.careerTransitionCost(completion.completed, sameClass);
-    if (this.dm.experience.available < cost) {
-      return { ok: false, cost, reason: "insufficient" };
-    }
-    this.dm.experience.available -= cost;
-    this.dm.experience.spent += cost;
-    this.dm.advanceToCareer(profession, level);
+    // Zmiana oczekujaca: "Cofnij zmiany" przywraca profesje i zwraca PD.
+    const r = advanceCareerPending(this.dm, this.engine, profession, level);
+    if (!r.ok) return r;
     this.clearDevelopableOverrides();
-    this.addHistory("Awans profesji", `${profession} (poziom ${level}) — koszt ${cost} PD`);
+    this.addHistory("Awans profesji", `${r.target} (poziom ${level}) — koszt ${r.cost} PD`);
     this.touch();
-    return { ok: true, cost };
+    return r;
   }
 
   removeCareerStep(index: number): void {
@@ -1445,7 +1455,15 @@ class CharacterStore {
 
   /** Pobiera biezaca postac jako plik JSON. */
   saveJson(): void {
-    const json = this.dm.toJson();
+    // Plik zapisany z niezatwierdzonymi zmianami: zakupy liczone jako wydane PD
+    // (po wczytaniu nie da sie ich cofnac, a "dostepne" byly juz pomniejszone).
+    let json = this.dm.toJson();
+    if (this.engine.spent) {
+      const copy = new DataManager();
+      copy.fromDict(this.dm.toDict());
+      copy.finalizePending(this.engine.spent);
+      json = copy.toJson();
+    }
     downloadBlob(
       safeFileName(this.dm.characterName, "json"),
       json,
@@ -1478,7 +1496,7 @@ class CharacterStore {
       }
       template = new Uint8Array(await resp.arrayBuffer());
     }
-    const out = await this.dm.exportToPdf(template);
+    const out = await this.dm.exportToPdf(template, this.engine.spent);
     downloadBlob(safeFileName(this.dm.characterName, "pdf"), out, "application/pdf");
     this.addHistory("Wyeksportowano postać do PDF", this.dm.characterName);
   }

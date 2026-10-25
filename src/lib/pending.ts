@@ -22,6 +22,18 @@ export interface PendingChanges {
   new_spells: Set<string>;
   new_miracles: Set<string>;
   experience_delta: number;
+  /** Awanse profesji w tej sesji (koszt w PD i opisy do podsumowania). */
+  career_advances: { text: string; cost: number }[];
+  /** Stan kariery sprzed pierwszego awansu - przywracany przy cofnieciu. */
+  career_snapshot: CareerSnapshot | null;
+}
+
+/** Stan kariery postaci do cofniecia awansu. */
+export interface CareerSnapshot {
+  careerPath: DataManager["careerPath"];
+  currentCareer: string;
+  currentCareerLevel: number;
+  characterClass: string;
 }
 
 /** Tryb kosztu: rozwoj spoza profesji (x2) i ewentualna zgoda MG (znosi x2). */
@@ -61,7 +73,9 @@ export function createEmptyPending(): PendingChanges {
     new_talents: new Set<string>(),
     new_spells: new Set<string>(),
     new_miracles: new Set<string>(),
-    experience_delta: 0
+    experience_delta: 0,
+    career_advances: [],
+    career_snapshot: null
   };
 }
 
@@ -75,7 +89,8 @@ export function hasPending(p: PendingChanges): boolean {
     p.new_talents.size > 0 ||
     p.new_spells.size > 0 ||
     p.new_miracles.size > 0 ||
-    p.experience_delta !== 0
+    p.experience_delta !== 0 ||
+    p.career_advances.length > 0
   );
 }
 
@@ -90,6 +105,7 @@ export function pendingCount(p: PendingChanges): number {
   count += p.new_spells.size;
   count += p.new_miracles.size;
   if (p.experience_delta) count += 1;
+  count += p.career_advances.length;
   return count;
 }
 
@@ -374,6 +390,30 @@ export class PendingEngine {
 
   // ----- Doswiadczenie ---------------------------------------------------
 
+  /** PD odjete od dostepnych w tej sesji (zakupy i awanse, minus zwroty). */
+  get spent(): number {
+    return this.spentDelta;
+  }
+
+  /**
+   * Awans profesji jako zmiana oczekujaca: odejmuje koszt, zapamietuje stan
+   * kariery sprzed pierwszego awansu (cofniecie go przywraca) i wykonuje awans.
+   */
+  advanceCareer(cost: number, text: string, apply: () => void): void {
+    if (!this.pending.career_snapshot) {
+      this.pending.career_snapshot = {
+        careerPath: this.dm.careerPath.map((s) => ({ ...s })),
+        currentCareer: this.dm.currentCareer,
+        currentCareerLevel: this.dm.currentCareerLevel,
+        characterClass: this.dm.characterClass
+      };
+    }
+    this.dm.experience.available -= cost;
+    this.spentDelta += cost;
+    this.pending.career_advances.push({ text, cost });
+    apply();
+  }
+
   /** Zmienia dostepne PD o delte (np. nagroda od MG). Sledzone jako pending. */
   changeExperience(delta: number): void {
     this.dm.experience.available += delta;
@@ -458,6 +498,10 @@ export class PendingEngine {
       totalCost += cost;
       details.push({ text: `Cud ${name}`, cost });
     }
+    for (const adv of this.pending.career_advances) {
+      totalCost += adv.cost;
+      details.push(adv);
+    }
 
     return { totalCost, details };
   }
@@ -536,6 +580,14 @@ export class PendingEngine {
     }
     for (const name of this.pending.new_spells) delete this.dm.spells[name];
     for (const name of this.pending.new_miracles) delete this.dm.miracles[name];
+    // Awanse profesji: przywrocenie kariery sprzed pierwszego awansu.
+    const snap = this.pending.career_snapshot;
+    if (snap) {
+      this.dm.careerPath = snap.careerPath.map((s) => ({ ...s }));
+      this.dm.currentCareer = snap.currentCareer;
+      this.dm.currentCareerLevel = snap.currentCareerLevel;
+      this.dm.characterClass = snap.characterClass;
+    }
 
     this.dm.experience.available += totalRefund;
     this.dm.experience.available -= this.pending.experience_delta;

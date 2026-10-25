@@ -879,12 +879,15 @@
 {/if}
 
 {#if charBonusQueue.length > 0 && charBonusIndex < charBonusQueue.length}
-  <CharacteristicBonusModal
-    talentName={charBonusQueue[charBonusIndex].name}
-    charCode={charBonusQueue[charBonusIndex].code}
-    onConfirm={onCharBonusConfirm}
-    onClose={onCharBonusClose}
-  />
+  <!-- {#key}: nowy modal dla kazdego talentu (inaczej rzut 1k10 przechodzil na nastepny talent). -->
+  {#key charBonusIndex}
+    <CharacteristicBonusModal
+      talentName={charBonusQueue[charBonusIndex].name}
+      charCode={charBonusQueue[charBonusIndex].code}
+      onConfirm={onCharBonusConfirm}
+      onClose={onCharBonusClose}
+    />
+  {/key}
 {/if}
 
 <style>

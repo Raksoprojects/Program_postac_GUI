@@ -75,6 +75,7 @@ npm test         # testy jednostkowe (Vitest)
 | `creation.ts` | Tworzenie postaci: rzuty kośćmi (k100, 2k10), losowanie rasy, wyliczanie Żywotności i ruchu. Funkcje czyste (przyjmują generator losowy → testowalne). | Przy zmianie zasad tworzenia postaci. |
 | `magic.ts` | Zaklęcia i modlitwy: profil z talentów (Magia Prosta/Tajemna/Chaosu, Błogosławieństwo, Inwokacja), dostępność i wykluczenia, koszty wg podstawki (Prosta: BSW darmowych, potem 50 PD × krotność BSW; Tajemna: 100 PD × krotność BInt; cuda: 100 PD × liczba znanych). Funkcje czyste. | Przy zmianie zasad nauki zaklęć/cudów. |
 | `artefacts.ts` | Generator przedmiotów magicznych (przeniesiony z Generatora BN): tabele k100 z *Treasure & Artefacts*, Zalety/Wady, klątwy, runy krasnoludzkie i Klausera, Broń Chaosu/demoniczna, przedmioty z podręczników. `rollArtefact`, `categoryList`, `categoryChoices`, `artefactToText`. | Przy zmianie zasad losowania przedmiotów. |
+| `career.ts` | Awans profesji jako zmiana oczekująca („Cofnij zmiany” przywraca profesję i PD); blokada awansu na tę samą profesję i poziom. | Przy zmianie zasad awansu. |
 | `equipment.ts` | Broń i pancerz: kopia pozycji z katalogu, Obrażenia (+BS), umiejętność ataku, PP na lokacjach, Tarcza, suma Obciążenia. Funkcje czyste. | Przy zmianie zasad broni/pancerza. |
 | `dice.ts` | Kości i losowanie z wstrzykiwanym RNG (`seedRng` do testów). | Rzadko. |
 | `modifiers.ts` | Modyfikatory postaci (mutacje, wampiryzm, Dary Chaosu/Krwi, własne): rzuty kośćmi z katalogu, tworzenie modyfikatora, sumowanie zmian cech/umiejętności/Żywotności. Funkcje czyste. | Przy zmianie zasad działania modyfikatorów. |
@@ -133,7 +134,8 @@ test.
 | `data/spells.json` | Zaklęcia (594) w 32 tradycjach z metadanymi (`group`: petty/arcane/chaos, `aliases` = nazwy w talentach). Z bazy Generatora BN + Necromancer Career (przekład). |
 | `data/prayers.json` | Błogosławieństwa (19), przydział 6 na bóstwo, cuda (131): podstawka, Zwinne Stopy Lekkie Palce (aspekty Ranalda, Taal), Warriors of Salvation (przekład). |
 | `data/modifiers.json` | Katalog modyfikatorów: mutacje (podręcznik i Mutant's Handbook), Dary Chaosu, przemiana w wampira (tylko zasady domowe), Dary Krwi, Słabości, profile bohatera. Generowany skryptem `tools/import_modifiers.mjs` z danych `Generator_NPC`, potem można edytować ręcznie. |
-| `data/weapons.json` | Katalog broni (białej 58, zasięgowej 37), pancerzy (14) i opisów Zalet/Wad. Kopia z `Generator_NPC`. |
+| `data/weapons.json` | Katalog broni (białej 58, zasięgowej 37), pancerzy (14) i opisów Zalet/Wad. Kopia z `Generator_NPC` uzupełniona skryptem `tools/weapons_core.mjs` danymi z podręcznika podstawowego (ceny, Obciążenie pancerzy, poprawione Obrażenia) — po ponownym skopiowaniu uruchomić skrypt. |
+| `data/profession_origins.json` | Skąd wywodzi się profesja spoza podstawki (np. Piromanta — Czarodziej Kolegium Płomienia). Pokazywane w zakładce Profesja obok źródła. |
 | `data/profession_titles.json` | Formy [męska, żeńska] nazw profesji i tytułów poziomów. Kopia z `Generator_NPC` uzupełniona skryptem `tools/titles_overlay.mjs` (profesje kapłańskie, krasnoludzkie, Warriors of Chaos + poprawki form żeńskich) — po ponownym skopiowaniu uruchomić skrypt. |
 | `data/names.json` | Imiona i nazwiska wg rasy i płci — przycisk „Losuj imię” w kreatorze. Kopia z `Generator_NPC`. |
 | `data/artefacts.json`, `data/treasures.json`, `data/magic_items.json` | Dane generatora przedmiotów magicznych — kopie z `Generator_NPC/public/data` (tam nic nie zmieniamy; po aktualizacji generatora skopiować ponownie). |
