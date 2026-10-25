@@ -30,3 +30,6 @@ Sources/
 # --- Prywatne notatki i PDF-y w docs/ (lokalnie). W repo tylko struktura projektu ---
 docs/*
 !docs/STRUKTURA_PROJEKTU.md
+
+# --- Przykladowe karty postaci do testow (lokalnie, ~11 MB kazda) ---
+public/data/Zaawansowana_karta_postaci_*.pdf
