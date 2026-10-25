@@ -10,7 +10,7 @@
  * odswiezaja sie czytajac `store.rev` w getterach. Kazda akcja wywoluje `touch()`.
  */
 
-import { DataManager } from "./character";
+import { DataManager, type UnmatchedItem } from "./character";
 import { PendingEngine, type CostMode } from "./pending";
 import * as gameData from "./gameData";
 import { ATTRIBUTES, type AdvancementType } from "./rules";
@@ -25,7 +25,10 @@ import {
   loadSettings,
   saveSettings,
   downloadBlob,
-  safeFileName
+  safeFileName,
+  pickSaveHandle,
+  writeToHandle,
+  type FileHandleLike
 } from "./storage";
 import { parseSpecialization, buildSpecializedName } from "./specialization";
 import { modifierEffectLabels } from "./modifiers";
@@ -1396,6 +1399,7 @@ class CharacterStore {
   newCharacter(name = "Nowa Postać"): void {
     this.dm.createNewCharacter(name);
     this.engine.reset();
+    this.unlinkPdf();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
     this.history = [];
@@ -1410,6 +1414,7 @@ class CharacterStore {
   createFromRace(input: RaceCreationInput): void {
     this.dm.createFromRace(input);
     this.engine.reset();
+    this.unlinkPdf();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
     this.history = [];
@@ -1445,6 +1450,7 @@ class CharacterStore {
     const ok = this.dm.loadFromJson(text);
     if (!ok) return false;
     this.engine.reset();
+    this.unlinkPdf();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
     this.history = [];
@@ -1485,8 +1491,49 @@ class CharacterStore {
     return true;
   }
 
-  /** Eksportuje postac do PDF (pobranie pliku). */
-  async exportPdf(): Promise<void> {
+  // ----- Karta PDF: plik zrodlowy, dopasowanie, zapis --------------------
+
+  /** Uchwyt wczytanego pliku PDF (Chrome/Edge) - zapis nadpisuje ten plik. */
+  private pdfHandle: FileHandleLike | null = null;
+  /** Nazwa pliku PDF powiazanego z postacia ("" = brak; eksport pobiera nowy plik). */
+  pdfFileName = $state("");
+  /** Pozycje z karty bez odpowiednika w bazie - okno dopasowania po wczytaniu. */
+  pdfReview = $state<UnmatchedItem[]>([]);
+
+  /** Wczytuje karte z pliku; uchwyt (gdy jest) pozwala potem zapisac do tego samego pliku. */
+  async loadPdfFile(file: File, handle: FileHandleLike | null): Promise<boolean> {
+    const ok = await this.loadPdfBytes(new Uint8Array(await file.arrayBuffer()));
+    if (!ok) return false;
+    this.pdfHandle = handle;
+    this.pdfFileName = file.name;
+    this.pdfReview = this.dm.unmatchedPdfItems();
+    return true;
+  }
+
+  /** Odlacza plik PDF (nowa postac, JSON, kreator). */
+  private unlinkPdf(): void {
+    this.pdfHandle = null;
+    this.pdfFileName = "";
+    this.pdfReview = [];
+  }
+
+  /** Dopasowuje pozycje z karty do wpisu z bazy. */
+  matchPdfItem(item: UnmatchedItem, target: string): boolean {
+    const ok = this.dm.matchPdfItem(item, target);
+    if (!ok) return false;
+    this.pdfReview = this.pdfReview.filter((x) => x !== item);
+    this.addHistory("Dopasowano pozycję z karty", `${item.name} → ${target}`);
+    this.touch();
+    return true;
+  }
+
+  /** Zostawia pozycje z karty jako wlasna (bez zmian). */
+  keepPdfItem(item: UnmatchedItem): void {
+    this.pdfReview = this.pdfReview.filter((x) => x !== item);
+  }
+
+  /** Bajty karty PDF z biezacym stanem postaci (eksport i podglad). */
+  async buildPdf(): Promise<Uint8Array> {
     let template: Uint8Array | undefined;
     if (this.dm.sourceType !== "pdf" || !this.dm.pdfSourceBytes) {
       const url = `${import.meta.env.BASE_URL}data/empty_card.pdf`;
@@ -1496,9 +1543,33 @@ class CharacterStore {
       }
       template = new Uint8Array(await resp.arrayBuffer());
     }
-    const out = await this.dm.exportToPdf(template, this.engine.spent);
-    downloadBlob(safeFileName(this.dm.characterName, "pdf"), out, "application/pdf");
+    return this.dm.exportToPdf(template, this.engine.spent);
+  }
+
+  /**
+   * Zapisuje karte PDF. Postac wczytana z pliku (Chrome/Edge) - nadpisanie tego
+   * pliku; wzorcem jest wczytana karta, wiec notatki i pola spoza programu
+   * zostaja. W innych przegladarkach - pobranie pliku.
+   */
+  async exportPdf(): Promise<{ mode: "file" | "download"; name: string }> {
+    const out = await this.buildPdf();
+    let handle = this.pdfHandle;
+    if (!handle) {
+      // Chrome/Edge: "Zapisz jako" - kolejne zapisy trafiaja do tego samego pliku.
+      handle = await pickSaveHandle(safeFileName(this.dm.characterName, "pdf"));
+    }
+    if (handle && (await writeToHandle(handle, out))) {
+      this.pdfHandle = handle;
+      this.pdfFileName = handle.name;
+      await this.dm.rebasePdf(out);
+      this.addHistory("Zapisano kartę PDF", handle.name);
+      this.touch();
+      return { mode: "file", name: handle.name };
+    }
+    const name = safeFileName(this.dm.characterName, "pdf");
+    downloadBlob(name, out, "application/pdf");
     this.addHistory("Wyeksportowano postać do PDF", this.dm.characterName);
+    return { mode: "download", name };
   }
 }
 

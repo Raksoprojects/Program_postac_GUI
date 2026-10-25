@@ -1,7 +1,9 @@
 <script lang="ts">
   import { uiScale } from "./lib/uiScale";
   import { store, RULESET_LABELS } from "./lib/store.svelte";
-  import { pickFile } from "./lib/storage";
+  import { pickFile, pickPdfWithHandle } from "./lib/storage";
+  import PdfReviewModal from "./components/PdfReviewModal.svelte";
+  import TabKartaPdf from "./components/TabKartaPdf.svelte";
   import Modal from "./components/Modal.svelte";
   import SummaryCards from "./components/SummaryCards.svelte";
   import TabCechy from "./components/TabCechy.svelte";
@@ -28,7 +30,8 @@
     { id: "profesja", label: "Profesja", badge: null },
     { id: "koszty", label: "Koszty", badge: null },
     { id: "doswiadczenie", label: "Doświadczenie", badge: null },
-    { id: "historia", label: "Historia", badge: null }
+    { id: "historia", label: "Historia", badge: null },
+    { id: "karta", label: "Karta PDF", badge: null }
   ] as const;
 
   /** Warianty zasad (globalny przełącznik na górze aplikacji). */
@@ -54,15 +57,16 @@
 
   let busy = $state(false);
   let actionError = $state("");
+  let actionInfo = $state("");
 
   async function loadPdf() {
-    const file = await pickFile(".pdf,application/pdf");
-    if (!file) return;
+    const picked = await pickPdfWithHandle();
+    if (!picked) return;
     busy = true;
     actionError = "";
+    actionInfo = "";
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const ok = await store.loadPdfBytes(bytes);
+      const ok = await store.loadPdfFile(picked.file, picked.handle);
       if (!ok) actionError = "Nie udało się wczytać pliku PDF.";
     } catch (e) {
       actionError = e instanceof Error ? e.message : String(e);
@@ -99,8 +103,10 @@
   async function exportPdf() {
     busy = true;
     actionError = "";
+    actionInfo = "";
     try {
-      await store.exportPdf();
+      const r = await store.exportPdf();
+      actionInfo = r.mode === "file" ? `Zapisano kartę w pliku ${r.name}.` : `Pobrano plik ${r.name}.`;
     } catch (e) {
       actionError = e instanceof Error ? e.message : String(e);
     } finally {
@@ -193,6 +199,16 @@
       <button class="btn-sm ghost" onclick={() => (actionError = "")}>✕</button>
     </div>
   {/if}
+  {#if actionInfo}
+    <div class="action-banner" role="status">
+      <span class="val-success">{actionInfo}</span>
+      <button class="btn-sm ghost" onclick={() => (actionInfo = "")}>✕</button>
+    </div>
+  {/if}
+
+  {#if store.pdfReview.length}
+    <PdfReviewModal />
+  {/if}
 
   <SummaryCards />
 
@@ -247,6 +263,9 @@
       <TabDoswiadczenie />
     {:else if activeTab === "historia"}
       <TabHistoria />
+    {:else if activeTab === "karta"}
+      <!-- Karta generowana tylko po wejsciu w zakladke (i przyciskiem Odswiez). -->
+      <TabKartaPdf />
     {/if}
   </main>
 

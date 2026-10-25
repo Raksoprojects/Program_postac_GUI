@@ -106,6 +106,68 @@ export function downloadBlob(
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Uchwyt pliku z File System Access API (Chrome/Edge); w innych przegladarkach brak. */
+export interface FileHandleLike {
+  name: string;
+  getFile(): Promise<File>;
+  createWritable(): Promise<{ write(data: BlobPart): Promise<void>; close(): Promise<void> }>;
+  queryPermission?(o: { mode: "readwrite" }): Promise<PermissionState>;
+  requestPermission?(o: { mode: "readwrite" }): Promise<PermissionState>;
+}
+
+type PickerWindow = Window & {
+  showOpenFilePicker?: (o: unknown) => Promise<FileHandleLike[]>;
+  showSaveFilePicker?: (o: unknown) => Promise<FileHandleLike>;
+};
+
+const pdfPickerTypes = [{ description: "Karta postaci PDF", accept: { "application/pdf": [".pdf"] } }];
+
+/**
+ * Wybor pliku PDF z zapamietaniem uchwytu (zapis z powrotem do tego samego pliku).
+ * Bez File System Access API - zwykly dialog, handle = null.
+ */
+export async function pickPdfWithHandle(): Promise<{ file: File; handle: FileHandleLike | null } | null> {
+  const w = window as PickerWindow;
+  if (w.showOpenFilePicker) {
+    try {
+      const [handle] = await w.showOpenFilePicker({ types: pdfPickerTypes, multiple: false });
+      return handle ? { file: await handle.getFile(), handle } : null;
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") return null;
+      // Inny blad (np. kontekst bez uprawnien) - zwykly dialog ponizej.
+    }
+  }
+  const file = await pickFile(".pdf,application/pdf");
+  return file ? { file, handle: null } : null;
+}
+
+/** Zapisuje dane do pliku z uchwytu (pyta o zgode na zapis). Zwraca false przy odmowie/bledzie. */
+export async function writeToHandle(handle: FileHandleLike, data: Uint8Array): Promise<boolean> {
+  try {
+    const opts = { mode: "readwrite" as const };
+    if (handle.queryPermission && (await handle.queryPermission(opts)) !== "granted") {
+      if (!handle.requestPermission || (await handle.requestPermission(opts)) !== "granted") return false;
+    }
+    const writable = await handle.createWritable();
+    await writable.write(data as BlobPart);
+    await writable.close();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Dialog "Zapisz jako" (Chrome/Edge); null gdy niedostepny albo anulowany. */
+export async function pickSaveHandle(suggestedName: string): Promise<FileHandleLike | null> {
+  const w = window as PickerWindow;
+  if (!w.showSaveFilePicker) return null;
+  try {
+    return await w.showSaveFilePicker({ suggestedName, types: pdfPickerTypes });
+  } catch {
+    return null;
+  }
+}
+
 /** Otwiera dialog wyboru pliku i zwraca pierwszy wybrany plik (lub null). */
 export function pickFile(accept: string): Promise<File | null> {
   return new Promise((resolve) => {

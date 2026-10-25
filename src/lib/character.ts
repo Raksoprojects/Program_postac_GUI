@@ -23,7 +23,9 @@ import type { PdfMapping, PdfSpellRow, PdfWritePayload } from "./pdfIo";
 import type { Artefact } from "./artefacts";
 import {
   LOCATIONS,
+  armourFromDef,
   armourFromPdfRow,
+  weaponFromDef,
   weaponFromPdfRow,
   armourPoints,
   damageValue,
@@ -49,6 +51,14 @@ import type {
   TalentEntry,
   TalentMax
 } from "./types";
+
+/** Pozycja z karty PDF bez odpowiednika w bazie (okno dopasowania). */
+export interface UnmatchedItem {
+  kind: "talent" | "skill" | "weapon" | "armour";
+  name: string;
+  /** Indeks w liscie broni/pancerza. */
+  index?: number;
+}
 
 export const FILE_TYPE_EXCEL = "excel";
 export const FILE_TYPE_PDF = "pdf";
@@ -855,6 +865,111 @@ export class DataManager {
     };
     this.skills = rename(this.skills, this.pdfMappingTyped?.skills, gameData.canonicalSkillName);
     this.talents = rename(this.talents, this.pdfMappingTyped?.talents, gameData.canonicalTalentName);
+  }
+
+  /**
+   * Po zapisie karty: zapisany PDF staje sie wzorcem kolejnych eksportow
+   * (zachowuje notatki i pola, ktorych program nie obsluguje), a mapowanie
+   * pol jest liczone od nowa (wolne wiersze talentow/umiejetnosci aktualne).
+   */
+  async rebasePdf(bytes: Uint8Array): Promise<void> {
+    const { extractPdfCharacterData } = await import("./pdfIo");
+    const payload = await extractPdfCharacterData(bytes);
+    const mapping = payload.pdf_mapping;
+    const rekey = (m: Record<string, unknown>, own: Record<string, unknown>, canon: (n: string) => string) => {
+      for (const name of Object.keys(m)) {
+        const owned = gameData.findOwnedName(own, canon(name)) ?? canon(name);
+        if (owned !== name && !(owned in m)) {
+          m[owned] = m[name];
+          delete m[name];
+        }
+      }
+    };
+    rekey(mapping.skills, this.skills, gameData.canonicalSkillName);
+    rekey(mapping.talents, this.talents, gameData.canonicalTalentName);
+    this.sourceType = FILE_TYPE_PDF;
+    this.pdfSourceBytes = bytes.slice();
+    this.pdfMappingTyped = mapping;
+    this.pdfMapping = mapping as unknown as Record<string, unknown>;
+  }
+
+  /**
+   * Pozycje z karty PDF bez odpowiednika w bazie: talenty, umiejetnosci,
+   * bron i pancerz spoza katalogu (do okna dopasowania po wczytaniu).
+   */
+  unmatchedPdfItems(): UnmatchedItem[] {
+    const out: UnmatchedItem[] = [];
+    for (const [name, t] of Object.entries(this.talents)) {
+      if (t.is_custom && !gameData.findTalentDef(name)) out.push({ kind: "talent", name });
+    }
+    for (const name of Object.keys(this.skills)) {
+      if (!gameData.skillBaseAttr(name)) out.push({ kind: "skill", name });
+    }
+    const c = gameData.getWeaponsData();
+    const inCatalog = (rec: Record<string, unknown>, n: string) =>
+      Object.keys(rec).some((k) => gameData.normalize(k) === gameData.normalize(n));
+    this.weapons.forEach((w, index) => {
+      if (!inCatalog(c.melee, w.name) && !inCatalog(c.ranged, w.name)) out.push({ kind: "weapon", name: w.name, index });
+    });
+    this.armour.forEach((a, index) => {
+      if (!inCatalog(c.armour, a.name)) out.push({ kind: "armour", name: a.name, index });
+    });
+    return out;
+  }
+
+  /**
+   * Dopasowuje pozycje z karty do wpisu z bazy: zmienia nazwe (talent,
+   * umiejetnosc - takze klucz mapowania pola PDF, eksport pisze w ten sam
+   * wiersz) albo podmienia bron/pancerz na pozycje katalogu (Obc. i "przy
+   * sobie"/"na sobie" z karty zostaja).
+   */
+  matchPdfItem(item: UnmatchedItem, target: string): boolean {
+    if (item.kind === "talent" || item.kind === "skill") {
+      const store = item.kind === "talent" ? this.talents : this.skills;
+      const mapping = item.kind === "talent" ? this.pdfMappingTyped?.talents : this.pdfMappingTyped?.skills;
+      if (!(item.name in store) || target in store) return false;
+      // Tylko pozycje z bazy (dopasowanie, nie zmiana nazwy na dowolna).
+      if (item.kind === "talent" ? !gameData.findTalentDef(target) : !gameData.skillBaseAttr(target)) return false;
+      const entry = store[item.name] as TalentEntry & SkillEntry;
+      delete store[item.name];
+      if (item.kind === "talent") {
+        const db = gameData.findTalentDef(target);
+        (store as Record<string, TalentEntry>)[target] = {
+          ...entry,
+          description: db?.description || entry.description,
+          max: (db?.max ?? entry.max) as TalentMax,
+          tests: db?.tests ?? entry.tests,
+          source: db?.source ?? entry.source,
+          is_custom: !db
+        };
+      } else {
+        (store as Record<string, SkillEntry>)[target] = entry;
+      }
+      if (mapping && item.name in mapping) {
+        mapping[target] = mapping[item.name];
+        delete mapping[item.name];
+      }
+      this.recompute();
+      return true;
+    }
+    const c = gameData.getWeaponsData();
+    const keyIn = (rec: Record<string, unknown>) => Object.keys(rec).find((k) => gameData.normalize(k) === gameData.normalize(target));
+    if (item.kind === "weapon") {
+      const w = this.weapons[item.index ?? -1];
+      const melee = keyIn(c.melee);
+      const ranged = melee ? undefined : keyIn(c.ranged);
+      const kind = melee ? "melee" : ranged ? "ranged" : null;
+      const name = melee ?? ranged;
+      if (!w || !kind || !name) return false;
+      const def = c[kind][name];
+      this.weapons[item.index!] = { ...weaponFromDef(name, def, kind), enc: w.enc || (def.enc ?? ""), carried: w.carried };
+      return true;
+    }
+    const a = this.armour[item.index ?? -1];
+    const name = keyIn(c.armour);
+    if (!a || !name) return false;
+    this.armour[item.index!] = { ...armourFromDef(name, c.armour[name]), enc: a.enc || (c.armour[name].enc ?? ""), worn: a.worn };
+    return true;
   }
 
   /** Wczytuje dane postaci z formularza PDF. Zwraca true przy sukcesie. */

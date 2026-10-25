@@ -140,6 +140,50 @@ describe("pdf: import broni i pancerza", () => {
   }, 30000);
 });
 
+describe("pdf: dopasowanie pozycji spoza bazy i ponowny zapis", () => {
+  it("podpowiedzi i dopasowanie talentu, umiejetnosci, broni", () => {
+    expect(gd.suggestMatches("talent", "Bardzo Silen")[0]).toBe("Bardzo Silny");
+    expect(gd.suggestMatches("weapon", "Mieczyk")).toContain("Miecz");
+    const dm = new DataManager();
+    dm.createNewCharacter("A");
+    dm.talents["Bardzo Silen"] = { advances: 1, base_advances: 1, description: "", max: { type: "none" }, tests: "", source: "Karta PDF", is_new: false, is_custom: true, profession_available: false };
+    dm.addSkill("Atletika", "Zw", 30, 5);
+    dm.weapons.push(weaponFromPdfRow({ name: "Mieczyk", group: "Podstawowa", enc: "1", reach: "", damage: "+7", qualities: "", carried: true }));
+    const items = dm.unmatchedPdfItems();
+    expect(items.map((i) => `${i.kind}:${i.name}`)).toEqual(["talent:Bardzo Silen", "skill:Atletika", "weapon:Mieczyk"]);
+    expect(dm.matchPdfItem(items[0], "Bardzo Silny")).toBe(true);
+    expect(dm.talents["Bardzo Silny"]).toMatchObject({ advances: 1, is_custom: false });
+    expect(dm.matchPdfItem(items[1], "Atletyka")).toBe(true);
+    expect(dm.skills["Atletyka"].advanced).toBe(5);
+    expect(dm.matchPdfItem(items[2], "miecz")).toBe(true);
+    expect(dm.weapons[0]).toMatchObject({ name: "Miecz", damage: 4, sb: true });
+    // Dopasowanie tylko do pozycji z bazy.
+    dm.talents["Coś"] = { ...dm.talents["Bardzo Silny"], is_custom: true };
+    expect(dm.matchPdfItem({ kind: "talent", name: "Coś" }, "Nie Ma Takiego")).toBe(false);
+    expect(dm.unmatchedPdfItems().map((i) => i.name)).toEqual(["Coś"]);
+  });
+
+  it.runIf(existsSync(emptyPdf))("zapis karty wczytanej z PDF zachowuje pola spoza programu", async () => {
+    const { PDFDocument } = await import("pdf-lib");
+    // Karta z notatka w polu, ktorego program nie obsluguje.
+    const doc = await PDFDocument.load(readFileSync(emptyPdf), { ignoreEncryption: true });
+    const field = doc.getForm().getFields().find((f) => /^Psychologia|^PSYCHOLOGIA/i.test(f.getName()));
+    expect(field).toBeTruthy();
+    const { PDFTextField } = await import("pdf-lib");
+    (field as InstanceType<typeof PDFTextField>).setText("Nienawisc do orkow");
+    const withNote = await doc.save();
+    const dm = new DataManager();
+    expect(await dm.loadFromPdf(withNote)).toBe(true);
+    dm.addSkill("Atletyka", "Zw", 30, 5);
+    const saved = await dm.exportToPdf();
+    await dm.rebasePdf(saved);
+    const again = await dm.exportToPdf();
+    const back = await PDFDocument.load(again);
+    const note = back.getForm().getFields().find((f) => f.getName() === field!.getName()) as InstanceType<typeof PDFTextField>;
+    expect(note.getText()).toBe("Nienawisc do orkow");
+  }, 60000);
+});
+
 function w2(name: string) {
   const c = gd.getWeaponsData();
   return c.melee[name] ? weaponFromDef(name, c.melee[name], "melee") : weaponFromDef(name, c.ranged[name], "ranged");

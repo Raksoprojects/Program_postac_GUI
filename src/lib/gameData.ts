@@ -569,6 +569,53 @@ export function specPlaceholderInfo(name: string): SpecInfo | null {
   return { ...info, kind: "free", hint: info.inner === "..." ? "" : info.inner };
 }
 
+/** Podobienstwo nazw 0..1 (wspolczynnik Dice na bigramach, po normalize). */
+export function nameSimilarity(a: string, b: string): number {
+  const grams = (s: string) => {
+    const t = ` ${normalize(s)} `;
+    const out = new Map<string, number>();
+    for (let i = 0; i < t.length - 1; i++) out.set(t.slice(i, i + 2), (out.get(t.slice(i, i + 2)) ?? 0) + 1);
+    return out;
+  };
+  const ga = grams(a);
+  const gb = grams(b);
+  let common = 0;
+  let total = 0;
+  for (const [g, n] of ga) {
+    common += Math.min(n, gb.get(g) ?? 0);
+    total += n;
+  }
+  for (const n of gb.values()) total += n;
+  return total ? (2 * common) / total : 0;
+}
+
+/**
+ * Najblizsze nazwy z bazy dla pozycji z karty spoza bazy: talenty (z wariantami
+ * specjalizacji), umiejetnosci, bron, pancerz.
+ */
+export function suggestMatches(kind: "talent" | "skill" | "weapon" | "armour", name: string, limit = 6): string[] {
+  let pool: string[];
+  if (kind === "talent" || kind === "skill") {
+    const base = kind === "talent" ? allTalentNames() : allSkillNames();
+    const set = new Set(base);
+    for (const n of base) {
+      const info = parseSpecialization(n);
+      if (info.base && info.inner !== null) for (const v of specializedVariants(info.base)) set.add(v);
+    }
+    pool = [...set];
+  } else if (kind === "weapon") {
+    pool = [...Object.keys(weaponsData.melee), ...Object.keys(weaponsData.ranged)];
+  } else {
+    pool = Object.keys(weaponsData.armour);
+  }
+  return pool
+    .map((n) => ({ n, s: nameSimilarity(name, n) }))
+    .filter((x) => x.s > 0.25)
+    .sort((x, y) => y.s - x.s)
+    .slice(0, limit)
+    .map((x) => x.n);
+}
+
 /** Pelne nazwy z podpowiedzi, np. "Język (Bretoński)". */
 export function specializedVariants(base: string): string[] {
   return specializationSuggestions(base).map((s) => buildSpecializedName(base, s));
