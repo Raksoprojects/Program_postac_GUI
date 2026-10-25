@@ -91,6 +91,13 @@ const FIX_PROFESSIONS = { "Gwardzista Elektorski": "Gwardzistka Elektorska", "Sz
 
 const raw = fs.readFileSync(P, "utf8");
 const data = JSON.parse(raw);
+// Generator ma literowke w kluczu profesji ("Łucznicza" zamiast "Łuczniczka").
+for (const [from, to] of [["Łucznicza", "Łuczniczka"]]) {
+  if (data.professions[from] && !data.professions[to]) { data.professions[to] = data.professions[from]; delete data.professions[from]; }
+  for (const key of Object.keys(data.titles)) {
+    if (key.startsWith(`${from}|`)) { data.titles[`${to}|${key.slice(from.length + 1)}`] = data.titles[key]; delete data.titles[key]; }
+  }
+}
 let n = 0;
 for (const [prof, [name, ...levels]] of Object.entries(T)) {
   if (!data.professions[prof]) { data.professions[prof] = name; n++; }

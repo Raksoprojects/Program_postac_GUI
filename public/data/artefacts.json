@@ -420,7 +420,7 @@
      "min": 41,
      "max": 45,
      "name": "Węglowy amulet",
-     "text": "Działa tylko dla Czarodzieja Kolegium Jasności: +1 PS i +1 Stan Podpalenie przy każdym ognistym zaklęciu."
+     "text": "Działa tylko dla Czarodzieja Kolegium Płomienia: +1 PS i +1 Stan Podpalenie przy każdym ognistym zaklęciu."
     },
     {
      "min": 46,
@@ -1619,7 +1619,7 @@
      "min": 26,
      "max": 30,
      "name": "Pierścień Zgubnego Ognia",
-     "text": "Żelazna obrączka z rubinami Kolegium Jasności. Bez opanowania nosi go każdy z Talentem Magia Tajemna albo Magia Chaosu. Raz dziennie: Zionięcie +9 (Ogień) bez wydawania Przewagi."
+     "text": "Żelazna obrączka z rubinami Kolegium Płomienia. Bez opanowania nosi go każdy z Talentem Magia Tajemna albo Magia Chaosu. Raz dziennie: Zionięcie +9 (Ogień) bez wydawania Przewagi."
     },
     {
      "min": 31,
@@ -2170,7 +2170,7 @@
      "min": 56,
      "max": 60,
      "name": "Urok Dziewicy",
-     "text": "Noszona na szyi nie pozwala kobiecie zajść w ciążę. Robi je podobno Kolegium Jadeitowe; w całym Starym Świecie źle widziane — niejeden guślarz trafił za nie na stos."
+     "text": "Noszona na szyi nie pozwala kobiecie zajść w ciążę. Robi je podobno Kolegium Jadeitu; w całym Starym Świecie źle widziane — niejeden guślarz trafił za nie na stos."
     },
     {
      "min": 61,
@@ -3114,7 +3114,7 @@
      "value": "—",
      "enc": 0,
      "availability": "unikat",
-     "text": "Klin wulkanicznej skały z Mrocznych Krain: dotknięta nim hubka, tkanina, włosy czy papier zawsze się zapalają. Kolegium Jasności sowicie zapłaci za jego odzyskanie."
+     "text": "Klin wulkanicznej skały z Mrocznych Krain: dotknięta nim hubka, tkanina, włosy czy papier zawsze się zapalają. Kolegium Płomienia sowicie zapłaci za jego odzyskanie."
     },
     {
      "name": "Zaklęta lina",
@@ -3290,7 +3290,7 @@
      "value": "—",
      "enc": 0,
      "availability": "unikat",
-     "text": "Wygląda tak, jak spodziewa się czytelnik — strażnik zobaczy w nim przepustkę. Dzieło pierwszych patriarchów Kolegium Szarego; ostatnio widziany w Marienburgu."
+     "text": "Wygląda tak, jak spodziewa się czytelnik — strażnik zobaczy w nim przepustkę. Dzieło pierwszych patriarchów Kolegium Cienia; ostatnio widziany w Marienburgu."
     },
     {
      "name": "Lśniąca Zbroja",
@@ -3762,21 +3762,21 @@
     "min": 1,
     "max": 13,
     "name": "Bursztyn Widmowy",
-    "text": "Kolegium Bursztynowe — Tradycja Zwierząt (Ghur).",
+    "text": "Kolegium Bursztynu — Tradycja Zwierząt (Ghur).",
     "lore": "Zwierząt"
    },
    {
     "min": 14,
     "max": 25,
     "name": "Kamień Kresu",
-    "text": "Kolegium Ametystowe — Tradycja Śmierci (Shyish).",
+    "text": "Kolegium Ametystu — Tradycja Śmierci (Shyish).",
     "lore": "Śmierci"
    },
    {
     "min": 26,
     "max": 38,
     "name": "Ognisty Rubin",
-    "text": "Kolegium Jasności — Tradycja Ognia (Aqshy).",
+    "text": "Kolegium Płomienia — Tradycja Ognia (Aqshy).",
     "lore": "Ognia"
    },
    {
@@ -3790,21 +3790,21 @@
     "min": 51,
     "max": 63,
     "name": "Złoty Kamień",
-    "text": "Kolegium Złote — Tradycja Metalu (Chamon).",
+    "text": "Kolegium Złota — Tradycja Metalu (Chamon).",
     "lore": "Metalu"
    },
    {
     "min": 64,
     "max": 75,
     "name": "Kryształowa Mgła",
-    "text": "Kolegium Szare — Tradycja Cieni (Ulgu).",
+    "text": "Kolegium Cienia — Tradycja Cieni (Ulgu).",
     "lore": "Cieni"
    },
    {
     "min": 76,
     "max": 88,
     "name": "Vitaellum",
-    "text": "Kolegium Jadeitowe — Tradycja Życia (Ghyran).",
+    "text": "Kolegium Jadeitu — Tradycja Życia (Ghyran).",
     "lore": "Życia"
    },
    {

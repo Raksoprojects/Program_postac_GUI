@@ -13,7 +13,8 @@
       "flaws": [],
       "note": "Zakrzywione ostrze – straszliwe cięcia, krótszy zasięg niż miecz.",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "1 ZK"
     },
     "Buzdygan": {
       "group": "Podstawowa",
@@ -29,7 +30,8 @@
         "Niewyważony"
       ],
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "1 ZK"
     },
     "Broń improwizowana": {
       "group": "Podstawowa",
@@ -43,7 +45,8 @@
         "Niewyważona",
         "Tępa"
       ],
-      "note": "Noga od krzesła, kamień, butelka, kij bilardowy…"
+      "note": "Noga od krzesła, kamień, butelka, kij bilardowy…",
+      "price": "darmo"
     },
     "Miecz": {
       "group": "Podstawowa",
@@ -56,7 +59,8 @@
       "flaws": [],
       "note": "Wzorzec, do którego porównuje się resztę broni – dobrze wyważony, zwinny w ataku i obronie.",
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "1 ZK"
     },
     "Mizerykordia": {
       "group": "Podstawowa",
@@ -89,7 +93,8 @@
         "Niewyważony"
       ],
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "1 ZK"
     },
     "Nadziak jednoręczny": {
       "group": "Podstawowa",
@@ -105,7 +110,8 @@
         "Niewyważony"
       ],
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "1 ZK"
     },
     "Nóż": {
       "group": "Podstawowa",
@@ -120,7 +126,8 @@
       ],
       "note": "Krótkie ostrza nieprzeznaczone do walki: kuchenne, myśliwskie.",
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "8 s"
     },
     "Pałka": {
       "group": "Podstawowa",
@@ -136,7 +143,8 @@
       ],
       "note": "W lesie: Wydłużony Sztuka Przetrwania (+0), 7 PS.",
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "1 ZK"
     },
     "Sztylet": {
       "group": "Podstawowa",
@@ -151,7 +159,8 @@
       "flaws": [],
       "note": "Złamany miecz jako sztylet: Wada Niebezpieczny, jeśli brak całej rękojeści.",
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "16 s"
     },
     "Topór": {
       "group": "Podstawowa",
@@ -167,7 +176,8 @@
         "Niewyważony"
       ],
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "1 ZK"
     },
     "Puklerz": {
       "group": "Podstawowa",
@@ -185,7 +195,8 @@
       ],
       "enc": "0",
       "availability": "Powszechna",
-      "shield": 1
+      "shield": 1,
+      "price": "18 s 2 p"
     },
     "Tarcza": {
       "group": "Podstawowa",
@@ -204,7 +215,8 @@
       "note": "PP z Tarczy dostajesz, broniąc się bronią w wiodącej ręce. Zaskoczony: brak korzyści.",
       "enc": "1",
       "availability": "Powszechna",
-      "shield": 2
+      "shield": 2,
+      "price": "2 ZK"
     },
     "Tarcza duża": {
       "group": "Podstawowa",
@@ -223,7 +235,8 @@
       "note": "PP z Tarczy dostajesz, broniąc się bronią w wiodącej ręce. Zaskoczony: brak korzyści.",
       "enc": "3",
       "availability": "Powszechna",
-      "shield": 3
+      "shield": 3,
+      "price": "3 ZK"
     },
     "Pawęż": {
       "group": "Podstawowa",
@@ -255,7 +268,8 @@
       "flaws": [],
       "note": "W Rundzie bez Szarży liczy się jako Broń Improwizowana.",
       "enc": "3",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "1 ZK"
     },
     "Lanca": {
       "group": "Kawaleryjska",
@@ -286,7 +300,8 @@
       "flaws": [],
       "note": "Pieszo: używasz Broni Białej (Dwuręcznej).",
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "3 ZK"
     },
     "Szabla": {
       "group": "Kawaleryjska",
@@ -319,7 +334,8 @@
         "Tępy"
       ],
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "5 ZK"
     },
     "Rapier": {
       "group": "Szermiercza",
@@ -334,7 +350,8 @@
       ],
       "flaws": [],
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "5 ZK"
     },
     "Szpada": {
       "group": "Szermiercza",
@@ -363,7 +380,8 @@
       "qualities": [],
       "flaws": [
         "Tępe"
-      ]
+      ],
+      "price": "darmo"
     },
     "Bosak": {
       "group": "Bijatyka",
@@ -411,7 +429,8 @@
       "flaws": [],
       "note": "Wykonanie w mieście: Wydłużony Rzemiosło (+0), 10 PS.",
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "2 s 6 p"
     },
     "Kolczasta rękawica": {
       "group": "Bijatyka",
@@ -479,12 +498,13 @@
       ],
       "note": "Bez Umiejętności Broń Biała (Korbacze): Wada Niebezpieczny, brak Zalet.",
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "10 s"
     },
     "Kiścień": {
       "group": "Korbacz",
       "hands": "dwuręczna",
-      "damage": 5,
+      "damage": 6,
       "sb": true,
       "reach": "Długa",
       "twoHanded": true,
@@ -498,12 +518,13 @@
       ],
       "note": "Bez Umiejętności Broń Biała (Korbacze): Wada Niebezpieczny, brak Zalet.",
       "enc": "2",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "3 ZK"
     },
     "Korbacz": {
       "group": "Korbacz",
       "hands": "jednoręczna",
-      "damage": 4,
+      "damage": 5,
       "sb": true,
       "reach": "Średnia",
       "twoHanded": false,
@@ -514,7 +535,8 @@
       "flaws": [],
       "note": "Bez Umiejętności Broń Biała (Korbacze): Wada Niebezpieczny, brak Zalet.",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "2 ZK"
     },
     "Lewak": {
       "group": "Parująca",
@@ -529,7 +551,8 @@
       "flaws": [],
       "note": "Bez Broni Białej (Parującej) to zwykły sztylet – traci Zaletę Parujący.",
       "enc": "0",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "1 ZK"
     },
     "Łamacz mieczy": {
       "group": "Parująca",
@@ -544,7 +567,8 @@
       ],
       "flaws": [],
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "1 ZK 2 s 6 p"
     },
     "Obciążona sieć": {
       "group": "Parująca",
@@ -599,7 +623,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "2 ZK"
     },
     "Kostur": {
       "group": "Drzewcowa",
@@ -615,7 +640,8 @@
       "flaws": [],
       "note": "W lesie: Wydłużony Sztuka Przetrwania (+0), 20 PS.",
       "enc": "2",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "3 s"
     },
     "Łapacz": {
       "group": "Drzewcowa",
@@ -661,7 +687,8 @@
       "flaws": [],
       "note": "Ogromna: wiąże walką wrogów do 6 m.",
       "enc": "4",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "18 s"
     },
     "Sierpak": {
       "group": "Drzewcowa",
@@ -722,7 +749,8 @@
       "flaws": [],
       "note": "Bardzo długa: wiąże walką wrogów do 4 m.",
       "enc": "2",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "15 s"
     },
     "Flamberg": {
       "group": "Dwuręczna",
@@ -753,7 +781,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "10 ZK"
     },
     "Młot bojowy": {
       "group": "Dwuręczna",
@@ -770,7 +799,8 @@
         "Powolny"
       ],
       "enc": "3",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "3 ZK"
     },
     "Nadziak": {
       "group": "Dwuręczna",
@@ -787,7 +817,8 @@
         "Powolny"
       ],
       "enc": "3",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "9 s"
     },
     "Półtorak": {
       "group": "Dwuręczna",
@@ -803,7 +834,8 @@
       "flaws": [],
       "note": "Z Bronią Białą (Podstawową) możesz go używać jednorącz – dostaje wtedy Wady Ciężki i Powolny.",
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "8 ZK"
     },
     "Wielki topór": {
       "group": "Dwuręczna",
@@ -820,7 +852,8 @@
         "Ciężki"
       ],
       "enc": "3",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "4 ZK"
     },
     "Krasnoludzki topór": {
       "group": "Podstawowa",
@@ -960,7 +993,8 @@
       "qualities": [],
       "flaws": [],
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "3 ZK"
     },
     "Łuk": {
       "group": "Łuk",
@@ -972,7 +1006,8 @@
       "qualities": [],
       "flaws": [],
       "enc": "2",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "4 ZK"
     },
     "Łuk długi": {
       "group": "Łuk",
@@ -986,7 +1021,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "5 ZK"
     },
     "Łuk elfi": {
       "group": "Łuk",
@@ -1001,12 +1037,13 @@
       ],
       "flaws": [],
       "enc": "2",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "price": "10 ZK"
     },
     "Kusza pistoletowa": {
       "group": "Kusza",
       "hands": "jednoręczna",
-      "damage": 5,
+      "damage": 7,
       "sb": false,
       "range": "10",
       "twoHanded": false,
@@ -1014,14 +1051,14 @@
         "Pistolet"
       ],
       "flaws": [],
-      "note": "Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
       "enc": "0",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "6 ZK"
     },
     "Kusza": {
       "group": "Kusza",
       "hands": "dwuręczna",
-      "damage": 8,
+      "damage": 9,
       "sb": false,
       "range": "60",
       "twoHanded": true,
@@ -1029,9 +1066,9 @@
       "flaws": [
         "Przeładowanie 1"
       ],
-      "note": "Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
       "enc": "2",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "5 ZK"
     },
     "Ciężka kusza": {
       "group": "Kusza",
@@ -1046,9 +1083,9 @@
       "flaws": [
         "Przeładowanie 2"
       ],
-      "note": "Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
       "enc": "3",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "7 ZK"
     },
     "Proca": {
       "group": "Proca",
@@ -1060,7 +1097,8 @@
       "qualities": [],
       "flaws": [],
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "1 s"
     },
     "Proca drzewcowa": {
       "group": "Proca",
@@ -1072,22 +1110,24 @@
       "qualities": [],
       "flaws": [],
       "enc": "2",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "4 s"
     },
     "Bolas": {
       "group": "Miotana",
       "hands": "jednoręczna",
-      "damage": null,
-      "sb": false,
+      "damage": 0,
+      "sb": true,
       "range": "BS×3",
       "twoHanded": false,
       "qualities": [
         "Unieruchamiające"
       ],
       "flaws": [],
-      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163). Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
+      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "10 s"
     },
     "Kamień": {
       "group": "Miotana",
@@ -1098,9 +1138,10 @@
       "twoHanded": false,
       "qualities": [],
       "flaws": [],
-      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163). Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
+      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
-      "availability": "darmo"
+      "availability": "darmo",
+      "price": "darmo"
     },
     "Nóż do rzucania": {
       "group": "Miotana",
@@ -1111,9 +1152,10 @@
       "twoHanded": false,
       "qualities": [],
       "flaws": [],
-      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163). Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
+      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "18 s"
     },
     "Oszczep": {
       "group": "Miotana",
@@ -1126,9 +1168,10 @@
         "Nadziewający"
       ],
       "flaws": [],
-      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163). Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
+      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "10 s 6 p"
     },
     "Strzałka": {
       "group": "Miotana",
@@ -1141,9 +1184,10 @@
         "Nadziewająca"
       ],
       "flaws": [],
-      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163). Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
+      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "2 s"
     },
     "Topór do rzucania": {
       "group": "Miotana",
@@ -1156,9 +1200,10 @@
         "Rąbiący"
       ],
       "flaws": [],
-      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163). Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni (Wady działają).",
+      "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "1 ZK"
     },
     "Arkan": {
       "group": "Oplątująca",
@@ -1172,7 +1217,8 @@
       ],
       "flaws": [],
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "6 s"
     },
     "Bicz": {
       "group": "Oplątująca",
@@ -1186,7 +1232,8 @@
       ],
       "flaws": [],
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "price": "5 s"
     },
     "Pistolet": {
       "group": "Prochowa",
@@ -1205,7 +1252,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "0",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "8 ZK"
     },
     "Rusznica": {
       "group": "Prochowa",
@@ -1224,7 +1272,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "2",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "4 ZK"
     },
     "Rusznica lontowa": {
       "group": "Prochowa",
@@ -1303,7 +1352,8 @@
       ],
       "note": "Ładuje się śrutem. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "price": "2 ZK"
     },
     "Garłacz lontowy": {
       "group": "Prochowa",
@@ -1363,7 +1413,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "3",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "price": "100 ZK"
     },
     "Halabarda pistoletowa": {
       "group": "Prochowa",
@@ -1485,7 +1536,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "15 ZK"
     },
     "Rusznica samopowtarzalna": {
       "group": "Eksperymentalna",
@@ -1505,7 +1557,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "3",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "price": "10 ZK"
     },
     "Krasnoludzka kusza": {
       "group": "Kusza",
@@ -1595,7 +1648,10 @@
         "korpus"
       ],
       "ap": 1,
-      "qualities": []
+      "qualities": [],
+      "enc": "1",
+      "price": "12 s",
+      "availability": "Powszechna"
     },
     "Skórzany kaftan": {
       "type": "Miękka skóra",
@@ -1603,7 +1659,10 @@
         "korpus"
       ],
       "ap": 1,
-      "qualities": []
+      "qualities": [],
+      "enc": "1",
+      "price": "10 s",
+      "availability": "Powszechna"
     },
     "Skórzane nogawice": {
       "type": "Miękka skóra",
@@ -1611,7 +1670,10 @@
         "nogi"
       ],
       "ap": 1,
-      "qualities": []
+      "qualities": [],
+      "enc": "1",
+      "price": "14 s",
+      "availability": "Powszechna"
     },
     "Skórzany hełm": {
       "type": "Miękka skóra",
@@ -1621,7 +1683,10 @@
       "ap": 1,
       "qualities": [
         "Częściowy"
-      ]
+      ],
+      "enc": "0",
+      "price": "8 s",
+      "availability": "Powszechna"
     },
     "Kolet": {
       "type": "Skóra hartowana",
@@ -1631,7 +1696,10 @@
       "ap": 2,
       "qualities": [
         "Wrażliwe punkty"
-      ]
+      ],
+      "enc": "2",
+      "price": "18 s",
+      "availability": "Ograniczona"
     },
     "Nogawice kolcze": {
       "type": "Kolczuga",
@@ -1641,7 +1709,10 @@
       "ap": 2,
       "qualities": [
         "Giętkie"
-      ]
+      ],
+      "enc": "3",
+      "price": "2 ZK",
+      "availability": "Ograniczona"
     },
     "Kolczuga": {
       "type": "Kolczuga",
@@ -1652,7 +1723,10 @@
       "ap": 2,
       "qualities": [
         "Giętka"
-      ]
+      ],
+      "enc": "3",
+      "price": "3 ZK",
+      "availability": "Powszechna"
     },
     "Czepiec kolczy": {
       "type": "Kolczuga",
@@ -1664,7 +1738,10 @@
         "Częściowy",
         "Giętki"
       ],
-      "penalty": "-10 do Percepcji"
+      "penalty": "-10 do Percepcji",
+      "enc": "2",
+      "price": "1 ZK",
+      "availability": "Ograniczona"
     },
     "Kaftan kolczy": {
       "type": "Kolczuga",
@@ -1674,7 +1751,10 @@
       "ap": 2,
       "qualities": [
         "Giętki"
-      ]
+      ],
+      "enc": "2",
+      "price": "2 ZK",
+      "availability": "Ograniczona"
     },
     "Napierśnik": {
       "type": "Płytowy",
@@ -1685,7 +1765,10 @@
       "qualities": [
         "Nieprzebijalny",
         "Wrażliwe punkty"
-      ]
+      ],
+      "enc": "3",
+      "price": "10 ZK",
+      "availability": "Ograniczona"
     },
     "Hełm otwarty": {
       "type": "Płytowy",
@@ -1696,7 +1779,10 @@
       "qualities": [
         "Częściowy"
       ],
-      "penalty": "-10 do Percepcji"
+      "penalty": "-10 do Percepcji",
+      "enc": "1",
+      "price": "2 ZK",
+      "availability": "Powszechna"
     },
     "Naramienniki": {
       "type": "Płytowy",
@@ -1707,7 +1793,10 @@
       "qualities": [
         "Nieprzebijalne",
         "Wrażliwe punkty"
-      ]
+      ],
+      "enc": "3",
+      "price": "8 ZK",
+      "availability": "Rzadka"
     },
     "Nagolenniki płytowe": {
       "type": "Płytowy",
@@ -1719,7 +1808,10 @@
         "Nieprzebijalne",
         "Wrażliwe punkty"
       ],
-      "penalty": "-10 do Skradania"
+      "penalty": "-10 do Skradania",
+      "enc": "3",
+      "price": "10 ZK",
+      "availability": "Rzadka"
     },
     "Hełm": {
       "type": "Płytowy",
@@ -1731,7 +1823,10 @@
         "Nieprzebijalny",
         "Wrażliwe punkty"
       ],
-      "penalty": "-20 do Percepcji"
+      "penalty": "-20 do Percepcji",
+      "enc": "2",
+      "price": "3 ZK",
+      "availability": "Rzadka"
     }
   },
   "armourSets": {
