@@ -15,6 +15,7 @@ import {
   PDFHexString,
   PDFString,
   PDFBool,
+  PDFRef,
   type PDFField,
   PDFTextField,
   PDFDropdown,
@@ -625,13 +626,81 @@ function setRawFieldValue(field: PDFField, value: string): void {
   }
 }
 
+/** Pelna nazwa pola (T z hierarchii rodzicow) i odwolanie do pola najwyzszego poziomu. */
+function topField(doc: PDFDocument, ref: PDFRef): { ref: PDFRef; name: string } {
+  const parts: string[] = [];
+  let curRef = ref;
+  let cur = doc.context.lookup(ref, PDFDict);
+  for (let guard = 0; cur && guard < 20; guard++) {
+    const t = cur.lookup(PDFName.of("T"));
+    if (t instanceof PDFString || t instanceof PDFHexString) parts.unshift(t.decodeText());
+    const parent = cur.get(PDFName.of("Parent"));
+    if (!(parent instanceof PDFRef)) break;
+    curRef = parent;
+    cur = doc.context.lookup(parent, PDFDict);
+  }
+  return { ref: curRef, name: parts.join(".") };
+}
+
+/**
+ * Dolacza strone zaklec i modlitw ze wzorca (karta bez tej strony, np. "zwykla").
+ * Wstawiana po dwoch stronach karty; pozostale strony zostaja bez zmian. Pola,
+ * ktore karta juz ma (SW, Ogd, BSW wyswietlane takze na tej stronie), sa pomijane.
+ */
+async function appendMagicPage(doc: PDFDocument, templateBytes: Uint8Array): Promise<boolean> {
+  const tpl = await PDFDocument.load(templateBytes, { ignoreEncryption: true });
+  const spellField = tpl.getForm().getFields().find((f) => /^NazwCzaru\d+$/.test(f.getName()));
+  const pageRef = spellField?.acroField.getWidgets()[0]?.P();
+  const idx = tpl.getPages().findIndex((p) => p.ref === pageRef);
+  if (idx < 0) return false;
+  const [page] = await doc.copyPages(tpl, [idx]);
+  doc.insertPage(Math.min(2, doc.getPageCount()), page);
+  const acro = doc.getForm().acroForm;
+  const existing = new Set(doc.getForm().getFields().map((f) => f.getName()));
+  const annots = page.node.Annots();
+  const keep: PDFRef[] = [];
+  const added = new Set<string>();
+  for (let i = 0; i < (annots?.size() ?? 0); i++) {
+    const ref = annots!.get(i);
+    if (!(ref instanceof PDFRef)) continue;
+    const dict = doc.context.lookup(ref, PDFDict);
+    if (dict?.get(PDFName.of("Subtype")) !== PDFName.of("Widget")) {
+      keep.push(ref);
+      continue;
+    }
+    const top = topField(doc, ref);
+    if (existing.has(top.name)) continue;
+    keep.push(ref);
+    if (!added.has(top.ref.toString())) {
+      acro.addField(top.ref);
+      added.add(top.ref.toString());
+    }
+  }
+  page.node.set(PDFName.of("Annots"), doc.context.obj(keep));
+  return true;
+}
+
+/** Opcje zapisu: wzorzec strony zaklec dla kart bez niej (pobierany tylko w razie potrzeby). */
+export interface PdfWriteOptions {
+  magicTemplate?: () => Promise<Uint8Array>;
+}
+
 /** Zapisuje dane postaci do formularza PDF na podstawie szablonu i mapowania. */
 export async function writePdfCharacterData(
   sourceBytes: ArrayBuffer | Uint8Array,
   payload: PdfWritePayload,
-  mapping: PdfMapping
+  mapping: PdfMapping,
+  options: PdfWriteOptions = {}
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.load(sourceBytes, { ignoreEncryption: true });
+  // Karta bez strony zaklec, a postac ma zaklecia/modlitwy - dolaczamy strone ze wzorca.
+  if (
+    payload.spells?.length &&
+    options.magicTemplate &&
+    !doc.getForm().getFields().some((f) => /^NazwCzaru\d+$/.test(f.getName()))
+  ) {
+    await appendMagicPage(doc, await options.magicTemplate());
+  }
   const form = doc.getForm();
   const index = buildFieldIndex(form.getFields());
 
@@ -847,9 +916,16 @@ export async function writePdfCharacterData(
   }
 
   // Zastosuj aktualizacje przez surowe /V (bez regeneracji wygladu przez pdf-lib).
+  // "Brak Imienia" to tylko zastepcza nazwa w programie - nie wpisujemy jej do karty.
+  const nameField = mapping.character_name;
+  if (nameField && updates[nameField] === "Brak Imienia") delete updates[nameField];
+  const blank = (v: string) => v.trim() === "" || v.trim() === "0";
   for (const [fieldName, value] of Object.entries(updates)) {
     const field = index.byName[fieldName];
-    if (field) setRawFieldValue(field, value);
+    if (!field) continue;
+    // Pusta wartosc i "0" sa rownowazne - zostawiamy zapis z karty (bez zmian).
+    if (blank(value) && field instanceof PDFTextField && blank(field.getText() ?? "")) continue;
+    setRawFieldValue(field, value);
   }
   // Checkboxy broni/pancerza ("przy sobie" / "na sobie").
   for (const [fieldName, on] of Object.entries(checks)) {

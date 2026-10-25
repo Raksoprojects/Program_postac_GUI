@@ -1534,16 +1534,18 @@ class CharacterStore {
 
   /** Bajty karty PDF z biezacym stanem postaci (eksport i podglad). */
   async buildPdf(): Promise<Uint8Array> {
-    let template: Uint8Array | undefined;
-    if (this.dm.sourceType !== "pdf" || !this.dm.pdfSourceBytes) {
+    const fetchTemplate = async () => {
       const url = `${import.meta.env.BASE_URL}data/empty_card.pdf`;
       const resp = await fetch(url);
       if (!resp.ok) {
         throw new Error("Nie udało się pobrać szablonu PDF (empty_card.pdf).");
       }
-      template = new Uint8Array(await resp.arrayBuffer());
-    }
-    return this.dm.exportToPdf(template, this.engine.spent);
+      return new Uint8Array(await resp.arrayBuffer());
+    };
+    const fromPdf = this.dm.sourceType === "pdf" && this.dm.pdfSourceBytes;
+    const template = fromPdf ? undefined : await fetchTemplate();
+    // Karta wczytana bez strony zaklec: wzorzec pobierany tylko, gdy trzeba ja dolaczyc.
+    return this.dm.exportToPdf(template, this.engine.spent, fromPdf ? fetchTemplate : undefined);
   }
 
   /**
@@ -1566,8 +1568,11 @@ class CharacterStore {
       this.touch();
       return { mode: "file", name: handle.name };
     }
-    const name = safeFileName(this.dm.characterName, "pdf");
+    // Bez zapisu do pliku (Firefox, Safari): pobranie pod nazwa wczytanej karty -
+    // przy "Zawsze pytaj, gdzie zapisac" mozna wskazac oryginal do nadpisania.
+    const name = this.pdfFileName || safeFileName(this.dm.characterName, "pdf");
     downloadBlob(name, out, "application/pdf");
+    if (this.dm.sourceType === "pdf") await this.dm.rebasePdf(out);
     this.addHistory("Wyeksportowano postać do PDF", this.dm.characterName);
     return { mode: "download", name };
   }

@@ -1121,7 +1121,11 @@ export class DataManager {
    * Eksportuje postac do PDF. Dla postaci wczytanej z PDF uzywa jej jako wzorca;
    * w przeciwnym razie wymaga przekazania bajtow pustego szablonu karty.
    */
-  async exportToPdf(emptyTemplateBytes?: Uint8Array, pendingSpent = 0): Promise<Uint8Array> {
+  async exportToPdf(
+    emptyTemplateBytes?: Uint8Array,
+    pendingSpent = 0,
+    magicTemplate?: () => Promise<Uint8Array>
+  ): Promise<Uint8Array> {
     const { extractPdfCharacterData, writePdfCharacterData } = await import(
       "./pdfIo"
     );
@@ -1147,7 +1151,9 @@ export class DataManager {
       const spent = this.experience.spent + pendingSpent;
       payload.experience = { ...payload.experience, spent, total: this.experience.available + spent };
     }
-    return writePdfCharacterData(sourceBytes, payload, mapping);
+    // Wzorzec strony zaklec: podany albo pusty szablon karty (gdy eksport z niego).
+    const magic = magicTemplate ?? (emptyTemplateBytes ? async () => emptyTemplateBytes : undefined);
+    return writePdfCharacterData(sourceBytes, payload, mapping, { magicTemplate: magic });
   }
 
   // ----- Serializacja JSON ----------------------------------------------
