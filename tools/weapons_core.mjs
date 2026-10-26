@@ -50,6 +50,11 @@ const ARMOUR = {
   "Nagolenniki płytowe": ["3", "10 ZK", "Rzadka"],
   "Hełm": ["2", "3 ZK", "Rzadka"]
 };
+// Zalety "albo": zalezne od strony broni, ktora sie uderza (obuch albo szpikulec).
+const ALT_QUALITIES = {
+  "Młot bojowy": [["Ogłuszający", "Przebijający"], "Ogłuszający albo Przebijający"],
+  "Krasnoludzki wielki młot": [["Przebijająca", "Ogłuszająca"], "Ogłuszająca albo Przebijająca"]
+};
 // Bledna notka generatora: bez Specjalizacji nie mozna wykonywac Testu Broni Zasiegowej (s. 297).
 const WRONG_NOTE = /\s*Bez Specjalizacji możesz testować Umiejętności Strzeleckie, ale bez Zalet broni \(Wady działają\)\./;
 
@@ -65,6 +70,14 @@ for (const kind of ["melee", "ranged"]) {
     w[kind][name].sb = sb;
     n++;
   }
+}
+for (const [name, [pair, alt]] of Object.entries(ALT_QUALITIES)) {
+  const def = w.melee[name];
+  if (!def) throw new Error(`brak broni: ${name}`);
+  if (def.qualities.includes(alt)) continue;
+  const rest = def.qualities.filter((q) => !pair.includes(q));
+  def.qualities = [alt, ...rest];
+  n++;
 }
 for (const def of Object.values(w.ranged)) {
   if (def.note && WRONG_NOTE.test(def.note)) {

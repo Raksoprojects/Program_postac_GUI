@@ -115,6 +115,15 @@
   }
 
   const ARMOUR_LOCS = ["głowa", "ramiona", "korpus", "nogi"];
+
+  /** Opis magii przedmiotu (runa, zaklęcie); pusty usuwa oznaczenie. */
+  function editMagic(kind: "weapon" | "armour", i: number, current?: string) {
+    const v = prompt("Magia przedmiotu (np. Runa Kamienia, zaklęcie). Puste pole usuwa oznaczenie:", current ?? "");
+    if (v === null) return;
+    const magic = v.trim() || undefined;
+    if (kind === "weapon") store.updateWeapon(i, { magic });
+    else store.updateArmour(i, { magic });
+  }
 </script>
 
 <section class="tab">
@@ -143,7 +152,7 @@
             {#each weapons as w, i (i)}
               {@const t = store.weaponTest(w)}
               <tr>
-                <td><b>{w.name}</b>{#if w.note}<div class="text-dim small">{w.note}</div>{/if}</td>
+                <td><b>{w.name}</b>{#if w.magic} <span class="chip accent" title={w.magic}>✦ {w.magic}</span>{/if}{#if w.note}<div class="text-dim small">{w.note}</div>{/if}</td>
                 <td>{w.kind === "ranged" ? "Zasięgowa" : "Biała"} ({w.group})</td>
                 <td title={t.note || t.skill}>
                   {#if t.canUse}<b>{t.value}</b>{:else}<b class="val-danger">—</b>{/if}
@@ -158,7 +167,7 @@
                 </td>
                 <td><input class="enc" value={w.enc} onchange={(e) => store.updateWeapon(i, { enc: e.currentTarget.value })} aria-label="Obciążenie" /></td>
                 <td><input type="checkbox" checked={w.carried} onchange={(e) => store.updateWeapon(i, { carried: e.currentTarget.checked })} aria-label="Przy sobie" /></td>
-                <td><button class="btn-sm ghost" onclick={() => store.removeWeapon(i)} aria-label="Usuń">✕</button></td>
+                <td class="act"><button class="btn-sm ghost" title="Magia przedmiotu (runa, zaklęcie) — pokazuje go w Przedmiotach magicznych" onclick={() => editMagic("weapon", i, w.magic)}>✦</button><button class="btn-sm ghost" onclick={() => store.removeWeapon(i)} aria-label="Usuń">✕</button></td>
               </tr>
             {/each}
           </tbody>
@@ -185,13 +194,13 @@
           <tbody>
             {#each armour as a, i (i)}
               <tr class:off={!a.worn}>
-                <td><b>{a.name}</b>{#if a.penalty}<div class="val-warning small">{a.penalty}</div>{/if}</td>
+                <td><b>{a.name}</b>{#if a.magic} <span class="chip accent" title={a.magic}>✦ {a.magic}</span>{/if}{#if a.penalty}<div class="val-warning small">{a.penalty}</div>{/if}</td>
                 <td>{a.locations.join(", ")}</td>
                 <td>{a.ap}</td>
                 <td>{#each a.qualities as q (q)}<span class="chip" title={describe(q)}>{q}</span>{/each}</td>
                 <td><input class="enc" value={a.enc} onchange={(e) => store.updateArmour(i, { enc: e.currentTarget.value })} aria-label="Obciążenie" /></td>
                 <td><input type="checkbox" checked={a.worn} onchange={(e) => store.updateArmour(i, { worn: e.currentTarget.checked })} aria-label="Na sobie" /></td>
-                <td><button class="btn-sm ghost" onclick={() => store.removeArmour(i)} aria-label="Usuń">✕</button></td>
+                <td class="act"><button class="btn-sm ghost" title="Magia przedmiotu (runa, zaklęcie) — pokazuje go w Przedmiotach magicznych" onclick={() => editMagic("armour", i, a.magic)}>✦</button><button class="btn-sm ghost" onclick={() => store.removeArmour(i)} aria-label="Usuń">✕</button></td>
               </tr>
             {/each}
           </tbody>
@@ -327,6 +336,9 @@
   th {
     color: var(--text-muted);
     font-weight: 600;
+  }
+  td.act {
+    white-space: nowrap;
   }
   tr.off {
     opacity: 0.55;

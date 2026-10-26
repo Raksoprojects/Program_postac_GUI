@@ -52,12 +52,20 @@ import type {
   TalentMax
 } from "./types";
 
+/** Magia przedmiotu do kolumny cech karty - chyba ze jest juz w nazwie ("Kolczuga z Runą..."). */
+function magicNote(item: { name: string; magic?: string }): string[] {
+  if (!item.magic) return [];
+  return gameData.normalize(item.name).includes(gameData.normalize(item.magic)) ? [] : [item.magic];
+}
+
 /** Pozycja z karty PDF bez odpowiednika w bazie (okno dopasowania). */
 export interface UnmatchedItem {
-  kind: "talent" | "skill" | "weapon" | "armour";
+  kind: "talent" | "skill" | "weapon" | "armour" | "quality";
   name: string;
   /** Indeks w liscie broni/pancerza. */
   index?: number;
+  /** Dla cechy: czyja (bron albo pancerz o indeksie index). */
+  owner?: "weapon" | "armour";
 }
 
 export const FILE_TYPE_EXCEL = "excel";
@@ -91,6 +99,8 @@ export interface CharacterDict {
   character_name: string;
   character_class: string;
   character_species: string;
+  /** Opis postaci: wiek, wzrost, wlosy, oczy, status, ambicje (opcjonalne). */
+  details?: Record<string, string>;
   /** Plec (forma nazw profesji): "M", "K" albo "" (opcjonalne - starsze pliki). */
   character_sex?: Sex | "";
   current_career: string;
@@ -150,6 +160,8 @@ export class DataManager {
   characterSpecies = "";
   /** Plec: forma nazw profesji i tytulow (""= jak w bazie). */
   characterSex: Sex | "" = "";
+  /** Opis postaci (klucze jak PDF_DETAIL_FIELDS: age, height, hair, eyes, status, ambicje). */
+  details: Record<string, string> = {};
   currentCareer = "";
   currentCareerLevel = 1;
   careerPath: CareerPathStep[] = [];
@@ -753,6 +765,7 @@ export class DataManager {
     this.characterClass = "";
     this.characterSpecies = "";
     this.characterSex = "";
+    this.details = {};
     this.currentCareer = "";
     this.currentCareerLevel = 1;
     this.careerPath = [];
@@ -914,6 +927,14 @@ export class DataManager {
     this.armour.forEach((a, index) => {
       if (!inCatalog(c.armour, a.name)) out.push({ kind: "armour", name: a.name, index });
     });
+    // Zalety/Wady bez opisu (literowka, inna nazwa) - do dopasowania.
+    const unknown = (q: string) => !gameData.equipmentQualityDescription(q);
+    this.weapons.forEach((w, index) => {
+      for (const q of [...w.qualities, ...w.flaws]) if (unknown(q)) out.push({ kind: "quality", name: q, index, owner: "weapon" });
+    });
+    this.armour.forEach((a, index) => {
+      for (const q of a.qualities) if (unknown(q)) out.push({ kind: "quality", name: q, index, owner: "armour" });
+    });
     return out;
   }
 
@@ -953,6 +974,16 @@ export class DataManager {
       return true;
     }
     const c = gameData.getWeaponsData();
+    if (item.kind === "quality") {
+      // Cecha: podmiana w Zaletach/Wadach przedmiotu (tylko na znana z katalogu).
+      if (!gameData.equipmentQualityDescription(target)) return false;
+      const owner = item.owner === "armour" ? this.armour[item.index ?? -1] : this.weapons[item.index ?? -1];
+      if (!owner) return false;
+      const swap = (list: string[]) => list.map((q) => (q === item.name ? target : q));
+      owner.qualities = swap(owner.qualities);
+      if ("flaws" in owner) owner.flaws = swap(owner.flaws);
+      return true;
+    }
     const keyIn = (rec: Record<string, unknown>) => Object.keys(rec).find((k) => gameData.normalize(k) === gameData.normalize(target));
     if (item.kind === "weapon") {
       const w = this.weapons[item.index ?? -1];
@@ -980,6 +1011,7 @@ export class DataManager {
       this.sourceType = FILE_TYPE_PDF;
       this.filePath = null;
       this.characterName = payload.character_name;
+      this.details = { ...(payload.details ?? {}) };
       this.attributes = payload.attributes;
       this.skills = payload.skills;
       // Talenty z PDF sa surowe (advances jako tekst) - enrichTalents je domyka.
@@ -1034,6 +1066,7 @@ export class DataManager {
         .filter((m) => m.active && /mutac|dar|słabo|wampir/i.test(m.category))
         .map((m) => (m.location ? `${m.name} (${m.location})` : m.name))
         .join(", "),
+      details: { ...this.details },
       ...this.pdfEquipment()
     };
   }
@@ -1050,7 +1083,7 @@ export class DataManager {
         enc: w.enc,
         reach: w.reach,
         damage: `+${damageValue(w, sb)}`,
-        qualities: [...w.qualities, ...w.flaws].join(", "),
+        qualities: [...w.qualities, ...w.flaws, ...magicNote(w)].join(", "),
         carried: w.carried
       })),
       armour: this.armour.map((a) => ({
@@ -1058,7 +1091,7 @@ export class DataManager {
         locations: locationsLabel(a),
         enc: a.enc,
         ap: String(a.ap),
-        qualities: a.qualities.join(", "),
+        qualities: [...a.qualities, ...magicNote(a)].join(", "),
         worn: a.worn
       })),
       armourPoints: Object.fromEntries(
@@ -1167,6 +1200,7 @@ export class DataManager {
       character_class: this.characterClass,
       character_species: this.characterSpecies,
       character_sex: this.characterSex,
+      details: { ...this.details },
       current_career: this.currentCareer,
       current_career_level: this.currentCareerLevel,
       career_path: this.careerPath.map((step) => ({ ...step })),
@@ -1196,6 +1230,7 @@ export class DataManager {
       this.characterClass = data.character_class || "";
       this.characterSpecies = data.character_species || "";
       this.characterSex = data.character_sex === "M" || data.character_sex === "K" ? data.character_sex : "";
+      this.details = Object.fromEntries(Object.entries(data.details ?? {}).filter(([, v]) => typeof v === "string"));
       this.currentCareer = data.current_career || "";
       this.currentCareerLevel = toInt(data.current_career_level, 1) || 1;
       this.careerPath = (data.career_path ?? []).map((s) => ({ ...s }));

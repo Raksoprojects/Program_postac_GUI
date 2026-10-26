@@ -6,6 +6,7 @@
   import TabKartaPdf from "./components/TabKartaPdf.svelte";
   import Modal from "./components/Modal.svelte";
   import SummaryCards from "./components/SummaryCards.svelte";
+  import CharacterDetails from "./components/CharacterDetails.svelte";
   import TabCechy from "./components/TabCechy.svelte";
   import TabUmiejetnosci from "./components/TabUmiejetnosci.svelte";
   import TabTalenty from "./components/TabTalenty.svelte";
@@ -42,6 +43,19 @@
   ] as const;
 
   let activeTab = $state<(typeof tabs)[number]["id"]>("cechy");
+
+  // Modyfikatory i przedmioty magiczne: zawsze w trybie MG; bez niego tylko,
+  // gdy postac je ma (podglad bez dodawania).
+  let visibleTabs = $derived(
+    tabs.filter((t) =>
+      t.id === "modyfikatory" ? store.gmMode || store.hasModifiers :
+      t.id === "przedmioty" ? store.gmMode || store.magicItemCount > 0 :
+      true
+    )
+  );
+  $effect(() => {
+    if (!visibleTabs.some((t) => t.id === activeTab)) activeTab = "cechy";
+  });
   let scale = $state(1);
   uiScale.subscribe((v) => (scale = v));
 
@@ -191,6 +205,10 @@
         >{r.label}</button>
       {/each}
     </div>
+    <label class="check gm-toggle" title="Tryb MG: dodawanie modyfikatorów (mutacje, wampiryzm…) i generator przedmiotów magicznych">
+      <input type="checkbox" checked={store.gmMode} onchange={(e) => store.setGmMode(e.currentTarget.checked)} />
+      MG
+    </label>
   </div>
 
   {#if actionError}
@@ -206,14 +224,15 @@
     </div>
   {/if}
 
-  {#if store.pdfReview.length}
+  {#if store.pdfReview.length || store.pdfChoiceReview.length}
     <PdfReviewModal />
   {/if}
 
   <SummaryCards />
+  <CharacterDetails />
 
   <nav class="tab-bar" aria-label="Sekcje karty">
-    {#each tabs as tab (tab.id)}
+    {#each visibleTabs as tab (tab.id)}
       {@const badgeCount = tab.badge ? store.pendingByTab[tab.badge] : 0}
       <button
         class="tab"
@@ -462,6 +481,11 @@
   .ruleset-label {
     font-weight: 600;
     color: var(--text-muted);
+  }
+
+  .gm-toggle {
+    margin-left: auto;
+    font-weight: 600;
   }
 
   .ruleset-seg {

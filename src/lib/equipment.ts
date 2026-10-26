@@ -63,6 +63,50 @@ const RANGED_GROUPS = ["łuk", "kusza", "proca", "miotana", "oplątująca", "pro
 
 const splitList = (s: string) => s.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
 
+/** Wpis o magii przedmiotu (runa, "magiczny", "zaklety", "przeklety", "blogoslawiony"). */
+const MAGIC_RE = /(^|\s)(run[aąęoyi]\w*|magiczn\w*|zakl[eę]t\w*|przekl[eę]t\w*|błogosławion\w*)/i;
+
+/** Nazwa z karty -> nazwa bazowa i opis magii ("Kolczuga z Runą Kamienia" -> "Kolczuga" + "Runą Kamienia"). */
+function splitMagicName(name: string): { base: string; magic: string } {
+  const m = /^(.*?)\s+(?:z|ze|\(|-|–)\s*((?:run|magi|zakl|przekl|błogos).*?)\)?$/i.exec(name.trim());
+  return m ? { base: m[1].trim(), magic: m[2].trim() } : { base: name.trim(), magic: "" };
+}
+
+/** Zaleta/Wada w zapisie z katalogu (wielkosc liter, polskie znaki), liczba zachowana. */
+export function canonicalQuality(q: string, prefer: string[] = []): string {
+  const t = q.trim();
+  const num = /\s*(\(?\d+\w?\)?)$/.exec(t);
+  const baseOf = (s: string) => s.replace(/\s*\(?\d+\w?\)?$/, "").trim();
+  const stem = (s: string) => gameData.normalize(baseOf(s)).replace(/(ie|a|e|y|i)$/, "");
+  // Czesci Zalet "albo" ("Ogłuszający albo Przebijający") tez sa znanymi formami.
+  const preferred = prefer.flatMap((p) => [p, ...p.split(/\s+albo\s+/i)]);
+  for (const c of preferred) if (stem(c) === stem(t)) return c;
+  const known = Object.keys(gameData.getWeaponsData().qualities).find((k) => stem(k) === stem(t));
+  if (!known) return t;
+  // Rdzen z katalogu (polskie znaki), koncowka rodzaju z karty ("Giętkie"), liczba jak na karcie.
+  const b = baseOf(t);
+  const keyStem = baseOf(known).replace(/(ie|a|e|y|i)$/, "");
+  const ending = b.slice(stem(t).length);
+  return `${keyStem}${ending}${num ? ` ${num[1]}` : ""}`;
+}
+
+/** Cechy z karty -> Zalety/Wady (wg katalogu) i opisy magii. */
+function sortCardQualities(tokens: string[], known: { qualities: string[]; flaws: string[] }) {
+  const qualities: string[] = [];
+  const flaws: string[] = [];
+  const magic: string[] = [];
+  for (const tok of tokens) {
+    if (MAGIC_RE.test(tok)) {
+      magic.push(tok);
+      continue;
+    }
+    const q = canonicalQuality(tok, [...known.qualities, ...known.flaws]);
+    if (known.flaws.includes(q)) flaws.push(q);
+    else qualities.push(q);
+  }
+  return { qualities, flaws, magic };
+}
+
 /** Pozycja katalogu po nazwie (bez wielkosci liter i polskich znakow). */
 function catalogWeapon(name: string): { def: WeaponDef; kind: "melee" | "ranged"; name: string } | undefined {
   const c = gameData.getWeaponsData();
@@ -79,7 +123,8 @@ function catalogWeapon(name: string): { def: WeaponDef; kind: "melee" | "ranged"
  * Obrazenia i BS (karta ma Obrazenia juz policzone); pozostale pola z karty.
  */
 export function weaponFromPdfRow(row: PdfRawWeapon): CharWeapon {
-  const hit = catalogWeapon(row.name);
+  const named = splitMagicName(row.name);
+  const hit = catalogWeapon(row.name) ?? catalogWeapon(named.base);
   const dmgText = row.damage.replace(/\s/g, "");
   const dmgNum = Number.parseInt(dmgText.replace(/^\+?BS/i, "").replace(/^\+/, ""), 10);
   const base: CharWeapon = hit
@@ -96,17 +141,20 @@ export function weaponFromPdfRow(row: PdfRawWeapon): CharWeapon {
         enc: row.enc,
         carried: true
       };
-  const fromCard = splitList(row.qualities);
+  // Karta laczy Zalety i Wady w jednym polu - podzial wg katalogu, nieznane jako Zalety.
+  const card = sortCardQualities(splitList(row.qualities), { qualities: base.qualities, flaws: base.flaws });
+  const magic = [named.magic, ...card.magic].filter(Boolean).join(", ");
+  const cardHasQualities = card.qualities.length + card.flaws.length > 0;
   return {
     ...base,
     name: row.name,
     group: row.group.trim() || base.group,
     reach: row.reach || base.reach,
-    // Karta laczy Zalety i Wady w jednym polu - nieznany podzial zostawiamy jako Zalety.
-    qualities: hit && fromCard.length === 0 ? base.qualities : hit ? fromCard.filter((q) => !base.flaws.includes(q)) : fromCard,
-    flaws: hit ? base.flaws : [],
+    qualities: hit && !cardHasQualities ? base.qualities : card.qualities,
+    flaws: hit ? (cardHasQualities ? card.flaws : base.flaws) : card.flaws,
     enc: row.enc || base.enc,
-    carried: row.carried
+    carried: row.carried,
+    ...(magic ? { magic } : {})
   };
 }
 
@@ -127,18 +175,23 @@ function parseLocations(text: string): string[] {
 /** Wiersz pancerza z karty PDF -> element pancerza postaci (katalog jako uzupelnienie). */
 export function armourFromPdfRow(row: PdfRawArmour): CharArmour {
   const c = gameData.getWeaponsData();
-  const key = Object.keys(c.armour).find((k) => gameData.normalize(k) === gameData.normalize(row.name));
+  const named = splitMagicName(row.name);
+  const find = (n: string) => Object.keys(c.armour).find((k) => gameData.normalize(k) === gameData.normalize(n));
+  const key = find(row.name) ?? find(named.base);
   const def = key ? c.armour[key] : undefined;
   const locations = parseLocations(row.locations);
   const ap = Number.parseInt(row.ap, 10);
+  const card = sortCardQualities(splitList(row.qualities), { qualities: def?.qualities ?? [], flaws: [] });
+  const magic = [named.magic, ...card.magic].filter(Boolean).join(", ");
   return {
     name: row.name,
     locations: locations.length ? locations : [...(def?.locations ?? [])],
     ap: Number.isFinite(ap) ? ap : (def?.ap ?? 0),
-    qualities: splitList(row.qualities).length ? splitList(row.qualities) : [...(def?.qualities ?? [])],
+    qualities: card.qualities.length ? card.qualities : [...(def?.qualities ?? [])],
     enc: row.enc || (def?.enc ?? ""),
     worn: row.worn,
-    penalty: def?.penalty
+    penalty: def?.penalty,
+    ...(magic ? { magic } : {})
   };
 }
 

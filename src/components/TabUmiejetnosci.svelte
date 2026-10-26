@@ -12,6 +12,14 @@
     type SpecInfo
   } from "../lib/specialization";
 
+  const PROF_LABEL = { scheme: "✕ Prof.", excluded: "⊘ Prof.", override: "★ Prof.", none: "☆ Prof." } as const;
+  const PROF_TITLE = {
+    scheme: "Z profesji — kliknij, by wyłączyć z rozwoju profesji (błąd lub decyzja MG)",
+    excluded: "Wyłączona z rozwoju profesji — kliknij, by przywrócić",
+    override: "Dodana ręcznie do rozwoju profesji — kliknij, by usunąć",
+    none: "Oznacz jako rozwój profesyjny (per postać)"
+  } as const;
+
   let textFilter = $state("");
   let attrFilter = $state("");
   let onlyDevelopable = $state(false);
@@ -202,11 +210,12 @@
           {/if}
           <button
             class="btn-sm prof"
-            class:on={row.override}
-            title="Oznacz jako rozwój profesyjny (per postać)"
-            onclick={() => store.toggleSkillOverride(row.name)}
+            class:on={row.prof === "override"}
+            class:off={row.prof === "excluded"}
+            title={PROF_TITLE[row.prof]}
+            onclick={() => store.toggleProf("skill", row.name)}
           >
-            {row.override ? "★ Prof." : "☆ Prof."}
+            {PROF_LABEL[row.prof]}
           </button>
           {#if row.entry.is_new}
             <button class="btn-sm danger" onclick={() => store.removeNewSkill(row.name)}>Usuń</button>
@@ -228,6 +237,9 @@
         </div>
         <div class="btns">
           <button class="btn-sm success" onclick={() => addPhantom(ph)}>{ph.slot ? "Wybierz…" : "+ Dodaj"}</button>
+          {#if !ph.slot}
+            <button class="btn-sm ghost" title={PROF_TITLE.scheme} onclick={() => store.toggleProf("skill", ph.name)}>✕</button>
+          {/if}
         </div>
       </div>
     {/each}
@@ -369,6 +381,11 @@
     border-color: var(--dev-border);
     background: var(--dev-bg);
     color: var(--info-strong);
+  }
+
+  .prof.off {
+    border-color: var(--danger);
+    color: var(--danger-strong);
   }
 
   .empty {

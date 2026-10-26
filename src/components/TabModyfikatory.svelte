@@ -127,8 +127,12 @@
 
   <div class="controls panel">
     <div class="row1">
-      <button class="primary" onclick={openCatalog}>Dodaj z katalogu</button>
-      <button class="ghost" onclick={openCustom}>Dodaj własny</button>
+      {#if store.gmMode}
+        <button class="primary" onclick={openCatalog}>Dodaj z katalogu</button>
+        <button class="ghost" onclick={openCustom}>Dodaj własny</button>
+      {:else}
+        <span class="text-dim">Dodawanie i edycja modyfikatorów — tylko w trybie MG (przełącznik na górze).</span>
+      {/if}
       <span class="count text-dim">Modyfikatory: {mods.filter((m) => m.active).length} aktywne / {mods.length}</span>
     </div>
     {#if totals.length}
@@ -155,6 +159,7 @@
             {#if !mod.active}<span class="chip tag warning">wyłączony</span>{/if}
           </div>
           <div class="btns">
+            {#if store.gmMode}
             <label class="check">
               <input
                 type="checkbox"
@@ -165,6 +170,7 @@
             </label>
             <button class="btn-sm ghost" onclick={() => openEdit(mod)}>✎ Edytuj</button>
             <button class="btn-sm danger" onclick={() => removeMod(mod)}>Usuń</button>
+            {/if}
           </div>
         </div>
         {#if labels.length}

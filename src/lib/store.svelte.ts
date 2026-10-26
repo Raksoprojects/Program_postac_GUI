@@ -116,6 +116,14 @@ export interface PhantomEntry {
 }
 
 /** Zapamietany wybor specjalizacji (do prezentacji i cofania w UI). */
+/** Wybor profesji do sprostowania po wczytaniu karty. */
+export interface ChoiceReview {
+  slot: ChoiceSlot;
+  kind: "skill" | "talent";
+  /** Posiadane pozycje pasujace do wyboru. */
+  candidates: string[];
+}
+
 export interface ChoiceEntry {
   key: string;
   profession: string;
@@ -131,6 +139,8 @@ export interface SkillRow {
   total: number;
   developable: boolean;
   override: boolean;
+  /** Stan rozwoju profesyjnego (przycisk Prof.). */
+  prof: "scheme" | "excluded" | "override" | "none";
   maxBuy: number;
   /** Umiejetnosc zarobkowa profesji (pkt 19) - wyswietlana kursywa. */
   earning: boolean;
@@ -142,6 +152,8 @@ export interface TalentRow {
   max: number | null;
   developable: boolean;
   override: boolean;
+  /** Stan rozwoju profesyjnego (przycisk Prof.). */
+  prof: "scheme" | "excluded" | "override" | "none";
 }
 
 /**
@@ -184,6 +196,35 @@ class CharacterStore {
   /** Reczne oznaczenia rozwoju profesyjnego (per-postac, na razie w pamieci). */
   overrideSkills = $state(new Set<string>());
   overrideTalents = $state(new Set<string>());
+  /** Tryb MG: modyfikatory (dodawanie/edycja) i generator przedmiotow magicznych. */
+  gmMode = $state(false);
+
+  setGmMode(on: boolean): void {
+    if (this.gmMode === on) return;
+    this.gmMode = on;
+    saveSettings({ gmMode: on });
+    this.touch();
+  }
+
+  /** Czy postac ma modyfikatory (zakladka widoczna takze bez trybu MG). */
+  get hasModifiers(): boolean {
+    void this.tick;
+    return this.dm.modifiers.length > 0;
+  }
+
+  /** Liczba przedmiotow magicznych: z generatora oraz bron/pancerz z magia. */
+  get magicItemCount(): number {
+    void this.tick;
+    return (
+      this.dm.magicItems.length +
+      this.dm.weapons.filter((w) => w.magic).length +
+      this.dm.armour.filter((a) => a.magic).length
+    );
+  }
+
+  /** Pozycje profesji recznie wylaczone z rozwoju (nie podswietlaja sie, koszt spoza profesji). */
+  excludedSkills = $state(new Set<string>());
+  excludedTalents = $state(new Set<string>());
 
   /** Chronologiczny log operacji. */
   history = $state<HistoryEntry[]>([]);
@@ -228,6 +269,7 @@ class CharacterStore {
         this.sourceFilter = sf;
       }
       this.showEvil = settings.showEvil === true;
+      this.gmMode = settings.gmMode === true;
       await gameData.loadGameData(import.meta.env.BASE_URL, this.ruleset);
       this.restoreAutosave();
       this.ready = true;
@@ -361,6 +403,8 @@ class CharacterStore {
       history: this.history,
       overrideSkills: [...this.overrideSkills],
       overrideTalents: [...this.overrideTalents],
+      excludedSkills: [...this.excludedSkills],
+      excludedTalents: [...this.excludedTalents],
       // Niezatwierdzone wydatki: po odswiezeniu zaliczane do "wydanych".
       pendingSpent: this.engine.spent
     });
@@ -376,6 +420,8 @@ class CharacterStore {
         : [];
       this.overrideSkills = new Set(snap.overrideSkills ?? []);
       this.overrideTalents = new Set(snap.overrideTalents ?? []);
+      this.excludedSkills = new Set(snap.excludedSkills ?? []);
+      this.excludedTalents = new Set(snap.excludedTalents ?? []);
       // Zmiany niezatwierdzone przed odswiezeniem nie da sie cofnac (pending nie jest
       // zapisywany) - zatwierdzamy je: PD do "wydanych", pozycje bez znacznika "nowa".
       this.dm.finalizePending(Number(snap.pendingSpent) || 0);
@@ -417,17 +463,56 @@ class CharacterStore {
   }
 
   skillDevelopable(name: string): boolean {
+    if (this.excludedSkills.has(name)) return false;
     if (this.overrideSkills.has(name)) return true;
+    return this.skillInScheme(name);
+  }
+
+  talentDevelopable(name: string): boolean {
+    if (this.excludedTalents.has(name)) return false;
+    if (this.overrideTalents.has(name)) return true;
+    return this.talentInScheme(name);
+  }
+
+  /** Umiejetnosc rozwijalna wg schematu profesji (bez recznych zmian). */
+  private skillInScheme(name: string): boolean {
     const dev = this.developable();
     if (dev.resolved && dev.skills.size) return isSkillDevelopable(name, dev);
     return Boolean(this.dm.skills[name]?.profession_available);
   }
 
-  talentDevelopable(name: string): boolean {
-    if (this.overrideTalents.has(name)) return true;
+  private talentInScheme(name: string): boolean {
     const dev = this.developable();
     if (dev.resolved && dev.talents.size) return isTalentDevelopable(name, dev);
     return Boolean(this.dm.talents[name]?.profession_available);
+  }
+
+  /** Reczne pozycje rozwoju profesji: "scheme" (z profesji), "excluded", "override", "none". */
+  profState(kind: "skill" | "talent", name: string): "scheme" | "excluded" | "override" | "none" {
+    void this.tick;
+    const excluded = kind === "skill" ? this.excludedSkills : this.excludedTalents;
+    const override = kind === "skill" ? this.overrideSkills : this.overrideTalents;
+    if (excluded.has(name)) return "excluded";
+    if (override.has(name)) return "override";
+    return (kind === "skill" ? this.skillInScheme(name) : this.talentInScheme(name)) ? "scheme" : "none";
+  }
+
+  /**
+   * Przelacza rozwoj profesyjny pozycji: z profesji -> wylaczona (blad danych,
+   * decyzja MG), wylaczona -> przywrocona, zwykla -> dodana recznie i z powrotem.
+   */
+  toggleProf(kind: "skill" | "talent", name: string): void {
+    const state = this.profState(kind, name);
+    const key = kind === "skill" ? "Skills" : "Talents";
+    const excluded = new Set(this[`excluded${key}`]);
+    const override = new Set(this[`override${key}`]);
+    if (state === "excluded") excluded.delete(name);
+    else if (state === "override") override.delete(name);
+    else if (state === "scheme") excluded.add(name);
+    else override.add(name);
+    this[`excluded${key}`] = excluded;
+    this[`override${key}`] = override;
+    this.touch();
   }
 
   private isOutOfProfession(type: AdvancementType, name: string): boolean {
@@ -472,6 +557,8 @@ class CharacterStore {
   private clearDevelopableOverrides(): void {
     if (this.overrideSkills.size) this.overrideSkills = new Set<string>();
     if (this.overrideTalents.size) this.overrideTalents = new Set<string>();
+    if (this.excludedSkills.size) this.excludedSkills = new Set<string>();
+    if (this.excludedTalents.size) this.excludedTalents = new Set<string>();
   }
 
   // ----- Snapshoty dla widokow ------------------------------------------
@@ -490,6 +577,43 @@ class CharacterStore {
     const title = gameData.levelDisplayTitle(name, this.dm.currentCareerLevel, sex);
     const career = gameData.professionDisplayName(name, sex);
     return `${career} (poz. ${this.dm.currentCareerLevel}${title && title !== career ? ` — ${title}` : ""})`;
+  }
+
+  // ----- Opis postaci (imie, rasa, wiek, wyglad, ambicje) ------------------
+
+  get characterSpecies(): string {
+    void this.tick;
+    return this.dm.characterSpecies;
+  }
+
+  get details(): Record<string, string> {
+    void this.tick;
+    return { ...this.dm.details };
+  }
+
+  setCharacterName(name: string): void {
+    const v = name.trim() || "Nowa Postać";
+    if (this.dm.characterName === v) return;
+    this.dm.characterName = v;
+    this.touch();
+  }
+
+  /** Rasa postaci; znana rasa zmienia tez Zywotnosc liczona z cech (Niziolek bez BS). */
+  setCharacterSpecies(species: string): void {
+    const v = species.trim();
+    if (this.dm.characterSpecies === v) return;
+    this.dm.characterSpecies = v;
+    this.dm.recomputeWounds();
+    this.addHistory("Zmieniono rasę", v || "—");
+    this.touch();
+  }
+
+  setDetail(key: string, value: string): void {
+    const v = value.trim();
+    if ((this.dm.details[key] ?? "") === v) return;
+    if (v) this.dm.details[key] = v;
+    else delete this.dm.details[key];
+    this.touch();
   }
 
   /** Przeznaczenie do wyswietlenia i maksimum Punktow Szczescia (talent Szczescie). */
@@ -594,6 +718,7 @@ class CharacterStore {
           this.dm.skillModifier(name),
         developable: this.skillDevelopable(name),
         override: this.overrideSkills.has(name),
+        prof: this.profState("skill", name),
         maxBuy: this.engine.maxAdvancements("umiejetnosc", name),
         earning: isEarning(name)
       }))
@@ -635,7 +760,8 @@ class CharacterStore {
         entry,
         max: this.dm.talentMaxAdvances(name),
         developable: this.talentDevelopable(name),
-        override: this.overrideTalents.has(name)
+        override: this.overrideTalents.has(name),
+        prof: this.profState("talent", name)
       }))
       .sort((a, b) => a.name.localeCompare(b.name, "pl"));
   }
@@ -652,7 +778,7 @@ class CharacterStore {
     // inną pisownią nie może być pokazany jako nieposiadany (pkt 4).
     const out: PhantomEntry[] = [];
     for (const name of dev.talents) {
-      if (gameData.findOwnedName(this.dm.talents, name)) continue;
+      if (gameData.findOwnedName(this.dm.talents, name) || this.excludedTalents.has(name)) continue;
       out.push({ name });
     }
     for (const slot of dev.talentSlots) out.push({ name: slot.scheme, slot });
@@ -671,7 +797,7 @@ class CharacterStore {
     const out: PhantomEntry[] = [];
     for (const name of dev.skills) {
       // findOwnedSkill uwzglednia specjalizacje/grupy i roznice pisowni (pkt 4).
-      if (!gameData.findOwnedSkill(this.dm.skills, name)) out.push({ name });
+      if (!gameData.findOwnedSkill(this.dm.skills, name) && !this.excludedSkills.has(name)) out.push({ name });
     }
     for (const slot of dev.skillSlots) out.push({ name: slot.scheme, slot });
     return out.sort((a, b) => a.name.localeCompare(b.name, "pl"));
@@ -1402,6 +1528,8 @@ class CharacterStore {
     this.unlinkPdf();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
+    this.excludedSkills = new Set();
+    this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Utworzono nową postać", name);
     this.touch();
@@ -1417,6 +1545,8 @@ class CharacterStore {
     this.unlinkPdf();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
+    this.excludedSkills = new Set();
+    this.excludedTalents = new Set();
     this.history = [];
     this.addHistory(
       "Utworzono postać (kreator)",
@@ -1453,6 +1583,8 @@ class CharacterStore {
     this.unlinkPdf();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
+    this.excludedSkills = new Set();
+    this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Wczytano postać z JSON", this.dm.characterName);
     this.touch();
@@ -1485,6 +1617,8 @@ class CharacterStore {
     this.engine.reset();
     this.overrideSkills = new Set();
     this.overrideTalents = new Set();
+    this.excludedSkills = new Set();
+    this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Wczytano postać z PDF", this.dm.characterName);
     this.touch();
@@ -1500,6 +1634,9 @@ class CharacterStore {
   /** Pozycje z karty bez odpowiednika w bazie - okno dopasowania po wczytaniu. */
   pdfReview = $state<UnmatchedItem[]>([]);
 
+  /** Wybory "albo"/"(Dowolna)" w profesji, ktorych nie da sie odczytac z karty. */
+  pdfChoiceReview = $state<ChoiceReview[]>([]);
+
   /** Wczytuje karte z pliku; uchwyt (gdy jest) pozwala potem zapisac do tego samego pliku. */
   async loadPdfFile(file: File, handle: FileHandleLike | null): Promise<boolean> {
     const ok = await this.loadPdfBytes(new Uint8Array(await file.arrayBuffer()));
@@ -1507,7 +1644,44 @@ class CharacterStore {
     this.pdfHandle = handle;
     this.pdfFileName = file.name;
     this.pdfReview = this.dm.unmatchedPdfItems();
+    this.pdfChoiceReview = this.ambiguousChoices();
     return true;
+  }
+
+  /**
+   * Nierozstrzygniete wybory profesji, dla ktorych postac ma pasujace pozycje
+   * (np. "Broń Biała (Podstawowa albo Dwuręczna)" przy obu posiadanych) - karta
+   * nie mowi, co wybral gracz, wiec pytamy.
+   */
+  ambiguousChoices(): ChoiceReview[] {
+    const dev = this.developable();
+    if (!dev.resolved) return [];
+    const out: ChoiceReview[] = [];
+    for (const slot of dev.skillSlots) {
+      const candidates = this.slotCandidates(slot, "skill");
+      if (candidates.length) out.push({ slot, kind: "skill", candidates });
+    }
+    for (const slot of dev.talentSlots) {
+      const candidates = this.slotCandidates(slot, "talent");
+      if (candidates.length) out.push({ slot, kind: "talent", candidates });
+    }
+    return out;
+  }
+
+  /** Rozstrzyga wybor z okna sprostowania (pozycja juz posiadana - bez kosztu). */
+  resolveChoiceReview(item: ChoiceReview, name: string): boolean {
+    const r =
+      item.kind === "skill"
+        ? this.chooseSkillSlot(item.slot, name, true)
+        : this.chooseTalentSlot(item.slot, name, undefined, true);
+    if (!r.ok) return false;
+    this.pdfChoiceReview = this.pdfChoiceReview.filter((x) => x !== item);
+    return true;
+  }
+
+  /** Pomija wybor (zostaje do rozstrzygniecia w zakladce Umiejetnosci/Talenty). */
+  skipChoiceReview(item: ChoiceReview): void {
+    this.pdfChoiceReview = this.pdfChoiceReview.filter((x) => x !== item);
   }
 
   /** Odlacza plik PDF (nowa postac, JSON, kreator). */
@@ -1515,6 +1689,7 @@ class CharacterStore {
     this.pdfHandle = null;
     this.pdfFileName = "";
     this.pdfReview = [];
+    this.pdfChoiceReview = [];
   }
 
   /** Dopasowuje pozycje z karty do wpisu z bazy. */

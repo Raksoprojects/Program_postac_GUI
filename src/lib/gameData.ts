@@ -593,9 +593,11 @@ export function nameSimilarity(a: string, b: string): number {
  * Najblizsze nazwy z bazy dla pozycji z karty spoza bazy: talenty (z wariantami
  * specjalizacji), umiejetnosci, bron, pancerz.
  */
-export function suggestMatches(kind: "talent" | "skill" | "weapon" | "armour", name: string, limit = 6): string[] {
+export function suggestMatches(kind: "talent" | "skill" | "weapon" | "armour" | "quality", name: string, limit = 6): string[] {
   let pool: string[];
-  if (kind === "talent" || kind === "skill") {
+  if (kind === "quality") {
+    pool = Object.keys(weaponsData.qualities);
+  } else if (kind === "talent" || kind === "skill") {
     const base = kind === "talent" ? allTalentNames() : allSkillNames();
     const set = new Set(base);
     for (const n of base) {
@@ -756,8 +758,9 @@ export function equipmentQualityDescription(q: string): string {
   const base = q.replace(/\s*\(?\d+\w?\)?$/, "").trim();
   const d = weaponsData.qualities;
   if (d[base]) return d[base];
-  // Odmiana rodzaju: "Giętka"/"Giętkie" -> "Giętki", "Nieprzebijalne" -> "Nieprzebijalny".
-  const stemOf = (s: string) => s.replace(/(ie|a|e|y|i)$/, "");
+  // Odmiana rodzaju: "Giętka"/"Giętkie" -> "Giętki", "Nieprzebijalne" -> "Nieprzebijalny";
+  // bez wielkosci liter i polskich znakow.
+  const stemOf = (s: string) => normalize(s).replace(/(ie|a|e|y|i)$/, "");
   const stem = stemOf(base);
   const hit = Object.keys(d).find((k) => stemOf(k) === stem);
   return hit ? d[hit] : "";
@@ -1194,10 +1197,12 @@ export function resolveSchemeEntry(
   const chosen = choices[key];
   if (chosen) return { name: chosen };
   if (info.kind === "choice") {
-    for (const opt of info.options) {
-      const hit = ownedKey(owned, buildSpecializedName(info.base, opt));
-      if (hit) return { name: hit };
-    }
+    // Jedna posiadana opcja - to ona; kilka (np. Broń Biała Podstawowa i Dwuręczna)
+    // - nie wiadomo, ktora wybral gracz: slot czeka na decyzje.
+    const hits = info.options
+      .map((opt) => ownedKey(owned, buildSpecializedName(info.base, opt)))
+      .filter((h): h is string => Boolean(h));
+    if (hits.length === 1) return { name: hits[0] };
   }
   return {
     slot: { key, profession: resolveProfessionName(profession) ?? profession, level, scheme }

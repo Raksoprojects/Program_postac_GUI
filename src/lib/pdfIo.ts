@@ -254,7 +254,22 @@ export interface PdfExtractResult {
   /** Bron i pancerz ze strony 2 karty. */
   weapons?: PdfRawWeapon[];
   armour?: PdfRawArmour[];
+  /** Opis postaci (wiek, wzrost, wlosy, oczy, status, ambicje). */
+  details?: Record<string, string>;
 }
+
+/** Pola opisu postaci na karcie: klucz CharacterDetails -> nazwa pola PDF. */
+export const PDF_DETAIL_FIELDS: Record<string, string> = {
+  age: "Wiek",
+  height: "Wzrost",
+  hair: "Włosy",
+  eyes: "Oczy",
+  status: "Status",
+  ambitionShort: "Ambicja krótkoterminowa",
+  ambitionLong: "Ambicja długoterminowa",
+  partyAmbitionShort: "Ambicja drużyny krótkoterminowa",
+  partyAmbitionLong: "Ambicja drużyny długoterminowa"
+};
 
 // ---------------------------------------------------------------------------
 // Import
@@ -464,8 +479,15 @@ export async function extractPdfCharacterData(
   }
   pdfMapping.talents_free = talentsFree;
 
+  const details: Record<string, string> = {};
+  for (const [key, field] of Object.entries(PDF_DETAIL_FIELDS)) {
+    const v = readFieldValue(index, normalizePdfFieldName(field));
+    if (v) details[key] = v;
+  }
+
   return {
     character_name: readFieldValue(index, "imie") || "Brak Imienia",
+    details,
     attributes,
     skills,
     talents,
@@ -554,6 +576,8 @@ export interface PdfWritePayload {
   extraTalents?: { name: string; advances?: string; description: string }[];
   /** Tekst pola "Mutacje" (krotka lista). */
   mutations?: string;
+  /** Opis postaci (klucze PDF_DETAIL_FIELDS); brak klucza = pole bez zmian. */
+  details?: Record<string, string>;
   /** Bron (wiersze NazwaBrońN). */
   weapons?: PdfWeaponRow[];
   /** Pancerz (wiersze NazwaRowN). */
@@ -864,6 +888,11 @@ export async function writePdfCharacterData(
   // Bron i pancerz -> strona 2. Puste listy nie czyszcza karty (np. wpisy reczne w PDF).
   const has = (name: string) =>
     index.byName[name] ? name : fieldNameFor(index, normalizePdfFieldName(name));
+  // Opis postaci (wiek, wzrost... ambicje).
+  for (const [key, value] of Object.entries(payload.details ?? {})) {
+    const field = PDF_DETAIL_FIELDS[key];
+    if (field) setUpdate(has(field), value);
+  }
   const checks: Record<string, boolean> = {};
   if (payload.weapons?.length) {
     for (let i = 1; i <= 7; i++) {

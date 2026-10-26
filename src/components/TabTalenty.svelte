@@ -14,6 +14,14 @@
     type SpecInfo
   } from "../lib/specialization";
 
+  const PROF_LABEL = { scheme: "✕ Prof.", excluded: "⊘ Prof.", override: "★ Prof.", none: "☆ Prof." } as const;
+  const PROF_TITLE = {
+    scheme: "Z profesji — kliknij, by wyłączyć z rozwoju profesji (błąd lub decyzja MG)",
+    excluded: "Wyłączony z rozwoju profesji — kliknij, by przywrócić",
+    override: "Dodany ręcznie do rozwoju profesji — kliknij, by usunąć",
+    none: "Oznacz jako rozwój profesyjny (per postać)"
+  } as const;
+
   let textFilter = $state("");
   let onlyDevelopable = $state(false);
   let expandedDesc = $state<Record<string, boolean>>({});
@@ -297,11 +305,12 @@
             >
             <button
               class="btn-sm prof"
-              class:on={row.override}
-              title="Oznacz jako rozwój profesyjny (per postać)"
-              onclick={() => store.toggleTalentOverride(row.name)}
+              class:on={row.prof === "override"}
+              class:off={row.prof === "excluded"}
+              title={PROF_TITLE[row.prof]}
+              onclick={() => store.toggleProf("talent", row.name)}
             >
-              {row.override ? "★ Prof." : "☆ Prof."}
+              {PROF_LABEL[row.prof]}
             </button>
             {#if row.entry.is_custom}
               <button class="btn-sm ghost" onclick={() => openMaxEdit(row.name)}>✎ Maks</button>
@@ -332,7 +341,12 @@
             <strong>{ph.name}</strong> +
             {#if ph.slot}<span class="chip tag" title="Wybór zostanie zapamiętany jako talent profesji">wybór</span>{/if}
           </div>
-          <button class="btn-sm success" onclick={() => addTalentPhantom(ph)}>{ph.slot ? "Wybierz…" : "+ Dodaj"}</button>
+          <div class="ph-btns">
+            <button class="btn-sm success" onclick={() => addTalentPhantom(ph)}>{ph.slot ? "Wybierz…" : "+ Dodaj"}</button>
+            {#if !ph.slot}
+              <button class="btn-sm ghost" title={PROF_TITLE.scheme} onclick={() => store.toggleProf("talent", ph.name)}>✕</button>
+            {/if}
+          </div>
         </div>
         {#if ph.description}
           <p class="desc text-dim">ⓘ {ph.description}</p>
@@ -550,11 +564,17 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .btns {
+  .btns,
+  .ph-btns {
     display: flex;
     gap: var(--space-1);
     margin-left: auto;
     flex-wrap: wrap;
+  }
+
+  .prof.off {
+    border-color: var(--danger);
+    color: var(--danger-strong);
   }
 
   .prof.on {

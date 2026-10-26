@@ -733,6 +733,8 @@ export interface CharWeapon {
   shield?: number;
   /** Przy sobie (karta PDF). */
   carried: boolean;
+  /** Magia przedmiotu (runy, zaklecia) - pokazywany tez w Przedmiotach magicznych. */
+  magic?: string;
   note?: string;
 }
 
@@ -745,6 +747,8 @@ export interface CharArmour {
   enc: string;
   /** Zalozony - liczy sie do PP. */
   worn: boolean;
+  /** Magia przedmiotu (runy, zaklecia) - pokazywany tez w Przedmiotach magicznych. */
+  magic?: string;
   penalty?: string;
 }
 

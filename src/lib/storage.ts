@@ -15,6 +15,9 @@ export interface AutosaveSnapshot {
   history: unknown;
   overrideSkills: string[];
   overrideTalents: string[];
+  /** Pozycje profesji recznie wylaczone z rozwoju. */
+  excludedSkills?: string[];
+  excludedTalents?: string[];
   /** PD wydane na niezatwierdzone zmiany w chwili zapisu. */
   pendingSpent?: number;
 }
@@ -25,6 +28,8 @@ export interface AppSettings {
   sourceFilter?: string;
   /** Pokazywac "profesje zla" (Chaos) przy wyborze profesji. */
   showEvil?: boolean;
+  /** Tryb MG (modyfikatory, generator przedmiotow magicznych). */
+  gmMode?: boolean;
 }
 
 /** Odczytuje globalne ustawienia (wariant zasad, filtr zrodel). */

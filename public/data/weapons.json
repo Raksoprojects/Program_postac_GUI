@@ -792,8 +792,7 @@
       "reach": "Średnia",
       "twoHanded": true,
       "qualities": [
-        "Ogłuszający",
-        "Przebijający"
+        "Ogłuszający albo Przebijający"
       ],
       "flaws": [
         "Powolny"
@@ -936,8 +935,7 @@
       "reach": "Średnia",
       "twoHanded": true,
       "qualities": [
-        "Przebijająca",
-        "Ogłuszająca"
+        "Ogłuszająca albo Przebijająca"
       ],
       "flaws": [],
       "enc": "3",

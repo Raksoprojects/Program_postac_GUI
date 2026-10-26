@@ -100,6 +100,7 @@ npm test         # testy jednostkowe (Vitest)
 | `TabTalenty.svelte` | Zakładka **Talenty**: dodawanie z listy/własnych, maksima, opisy. |
 | `TabMagia.svelte` | Zakładka **Zaklęcia/Modlitwy**: znane zaklęcia (wg tradycji), błogosławieństwa z talentu, cuda; okno wyszukiwania całej bazy z kosztem, Zgodą MG i opcją „bez kosztu PD”. |
 | `TabModyfikatory.svelte` | Zakładka **Modyfikatory**: katalog mutacji/wampiryzmu/darów, modyfikatory własne, włączanie/wyłączanie, edycja. |
+| `CharacterDetails.svelte` | Panel **Opis postaci** pod podsumowaniem: imię, rasa, płeć, wiek, wzrost, włosy, oczy, status, ambicje — edycja; odczyt z karty PDF i zapis na kartę. |
 | `TabKartaPdf.svelte` | Zakładka **Karta PDF**: podgląd karty z bieżącym stanem postaci, generowany tylko po wejściu w zakładkę i przyciskiem „Odśwież” (w telefonie — „Otwórz w nowej karcie”). |
 | `PdfReviewModal.svelte` | Okno po wczytaniu PDF: pozycje z karty spoza bazy (talenty, umiejętności, broń, pancerz) — dopasowanie do pozycji z bazy (podpowiedzi `gameData.suggestMatches`) albo zostawienie jako własne. |
 | `TabBron.svelte` | Zakładka **Broń i pancerz**: broń i pancerz z katalogu lub własne, wartość testu (umiejętność albo sama cecha), Obrażenia z BS, PP na lokacjach (+BWt), Tarcza, Obciążenie. Eksport na stronę 2 karty PDF. |

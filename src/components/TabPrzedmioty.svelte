@@ -74,20 +74,37 @@
   }
 
   let owned = $derived(store.magicItems);
+  /** Bron i pancerz z magia (runy, zaklecia) - pokazywane takze tutaj. */
+  let magicGear = $derived([
+    ...store.weapons.map((w, index) => ({ kind: "weapon" as const, index, name: w.name, magic: w.magic ?? "" })),
+    ...store.armour.map((a, index) => ({ kind: "armour" as const, index, name: a.name, magic: a.magic ?? "" }))
+  ].filter((g) => g.magic));
 </script>
 
 <section class="tab">
   <div class="panel owned">
     <h3>Przedmioty magiczne postaci</h3>
+    {#each magicGear as g (g.kind + g.index)}
+      <div class="gear">
+        <span class="icon">✦</span>
+        <b>{g.name}</b>
+        <span class="text-dim small">{g.kind === "weapon" ? "Broń" : "Pancerz"} (zakładka Broń i pancerz)</span>
+        <div class="small">{g.magic}</div>
+      </div>
+    {/each}
     {#if owned.length}
       {#each owned as a, i (i)}
-        <ArtefactCard artefact={a} compact onremove={() => store.removeMagicItem(i)} />
+        <ArtefactCard artefact={a} compact onremove={store.gmMode ? () => store.removeMagicItem(i) : undefined} />
       {/each}
-    {:else}
-      <p class="text-dim small">Brak. Wylosuj przedmiot poniżej i kliknij „Dodaj do postaci” — zapisze się w pliku postaci (JSON).</p>
+    {:else if !magicGear.length}
+      <p class="text-dim small">
+        Brak.{store.gmMode ? " Wylosuj przedmiot poniżej i kliknij „Dodaj do postaci” — zapisze się w pliku postaci (JSON)." : ""}
+        Magiczną broń lub pancerz oznaczysz przyciskiem ✦ w zakładce Broń i pancerz.
+      </p>
     {/if}
   </div>
 
+  {#if store.gmMode}
   <div class="panel controls">
     <h3>Generator przedmiotów magicznych</h3>
     {#if loadError}
@@ -144,9 +161,24 @@
   {#each results as e (e.id)}
     <ArtefactCard artefact={e.artefact} saved={e.saved} onsave={() => save(e)} onreroll={() => reroll(e.id)} onremove={() => remove(e.id)} />
   {/each}
+  {/if}
 </section>
 
 <style>
+  .gear {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .gear .icon {
+    color: var(--accent-strong);
+  }
+  .gear .small {
+    flex-basis: 100%;
+  }
   .tab {
     display: flex;
     flex-direction: column;
