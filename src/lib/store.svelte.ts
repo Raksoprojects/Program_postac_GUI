@@ -212,14 +212,22 @@ class CharacterStore {
     return this.dm.modifiers.length > 0;
   }
 
-  /** Liczba przedmiotow magicznych: z generatora oraz bron/pancerz z magia. */
-  get magicItemCount(): number {
-    void this.tick;
-    return (
-      this.dm.magicItems.length +
-      this.dm.weapons.filter((w) => w.magic).length +
-      this.dm.armour.filter((a) => a.magic).length
-    );
+  /** Dodaje wlasny przedmiot magiczny (spisany z karty albo od MG). */
+  addCustomMagicItem(name: string, description: string): void {
+    const n = name.trim();
+    if (!n) return;
+    this.addMagicItem({
+      category: "wlasny",
+      categoryName: "Własny",
+      name: n,
+      lines: description.trim() ? [{ text: description.trim() }] : [],
+      qualities: [],
+      flaws: [],
+      cursed: false,
+      spells: [],
+      runes: [],
+      source: "Wpisany ręcznie"
+    });
   }
 
   /** Pozycje profesji recznie wylaczone z rozwoju (nie podswietlaja sie, koszt spoza profesji). */

@@ -44,14 +44,10 @@
 
   let activeTab = $state<(typeof tabs)[number]["id"]>("cechy");
 
-  // Modyfikatory i przedmioty magiczne: zawsze w trybie MG; bez niego tylko,
-  // gdy postac je ma (podglad bez dodawania).
+  // Modyfikatory: zawsze w trybie MG; bez niego tylko, gdy postac je ma (podglad
+  // bez dodawania). Przedmioty magiczne zawsze - generator tylko w trybie MG.
   let visibleTabs = $derived(
-    tabs.filter((t) =>
-      t.id === "modyfikatory" ? store.gmMode || store.hasModifiers :
-      t.id === "przedmioty" ? store.gmMode || store.magicItemCount > 0 :
-      true
-    )
+    tabs.filter((t) => (t.id === "modyfikatory" ? store.gmMode || store.hasModifiers : true))
   );
   $effect(() => {
     if (!visibleTabs.some((t) => t.id === activeTab)) activeTab = "cechy";

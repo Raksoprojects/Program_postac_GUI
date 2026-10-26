@@ -1072,15 +1072,22 @@ export function resolveCareerPath(pathText: string): CareerPathStep[] {
   const steps: CareerPathStep[] = [];
   if (!pathText) return steps;
   for (const raw of String(pathText).split(",")) {
-    const title = raw.trim();
+    let title = raw.trim();
     if (!title) continue;
+    // Eksport dopisuje poziom: "Piromanta 2" albo "Piromanta (2)".
+    let explicitLevel: number | null = null;
+    const lv = /^(.*?)\s*\(?\s*([1-5])\s*\)?$/.exec(title);
+    if (lv && findCareerByTitle(lv[1]).length) {
+      title = lv[1].trim();
+      explicitLevel = Number(lv[2]);
+    }
     const candidates = findCareerByTitle(title);
     if (candidates.length) {
       const best = candidates[0];
       steps.push({
         title,
         profession: best.profession,
-        level: best.level,
+        level: explicitLevel ?? best.level,
         resolved: true
       });
     } else {

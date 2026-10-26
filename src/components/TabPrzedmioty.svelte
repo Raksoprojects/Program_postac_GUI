@@ -74,6 +74,14 @@
   }
 
   let owned = $derived(store.magicItems);
+  // Reczne wpisanie przedmiotu (spisanego z karty albo od MG) - bez trybu MG.
+  let cName = $state("");
+  let cDesc = $state("");
+  function addCustom() {
+    store.addCustomMagicItem(cName, cDesc);
+    cName = "";
+    cDesc = "";
+  }
   /** Bron i pancerz z magia (runy, zaklecia) - pokazywane takze tutaj. */
   let magicGear = $derived([
     ...store.weapons.map((w, index) => ({ kind: "weapon" as const, index, name: w.name, magic: w.magic ?? "" })),
@@ -94,7 +102,11 @@
     {/each}
     {#if owned.length}
       {#each owned as a, i (i)}
-        <ArtefactCard artefact={a} compact onremove={store.gmMode ? () => store.removeMagicItem(i) : undefined} />
+        <ArtefactCard
+          artefact={a}
+          compact
+          onremove={store.gmMode || a.category === "wlasny" ? () => store.removeMagicItem(i) : undefined}
+        />
       {/each}
     {:else if !magicGear.length}
       <p class="text-dim small">
@@ -102,6 +114,11 @@
         Magiczną broń lub pancerz oznaczysz przyciskiem ✦ w zakładce Broń i pancerz.
       </p>
     {/if}
+    <div class="custom">
+      <input placeholder="Nazwa przedmiotu (np. Amulet z karty)" bind:value={cName} aria-label="Nazwa przedmiotu" />
+      <input class="grow" placeholder="Opis działania" bind:value={cDesc} aria-label="Opis przedmiotu" />
+      <button class="btn-sm" disabled={!cName.trim()} onclick={addCustom}>+ Dodaj ręcznie</button>
+    </div>
   </div>
 
   {#if store.gmMode}
@@ -165,6 +182,16 @@
 </section>
 
 <style>
+  .custom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .custom .grow {
+    flex: 1;
+    min-width: calc(180px * var(--ui-scale));
+  }
   .gear {
     display: flex;
     flex-wrap: wrap;
