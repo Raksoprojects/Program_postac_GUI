@@ -174,7 +174,8 @@ function parseLocations(text: string): string[] {
 
 /** Inne nazwy pancerzy (po normalize) -> pozycja katalogu. */
 const ARMOUR_ALIASES: Record<string, string> = {
-  "kolcza spodnica": "Kolczy fartuch",
+  "kolcza spodnica": "Spódnica Kolcza",
+  "kolczy fartuch": "Spódnica Kolcza",
   "helm plytowy (otwarty)": "Hełm otwarty",
   "helm plytowy": "Hełm",
   "helm gorniczy": "Hełm górniczy (otwarty)",

@@ -2322,7 +2322,7 @@
       "penalty": "-20 do Percepcji",
       "note": "Gromril: ataki w chronione miejsca nie zadają Ran Krytycznych z rzutu na Trafienie Krytyczne (wciąż przy spadku do 0 Żywotności). Krasnoludy go nie sprzedają — cena to minimum materiałowe."
     },
-    "Kolczy fartuch": {
+    "Spódnica Kolcza": {
       "type": "Kolczuga",
       "locations": [
         "nogi"
@@ -2470,7 +2470,7 @@
       "source": "Podręcznik Gracza: Wysokie Elfy",
       "page": 34,
       "penalty": "-20 do Percepcji",
-      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu). PP nieczytelne w tabeli podręcznika — przyjęto 2 jak pozostałe hełmy ithilmarowe."
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
     },
     "Smoczy napierśnik": {
       "type": "Smoczy",

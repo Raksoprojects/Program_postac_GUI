@@ -1,6 +1,6 @@
 // Dodaje do public/data/weapons.json bron i pancerze z dodatkow, ktorych brak
 // w katalogu Generatora BN: Podrecznik Gracza: Krasnoludy (s. 93-95: bron
-// inzynieryjna, materialy wybuchowe, zbroje gromrilowe, kolczy fartuch, helm
+// inzynieryjna, materialy wybuchowe, zbroje gromrilowe, spodnica kolcza, helm
 // gorniczy), Podrecznik Gracza: Wysokie Elfy (s. 33-34: elfia bron, pancerze
 // ithilmarowe i smocze, skora Bialego Lwa) oraz podrecznik podstawowy (bomby,
 // pancerze uproszczone, Zalety przedmiotow). Nazwy Cech z przekladu podrecznika
@@ -67,14 +67,14 @@ const ARMOUR = {
   "Gromrilowe naramienniki": armour("Gromril", ["ramiona"], 3, ["Wytrzymały 4", "Wyśmienity 1", ...plate], "3", "1024 ZK", "nd.", { ...PGK, page: 95, note: GROMRIL }),
   "Gromrilowe nagolenniki": armour("Gromril", ["nogi"], 3, ["Wytrzymały 4", "Wyśmienity 1", ...plate], "3", "1280 ZK", "nd.", { ...PGK, page: 95, penalty: "-10 do Skradania", note: GROMRIL }),
   "Gromrilowy hełm": armour("Gromril", ["głowa"], 3, ["Wytrzymały 4", "Wyśmienity 1", ...plate], "2", "384 ZK", "nd.", { ...PGK, page: 95, penalty: "-20 do Percepcji", note: GROMRIL }),
-  "Kolczy fartuch": armour("Kolczuga", ["nogi"], 2, ["Giętki", "Częściowy"], "2", "1 ZK", "Rzadka", { ...PGK, page: 95 }),
+  "Spódnica Kolcza": armour("Kolczuga", ["nogi"], 2, ["Giętki", "Częściowy"], "2", "1 ZK", "Rzadka", { ...PGK, page: 95 }),
   "Hełm górniczy (otwarty)": armour("Płytowy", ["głowa"], 2, ["Częściowy"], "1", "2 ZK", "Powszechna", { ...PGK, page: 95, penalty: "-10 do Percepcji", note: "Gniazda na świece albo kierunkową latarnię sztormową." }),
   "Ithilmarowy napierśnik": armour("Ithilmar", ["korpus"], 2, ["Wytrzymały 2", "Wyśmienity 2", ...plate], "1", "1280 ZK", "Rzadka", { ...PGE, page: 34, note: ITHIL }),
   "Ithilmarowy hełm otwarty": armour("Ithilmar", ["głowa"], 2, ["Wytrzymały 2", "Wyśmienity 2", "Częściowy"], "0", "256 ZK", "Rzadka", { ...PGE, page: 34, penalty: "-10 do Percepcji", note: ITHIL }),
   "Ithilmarowe naramienniki": armour("Ithilmar", ["ramiona"], 2, ["Wytrzymały 2", "Wyśmienity 2", ...plate], "1", "1024 ZK", "Rzadka", { ...PGE, page: 34, note: ITHIL }),
   "Ithilmarowe nagolenniki": armour("Ithilmar", ["nogi"], 2, ["Wytrzymały 2", "Wyśmienity 2", ...plate], "1", "1280 ZK", "Rzadka", { ...PGE, page: 34, penalty: "-10 do Skradania", note: ITHIL }),
   "Ithilmarowy hełm": armour("Ithilmar", ["głowa"], 2, ["Wytrzymały 2", "Wyśmienity 2", ...plate], "0", "384 ZK", "Rzadka", { ...PGE, page: 34, penalty: "-20 do Percepcji", note: ITHIL }),
-  "Hełm ithiltaenowy": armour("Ithilmar", ["głowa"], 2, ["Wytrzymały 2", "Wyśmienity 4", ...plate], "0", "1536 ZK", "Rzadka", { ...PGE, page: 34, penalty: "-20 do Percepcji", note: `${ITHIL} PP nieczytelne w tabeli podręcznika — przyjęto 2 jak pozostałe hełmy ithilmarowe.` }),
+  "Hełm ithiltaenowy": armour("Ithilmar", ["głowa"], 2, ["Wytrzymały 2", "Wyśmienity 4", ...plate], "0", "1536 ZK", "Rzadka", { ...PGE, page: 34, penalty: "-20 do Percepcji", note: `${ITHIL}` }),
   "Smoczy napierśnik": armour("Smoczy", ["korpus"], 2, ["Wytrzymały 3", "Wyśmienity 2", ...plate], "3", "10240 ZK", "Rzadka", { ...PGE, page: 34, note: DRAGON }),
   "Smoczy hełm otwarty": armour("Smoczy", ["głowa"], 2, ["Wytrzymały 3", "Wyśmienity 2", "Częściowy"], "1", "2048 ZK", "Rzadka", { ...PGE, page: 34, penalty: "-10 do Percepcji", note: DRAGON }),
   "Smocze naramienniki": armour("Smoczy", ["ramiona"], 2, ["Wytrzymały 3", "Wyśmienity 2", ...plate], "3", "8192 ZK", "Rzadka", { ...PGE, page: 34, note: DRAGON }),

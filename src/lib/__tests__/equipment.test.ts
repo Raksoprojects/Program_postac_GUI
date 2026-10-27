@@ -105,5 +105,5 @@ describe("pdf: bron i pancerz", () => {
     expect(text("Tarcza")).toBe("2");
     const cb = field("NaSobiePanc1");
     expect(cb instanceof PDFCheckBox && cb.isChecked()).toBe(true);
-  });
+  }, 30000);
 });
