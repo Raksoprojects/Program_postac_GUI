@@ -708,6 +708,9 @@ export interface ArmourDef {
   enc?: string;
   price?: string;
   availability?: string;
+  source?: string;
+  page?: number;
+  note?: string;
 }
 
 export interface WeaponsData {

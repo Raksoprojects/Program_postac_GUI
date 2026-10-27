@@ -172,11 +172,25 @@ function parseLocations(text: string): string[] {
   return [...out];
 }
 
+/** Inne nazwy pancerzy (po normalize) -> pozycja katalogu. */
+const ARMOUR_ALIASES: Record<string, string> = {
+  "kolcza spodnica": "Kolczy fartuch",
+  "helm plytowy (otwarty)": "Hełm otwarty",
+  "helm plytowy": "Hełm",
+  "helm gorniczy": "Hełm górniczy (otwarty)",
+  "gromrilowy helm (otwarty)": "Gromrilowy hełm otwarty",
+  "gromrilowe karwasze": "Gromrilowe naramienniki",
+  "gromrilowe nogawice plytowe": "Gromrilowe nagolenniki"
+};
+
 /** Wiersz pancerza z karty PDF -> element pancerza postaci (katalog jako uzupelnienie). */
 export function armourFromPdfRow(row: PdfRawArmour): CharArmour {
   const c = gameData.getWeaponsData();
   const named = splitMagicName(row.name);
-  const find = (n: string) => Object.keys(c.armour).find((k) => gameData.normalize(k) === gameData.normalize(n));
+  const find = (n: string) => {
+    const t = ARMOUR_ALIASES[gameData.normalize(n)] ?? n;
+    return Object.keys(c.armour).find((k) => gameData.normalize(k) === gameData.normalize(t));
+  };
   const key = find(row.name) ?? find(named.base);
   const def = key ? c.armour[key] : undefined;
   const locations = parseLocations(row.locations);

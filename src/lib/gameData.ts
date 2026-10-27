@@ -628,7 +628,7 @@ export function getSkillDef(name: string): SkillDef | undefined {
   const list = skills ?? [];
   const exact = list.find((s) => s.name === name);
   if (exact) return exact;
-  const key = canonMaps().skills.get(normalize(name));
+  const key = SKILL_ALIASES[normalize(name)] ?? canonMaps().skills.get(normalize(name));
   return key ? list.find((s) => s.name === key) : undefined;
 }
 
@@ -947,10 +947,18 @@ export function canonicalTalentName(name: string): string {
   return raw;
 }
 
+/** Inne nazwy umiejetnosci (po normalize) -> nazwa w bazie. */
+const SKILL_ALIASES: Record<string, string> = {
+  "wykuwanie run": "Kowalstwo Run",
+  runotworstwo: "Kowalstwo Run"
+};
+
 /** Nazwa umiejetnosci w zapisie z bazy (takze grupowej ze specjalizacja); nieznana - bez zmian. */
 export function canonicalSkillName(name: string): string {
   const raw = String(name ?? "").trim();
   if (!raw) return raw;
+  const alias = SKILL_ALIASES[normalize(raw)];
+  if (alias) return alias;
   const maps = canonMaps();
   const exact = maps.skills.get(normalize(raw));
   if (exact && !exact.includes("(")) return exact;

@@ -978,6 +978,204 @@
       "source": "Podręcznik Gracza: Wysokie Elfy",
       "page": 33,
       "note": "Wytrzymały 3, Wyśmienity 3. Niezbędny do tańca mieczy."
+    },
+    "Świder parowy": {
+      "group": "Inżynieryjna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": true,
+      "qualities": [
+        "Druzgocząca",
+        "Nadziewająca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "12 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 93
+    },
+    "Topór zębaty": {
+      "group": "Inżynieryjna",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Rąbiąca",
+        "Przekłuwająca",
+        "Łamacz mieczy"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "15 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 93
+    },
+    "Rękawica parowa": {
+      "group": "Inżynieryjna",
+      "hands": "jednoręczna",
+      "damage": 7,
+      "sb": true,
+      "reach": "Kontaktowa",
+      "twoHanded": false,
+      "qualities": [
+        "Ogłuszająca",
+        "Tarcza 1"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "40 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 93,
+      "shield": 1
+    },
+    "Elfi miecz": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "4 ZK",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33
+    },
+    "Elfi sztylet": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "reach": "Bardzo krótka",
+      "twoHanded": false,
+      "qualities": [
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Powszechna",
+      "price": "3 ZK 4 s",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33
+    },
+    "Elfia tarcza": {
+      "group": "Podstawowa",
+      "hands": "druga ręka",
+      "damage": 2,
+      "sb": true,
+      "reach": "Bardzo krótka",
+      "twoHanded": false,
+      "qualities": [
+        "Tarcza 2",
+        "Parująca",
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [
+        "Tępa"
+      ],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "8 ZK",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33,
+      "shield": 2
+    },
+    "Elfia kopia": {
+      "group": "Kawaleryjska",
+      "hands": "jednoręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Bardzo długa",
+      "twoHanded": false,
+      "qualities": [
+        "Druzgocząca",
+        "Nadziewająca",
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Rzadka",
+      "price": "4 ZK",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33,
+      "note": "Liczy się jako Broń Improwizowana w Turze bez Szarży."
+    },
+    "Elfia halabarda": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Nadziewająca",
+        "Parująca",
+        "Rąbiąca",
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Powszechna",
+      "price": "8 ZK",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33
+    },
+    "Elfia włócznia": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Bardzo długa",
+      "twoHanded": true,
+      "qualities": [
+        "Nadziewająca",
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Powszechna",
+      "price": "3 ZK",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33
+    },
+    "Elfi wielki topór": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Druzgocząca",
+        "Rąbiąca",
+        "Wytrzymały 1",
+        "Wyśmienity 1"
+      ],
+      "flaws": [
+        "Ciężka"
+      ],
+      "enc": "3",
+      "availability": "Ograniczona",
+      "price": "16 ZK",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 33
     }
   },
   "ranged": {
@@ -1636,6 +1834,207 @@
       "availability": "Powszechna",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 94
+    },
+    "Smoczy miotacz": {
+      "group": "Inżynieryjna",
+      "hands": "dwuręczna",
+      "damage": 12,
+      "sb": false,
+      "range": "30",
+      "twoHanded": true,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Przekłuwająca"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 4"
+      ],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "20 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94,
+      "note": "Poza Obrażeniami nakłada na trafione cele Stan Podpalenie."
+    },
+    "Torpeda trollobójcza": {
+      "group": "Inżynieryjna",
+      "hands": "dwuręczna",
+      "damage": 14,
+      "sb": false,
+      "range": "40",
+      "twoHanded": true,
+      "qualities": [
+        "Prochowa",
+        "Druzgocząca"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 6"
+      ],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "5 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94,
+      "note": "Amunicja do Smoczego miotacza (jedna torpeda). Poza Obrażeniami nakłada na trafione cele Stan Podpalenie."
+    },
+    "Pistolet smoczego ognia": {
+      "group": "Inżynieryjna",
+      "hands": "jednoręczna",
+      "damage": 11,
+      "sb": false,
+      "range": "20",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Przekłuwająca",
+        "Pistolet"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 4"
+      ],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "25 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94,
+      "note": "Poza Obrażeniami nakłada na trafione cele Stan Podpalenie."
+    },
+    "Powtarzalna krasnoludzka hakownica": {
+      "group": "Inżynieryjna",
+      "hands": "dwuręczna",
+      "damage": 10,
+      "sb": false,
+      "range": "50",
+      "twoHanded": true,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Nadziewająca",
+        "Przekłuwająca",
+        "Wielostrzał 3"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 4"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94
+    },
+    "Grabiarka urazów": {
+      "group": "Inżynieryjna",
+      "hands": "dwuręczna",
+      "damage": 10,
+      "sb": false,
+      "range": "30",
+      "twoHanded": true,
+      "qualities": [
+        "Prochowa",
+        "Odłamkowa 1",
+        "Przebijająca",
+        "Nadziewająca",
+        "Przekłuwająca",
+        "Salwa 2"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 3"
+      ],
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "15 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94
+    },
+    "Ładunek wybuchowy": {
+      "group": "Materiały Wybuchowe",
+      "hands": "jednoręczna",
+      "damage": 12,
+      "sb": false,
+      "range": "BS",
+      "twoHanded": false,
+      "qualities": [
+        "Odłamkowa 2",
+        "Druzgocząca",
+        "Przekłuwająca"
+      ],
+      "flaws": [
+        "Niebezpieczna"
+      ],
+      "enc": "0",
+      "availability": "Rzadka",
+      "price": "2 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94,
+      "note": "Poza Obrażeniami nakłada na trafione cele Stan Podpalenie."
+    },
+    "Bomba żarowa": {
+      "group": "Materiały Wybuchowe",
+      "hands": "jednoręczna",
+      "damage": 10,
+      "sb": false,
+      "range": "BS×2",
+      "twoHanded": false,
+      "qualities": [
+        "Odłamkowa 5",
+        "Druzgocząca",
+        "Przekłuwająca"
+      ],
+      "flaws": [
+        "Niebezpieczna"
+      ],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "3 ZK",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 94
+    },
+    "Bomba": {
+      "group": "Materiały Wybuchowe",
+      "hands": "jednoręczna",
+      "damage": 12,
+      "sb": false,
+      "range": "BS",
+      "twoHanded": false,
+      "qualities": [
+        "Druzgocząca",
+        "Odłamkowa 5"
+      ],
+      "flaws": [
+        "Niebezpieczna"
+      ],
+      "enc": "0",
+      "availability": "Rzadka",
+      "price": "3 ZK",
+      "source": "Podręcznik podstawowy",
+      "page": 295
+    },
+    "Ładunek zapalający": {
+      "group": "Materiały Wybuchowe",
+      "hands": "jednoręczna",
+      "damage": 0,
+      "sb": false,
+      "range": "BS",
+      "twoHanded": false,
+      "qualities": [
+        "Odłamkowa 4"
+      ],
+      "flaws": [
+        "Niebezpieczna"
+      ],
+      "enc": "0",
+      "availability": "Ograniczona",
+      "price": "1 ZK",
+      "source": "Podręcznik podstawowy",
+      "page": 295,
+      "note": "Objęty działaniem cel otrzymuje 1+PS Stanów Podpalenie (Obrażenia specjalne)."
     }
   },
   "armour": {
@@ -1825,6 +2224,427 @@
       "enc": "2",
       "price": "3 ZK",
       "availability": "Rzadka"
+    },
+    "Gromrilowy napierśnik": {
+      "type": "Gromril",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały 4",
+        "Wyśmienity 1",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "price": "1280 ZK",
+      "availability": "nd.",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95,
+      "note": "Gromril: ataki w chronione miejsca nie zadają Ran Krytycznych z rzutu na Trafienie Krytyczne (wciąż przy spadku do 0 Żywotności). Krasnoludy go nie sprzedają — cena to minimum materiałowe."
+    },
+    "Gromrilowy hełm otwarty": {
+      "type": "Gromril",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały 4",
+        "Wyśmienity 1",
+        "Częściowy"
+      ],
+      "enc": "1",
+      "price": "256 ZK",
+      "availability": "nd.",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95,
+      "penalty": "-10 do Percepcji",
+      "note": "Gromril: ataki w chronione miejsca nie zadają Ran Krytycznych z rzutu na Trafienie Krytyczne (wciąż przy spadku do 0 Żywotności). Krasnoludy go nie sprzedają — cena to minimum materiałowe."
+    },
+    "Gromrilowe naramienniki": {
+      "type": "Gromril",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały 4",
+        "Wyśmienity 1",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "price": "1024 ZK",
+      "availability": "nd.",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95,
+      "note": "Gromril: ataki w chronione miejsca nie zadają Ran Krytycznych z rzutu na Trafienie Krytyczne (wciąż przy spadku do 0 Żywotności). Krasnoludy go nie sprzedają — cena to minimum materiałowe."
+    },
+    "Gromrilowe nagolenniki": {
+      "type": "Gromril",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały 4",
+        "Wyśmienity 1",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "price": "1280 ZK",
+      "availability": "nd.",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95,
+      "penalty": "-10 do Skradania",
+      "note": "Gromril: ataki w chronione miejsca nie zadają Ran Krytycznych z rzutu na Trafienie Krytyczne (wciąż przy spadku do 0 Żywotności). Krasnoludy go nie sprzedają — cena to minimum materiałowe."
+    },
+    "Gromrilowy hełm": {
+      "type": "Gromril",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały 4",
+        "Wyśmienity 1",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "2",
+      "price": "384 ZK",
+      "availability": "nd.",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95,
+      "penalty": "-20 do Percepcji",
+      "note": "Gromril: ataki w chronione miejsca nie zadają Ran Krytycznych z rzutu na Trafienie Krytyczne (wciąż przy spadku do 0 Żywotności). Krasnoludy go nie sprzedają — cena to minimum materiałowe."
+    },
+    "Kolczy fartuch": {
+      "type": "Kolczuga",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Giętki",
+        "Częściowy"
+      ],
+      "enc": "2",
+      "price": "1 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95
+    },
+    "Hełm górniczy (otwarty)": {
+      "type": "Płytowy",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Częściowy"
+      ],
+      "enc": "1",
+      "price": "2 ZK",
+      "availability": "Powszechna",
+      "source": "Podręcznik Gracza: Krasnoludy",
+      "page": 95,
+      "penalty": "-10 do Percepcji",
+      "note": "Gniazda na świece albo kierunkową latarnię sztormową."
+    },
+    "Ithilmarowy napierśnik": {
+      "type": "Ithilmar",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 2",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "1",
+      "price": "1280 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Ithilmarowy hełm otwarty": {
+      "type": "Ithilmar",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 2",
+        "Wyśmienity 2",
+        "Częściowy"
+      ],
+      "enc": "0",
+      "price": "256 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-10 do Percepcji",
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Ithilmarowe naramienniki": {
+      "type": "Ithilmar",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 2",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "1",
+      "price": "1024 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Ithilmarowe nagolenniki": {
+      "type": "Ithilmar",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 2",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "1",
+      "price": "1280 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-10 do Skradania",
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Ithilmarowy hełm": {
+      "type": "Ithilmar",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 2",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "0",
+      "price": "384 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-20 do Percepcji",
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Hełm ithiltaenowy": {
+      "type": "Ithilmar",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 2",
+        "Wyśmienity 4",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "0",
+      "price": "1536 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-20 do Percepcji",
+      "note": "Pancerz ithilmarowy zachowuje się jak płytowy (–10 do Skradania przy noszeniu). PP nieczytelne w tabeli podręcznika — przyjęto 2 jak pozostałe hełmy ithilmarowe."
+    },
+    "Smoczy napierśnik": {
+      "type": "Smoczy",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 3",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "price": "10240 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "note": "Pancerz smoczy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Smoczy hełm otwarty": {
+      "type": "Smoczy",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 3",
+        "Wyśmienity 2",
+        "Częściowy"
+      ],
+      "enc": "1",
+      "price": "2048 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-10 do Percepcji",
+      "note": "Pancerz smoczy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Smocze naramienniki": {
+      "type": "Smoczy",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 3",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "price": "8192 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "note": "Pancerz smoczy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Smocze nagolenniki": {
+      "type": "Smoczy",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 3",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "price": "10240 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-10 do Skradania",
+      "note": "Pancerz smoczy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Smoczy hełm": {
+      "type": "Smoczy",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały 3",
+        "Wyśmienity 2",
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "2",
+      "price": "3072 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "penalty": "-20 do Percepcji",
+      "note": "Pancerz smoczy zachowuje się jak płytowy (–10 do Skradania przy noszeniu)."
+    },
+    "Skóra Białego Lwa": {
+      "type": "Skóra",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wyśmienity 2",
+        "Częściowy"
+      ],
+      "enc": "2",
+      "price": "20 ZK",
+      "availability": "Egzotyczna",
+      "source": "Podręcznik Gracza: Wysokie Elfy",
+      "page": 34,
+      "note": "Peleryna ze skóry Białego Lwa z Chrace."
+    },
+    "Lekki pancerz (uproszczony)": {
+      "type": "Uproszczony",
+      "locations": [
+        "głowa",
+        "ramiona",
+        "korpus",
+        "nogi"
+      ],
+      "ap": 1,
+      "qualities": [
+        "Giętki"
+      ],
+      "enc": "1",
+      "price": "2 ZK",
+      "availability": "Powszechna",
+      "source": "Podręcznik podstawowy",
+      "page": 301,
+      "note": "Zasada opcjonalna Szybki pancerz."
+    },
+    "Średni pancerz (uproszczony)": {
+      "type": "Uproszczony",
+      "locations": [
+        "głowa",
+        "ramiona",
+        "korpus",
+        "nogi"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Giętki"
+      ],
+      "enc": "5",
+      "price": "5 ZK",
+      "availability": "Ograniczona",
+      "source": "Podręcznik podstawowy",
+      "page": 301,
+      "penalty": "-10 do Percepcji, -10 do Skradania",
+      "note": "Zasada opcjonalna Szybki pancerz."
+    },
+    "Ciężki pancerz (uproszczony)": {
+      "type": "Uproszczony",
+      "locations": [
+        "głowa",
+        "ramiona",
+        "korpus",
+        "nogi"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Nieprzebijalny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "6",
+      "price": "30 ZK",
+      "availability": "Rzadka",
+      "source": "Podręcznik podstawowy",
+      "page": 301,
+      "penalty": "-20 do Percepcji, -20 do Skradania",
+      "note": "Zasada opcjonalna Szybki pancerz."
     }
   },
   "armourSets": {
@@ -1894,7 +2714,14 @@
     "Sieczna": "Gdy zadasz Ranę Krytyczną, ofiara dostaje także 1 poziom Krwawienia. Możesz wydać X Przewag, by dodać kolejny poziom Krwawienia.",
     "Sztylet": "+20 do Inicjatywy (zaleta domowa sztyletów).",
     "Zaraza": "(Cecha Stworzenia; ma ją amunicja „szmelc”) Gdy zranisz żywego przeciwnika, musi zdać Łatwy (+40) Test Odporności, inaczej dostaje Ropiejącą Ranę.",
-    "Niewyważona": "Parując tą bronią, masz −1 PS do Testu."
+    "Niewyważona": "Parując tą bronią, masz −1 PS do Testu.",
+    "Wytrzymały": "Przyjmuje dodatkowo tyle Punktów Uszkodzeń, ile wynosi poziom Zalety, zanim wystąpią efekty negatywne; rzut obronny 9+ (k10) przeciw natychmiastowemu złamaniu, łatwiejszy o 1 za każdy kolejny poziom. [PG 292]",
+    "Wyśmienity": "Przedmiot skrupulatnie wykonany i cieszący oko — oznaka pozycji społecznej; można wybierać wielokrotnie. [PG 292]",
+    "Poręczny": "Łatwy do przenoszenia — Obciążenie mniejsze o 1. [PG 292]",
+    "Praktyczny": "Nieudany Test z użyciem przedmiotu otrzymuje +1 PS; kary za noszenie pancerza o jeden poziom niższe. [PG 292]",
+    "Brzydki": "Postrzegany negatywnie — powiązane Testy Ogłady mogą mieć karę do -10. [PG 292]",
+    "Salwa": "Można strzelić tyle razy, ile wynosi Wartość, przed przeładowaniem; kolejne pociski w serii mają narastającą karę -10. Przeładowanie podnosi Salwę o 1 za każde (Wartość Przeładowania) PS. [PG: Krasnoludy 92]",
+    "Obsługiwana": "Pełna sprawność wymaga tylu wyszkolonych Bohaterów, ile wynosi Wartość; przy niepełnej obsłudze podwojone Przeładowanie, przy braku 2+ osób Wada Nieprecyzyjna, 3+ Niebezpieczna. [PG: Krasnoludy 92]"
   },
   "legacy": {
     "Broń Ręczna": "Miecz",

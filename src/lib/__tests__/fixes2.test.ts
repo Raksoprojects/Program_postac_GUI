@@ -55,6 +55,26 @@ describe("bron i pancerz z karty: magia i cechy", () => {
   });
 });
 
+describe("dane z dodatkow: Zaklinanie Run, pancerze i bron", () => {
+  it("Kowal Run ma Zaklinanie Run (SW); Wykuwanie Run = Kowalstwo Run", () => {
+    expect(gd.getProfession("Kowal Run")!.levels[0].skills).toContain("Zaklinanie Run");
+    expect(gd.skillBaseAttr("Zaklinanie Run")).toBe("SW");
+    expect(gd.canonicalSkillName("wykuwanie run")).toBe("Kowalstwo Run");
+    expect(gd.skillBaseAttr("Runotwórstwo")).toBe("Zr");
+  });
+
+  it("kolczy fartuch, gromril, ithilmar, bron inzynieryjna", () => {
+    const c = gd.getWeaponsData();
+    expect(c.armour["Kolczy fartuch"]).toMatchObject({ locations: ["nogi"], ap: 2, enc: "2" });
+    expect(c.armour["Gromrilowy napierśnik"].qualities).toContain("Wytrzymały 4");
+    expect(c.armour["Ithilmarowy hełm"].ap).toBe(2);
+    expect(c.melee["Topór zębaty"].group).toBe("Inżynieryjna");
+    expect(c.ranged["Bomba"].qualities).toContain("Odłamkowa 5");
+    const a = armourFromPdfRow({ name: "Kolcza spódnica", locations: "", enc: "", ap: "", qualities: "", worn: true });
+    expect(a).toMatchObject({ locations: ["nogi"], ap: 2, enc: "2" });
+  });
+});
+
 describe("opis postaci", () => {
   it.runIf(existsSync(emptyPdf))("wiek, wyglad, ambicje: zapis na karte i odczyt", async () => {
     const dm = new DataManager();
