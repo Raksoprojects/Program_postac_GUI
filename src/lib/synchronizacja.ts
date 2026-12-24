@@ -50,9 +50,17 @@ interface Wpis {
   /** Brak `v` = pozycja usunięta. */
   v?: unknown;
 }
-interface Dokument {
+export interface Dokument {
   wersja: 1;
   pozycje: Record<string, Wpis>;
+}
+/** Miejsce na zaszyfrowany plik: GitHub (niżej) albo inny serwer (Program_postac_GUI, kod gracza). */
+export interface Magazyn {
+  przygotuj(): Promise<void>;
+  /** `sha` to znacznik wersji pliku; wraca w `wyslij`. */
+  pobierz(plik: string, klucz: CryptoKey): Promise<{ dok: Dokument | null; sha?: string }>;
+  /** false = ktoś zapisał w międzyczasie; trzeba pobrać i scalić jeszcze raz. */
+  wyslij(plik: string, klucz: CryptoKey, dok: Dokument, sha?: string): Promise<boolean>;
 }
 /** Co to urządzenie widziało przy ostatniej synchronizacji: czas i skrót treści (null = nie ma jej tutaj). */
 interface Slad {
@@ -71,8 +79,8 @@ const ZNAK = "KWE1";
 const LS_POLACZENIE = "kompendium.sync";
 
 // ---------- kodowanie i szyfrowanie ----------
-const zB64 = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s.replace(/\n/g, "")), (c) => c.charCodeAt(0));
-function doB64(u8: Uint8Array): string {
+export const zB64 = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s.replace(/\n/g, "")), (c) => c.charCodeAt(0));
+export function doB64(u8: Uint8Array): string {
   let s = "";
   for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000));
   return btoa(s);
@@ -86,7 +94,7 @@ export async function kluczZHasla(haslo: string, sol = SOL, iteracje = ITERACJE)
   ]);
 }
 
-async function zaszyfruj(klucz: CryptoKey, dane: unknown): Promise<Uint8Array> {
+export async function zaszyfruj(klucz: CryptoKey, dane: unknown): Promise<Uint8Array> {
   const gz = new Blob([JSON.stringify(dane)]).stream().pipeThrough(new CompressionStream("gzip"));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const szyfr = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, klucz, await new Response(gz).arrayBuffer()));
@@ -97,7 +105,7 @@ async function zaszyfruj(klucz: CryptoKey, dane: unknown): Promise<Uint8Array> {
   return out;
 }
 
-async function odszyfruj(klucz: CryptoKey, bajty: Uint8Array<ArrayBuffer>): Promise<unknown> {
+export async function odszyfruj(klucz: CryptoKey, bajty: Uint8Array<ArrayBuffer>): Promise<unknown> {
   const jawne = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bajty.slice(4, 16) }, klucz, bajty.slice(16));
   const tekst = await new Response(new Blob([jawne]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   return JSON.parse(tekst);
@@ -143,14 +151,14 @@ async function wczytajKlucz(): Promise<CryptoKey | null> {
 }
 
 // ---------- localStorage ----------
-function czytajLS<T>(klucz: string): T | null {
+export function czytajLS<T>(klucz: string): T | null {
   try {
     return JSON.parse(localStorage.getItem(klucz) ?? "null") as T | null;
   } catch {
     return null;
   }
 }
-function piszLS(klucz: string, wartosc: unknown): void {
+export function piszLS(klucz: string, wartosc: unknown): void {
   try {
     if (wartosc === null) localStorage.removeItem(klucz);
     else localStorage.setItem(klucz, JSON.stringify(wartosc));
@@ -261,7 +269,7 @@ export function scal(
 }
 
 // ---------- GitHub ----------
-class Repo {
+class Repo implements Magazyn {
   constructor(private c: Polaczenie) {}
 
   /** Ścieżka pusta = samo repo; ukośnik na końcu adresu daje w GitHub API błąd 404. */
@@ -289,7 +297,7 @@ class Repo {
   }
 
   /** Tworzy pustą gałąź na zaszyfrowane pliki (bez historii programu), jeśli jej nie ma. */
-  async zapewnijGalaz(): Promise<void> {
+  async przygotuj(): Promise<void> {
     const jest = await this.gh(`git/ref/heads/${this.c.branch}`);
     if (jest.ok) return;
     if (jest.status !== 404) await this.musi(jest);
@@ -318,7 +326,6 @@ class Repo {
     }
   }
 
-  /** false = ktoś zapisał w międzyczasie; trzeba pobrać i scalić jeszcze raz. */
   async wyslij(plik: string, klucz: CryptoKey, dok: Dokument, sha?: string): Promise<boolean> {
     const content = doB64(await zaszyfruj(klucz, dok));
     const res = await this.gh(`contents/${plik}`, {
@@ -336,16 +343,16 @@ const PO_ZMIANIE_MS = 5000;
 const PO_POWROCIE_MS = 30_000;
 
 export class Synchronizacja {
-  private stan: StanSynchronizacji = { gotowe: false, odblokowane: false, polaczone: false, trwa: false, tekst: "", blad: false, konflikt: null };
+  protected stan: StanSynchronizacji = { gotowe: false, odblokowane: false, polaczone: false, trwa: false, tekst: "", blad: false, konflikt: null };
   private sluchacze = new Set<(s: StanSynchronizacji) => void>();
-  private klucz: CryptoKey | null = null;
+  protected klucz: CryptoKey | null = null;
   private jeszczeRaz = false;
   private zegar: ReturnType<typeof setTimeout> | undefined;
   private ostatnio = 0;
   private lsSlady: string;
   private lsZapis: string;
 
-  constructor(private program: Program) {
+  constructor(protected program: Program) {
     this.lsSlady = `sync:${program.id}`;
     this.lsZapis = `sync:${program.id}:zapis`;
   }
@@ -356,7 +363,7 @@ export class Synchronizacja {
     fn(this.stan);
     return () => this.sluchacze.delete(fn);
   };
-  private ustaw(zmiana: Partial<StanSynchronizacji>): void {
+  protected ustaw(zmiana: Partial<StanSynchronizacji>): void {
     this.stan = { ...this.stan, ...zmiana };
     for (const fn of this.sluchacze) fn(this.stan);
   }
@@ -366,11 +373,21 @@ export class Synchronizacja {
     return c?.token ? { ...DOMYSLNE, ...c } : null;
   }
 
+  /** Gdzie zapisywać; null = to urządzenie nie jest połączone. */
+  protected magazyn(): Magazyn | null {
+    const c = this.polaczenie();
+    return c && new Repo(c);
+  }
+
+  protected async wczytajKlucz(): Promise<void> {
+    const k = await wczytajKlucz().catch(() => null);
+    this.klucz = k && (await hasloPasuje(k)) ? k : null;
+  }
+
   /** Wywołaj raz, gdy program wczytał swoje dane. */
   async start(): Promise<void> {
-    const k = await wczytajKlucz().catch(() => null);
-    if (k && (await hasloPasuje(k))) this.klucz = k;
-    this.ustaw({ gotowe: true, odblokowane: Boolean(this.klucz), polaczone: Boolean(this.polaczenie()) });
+    await this.wczytajKlucz();
+    this.ustaw({ gotowe: true, odblokowane: Boolean(this.klucz), polaczone: Boolean(this.magazyn()) });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         if (Date.now() - this.ostatnio > PO_POWROCIE_MS) void this.teraz();
@@ -404,13 +421,20 @@ export class Synchronizacja {
     await this.teraz();
   }
 
-  /** Usuwa z urządzenia hasło i token (dotyczy też pozostałych programów); dane zostają. */
-  async rozlacz(): Promise<void> {
+  /** Czeka na koniec trwającej synchronizacji i zapomina, co to urządzenie już widziało. */
+  protected async odNowa(): Promise<void> {
     clearTimeout(this.zegar);
+    this.zegar = undefined;
+    while (this.stan.trwa) await new Promise((ok) => setTimeout(ok, 100));
     this.klucz = null;
-    piszLS(LS_POLACZENIE, null);
     piszLS(this.lsSlady, null);
     piszLS(this.lsZapis, null);
+  }
+
+  /** Usuwa z urządzenia hasło i token (dotyczy też pozostałych programów); dane zostają. */
+  async rozlacz(): Promise<void> {
+    await this.odNowa();
+    piszLS(LS_POLACZENIE, null);
     await zapiszKlucz(null).catch(() => undefined);
     this.ustaw({ odblokowane: false, polaczone: false, tekst: "", blad: false, konflikt: null });
   }
@@ -418,8 +442,8 @@ export class Synchronizacja {
   async teraz(decyzja?: Decyzja): Promise<void> {
     clearTimeout(this.zegar);
     this.zegar = undefined;
-    const c = this.polaczenie();
-    if (!c || !this.klucz) return;
+    const m = this.magazyn();
+    if (!m || !this.klucz) return;
     if (this.stan.konflikt && !decyzja) return;
     if (!navigator.onLine) return this.ustaw({ tekst: "Brak internetu – zmiany czekają na tym urządzeniu.", blad: false });
     if (this.stan.trwa) {
@@ -428,7 +452,7 @@ export class Synchronizacja {
     }
     this.ustaw({ trwa: true, tekst: "Synchronizacja…", blad: false });
     try {
-      const konflikt = await this.przebieg(new Repo(c), this.klucz, decyzja);
+      const konflikt = await this.przebieg(m, this.klucz, decyzja);
       this.ostatnio = Date.now();
       this.ustaw(
         konflikt.length
@@ -436,8 +460,8 @@ export class Synchronizacja {
           : { konflikt: null, tekst: `Zsynchronizowano o ${new Date().toLocaleTimeString("pl-PL")}.` }
       );
     } catch (e) {
-      const m = (e as Error).message;
-      this.ustaw({ blad: true, tekst: `Błąd: ${m === "Failed to fetch" ? "nie ma połączenia z GitHubem" : m}.` });
+      // TypeError z fetch: serwer nie odpowiedział (treść zależy od przeglądarki).
+      this.ustaw({ blad: true, tekst: `Błąd: ${e instanceof TypeError ? "nie ma połączenia z serwerem" : (e as Error).message}.` });
     } finally {
       this.ustaw({ trwa: false });
       if (this.jeszczeRaz) {
@@ -447,11 +471,11 @@ export class Synchronizacja {
     }
   }
 
-  private async przebieg(repo: Repo, klucz: CryptoKey, decyzja?: Decyzja): Promise<string[]> {
+  private async przebieg(magazyn: Magazyn, klucz: CryptoKey, decyzja?: Decyzja): Promise<string[]> {
     const plik = `${this.program.id}.bin`;
-    await repo.zapewnijGalaz();
+    await magazyn.przygotuj();
     for (let proba = 0; proba < 3; proba++) {
-      const { dok, sha } = await repo.pobierz(plik, klucz);
+      const { dok, sha } = await magazyn.pobierz(plik, klucz);
       // Od odczytu danych programu do ich zapisu nie ma await – zmiana użytkownika nie może wejść w środek.
       const lokalne = this.program.czytaj();
       const slady = czytajLS<Record<string, Slad>>(this.lsSlady);
@@ -469,7 +493,7 @@ export class Synchronizacja {
       const noweSlady: Record<string, Slad> = {};
       for (const [k, p] of Object.entries(w.pozycje)) noweSlady[k] = { t: p.t, h: po[k] === undefined ? null : skrot(po[k]) };
       piszLS(this.lsSlady, noweSlady);
-      if (!w.wyslij || (await repo.wyslij(plik, klucz, { wersja: 1, pozycje: w.pozycje }, sha))) return [];
+      if (!w.wyslij || (await magazyn.wyslij(plik, klucz, { wersja: 1, pozycje: w.pozycje }, sha))) return [];
     }
     throw new Error("drugie urządzenie zapisuje w tej samej chwili – spróbuj ponownie");
   }
