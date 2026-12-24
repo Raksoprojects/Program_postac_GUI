@@ -82,6 +82,8 @@ npm test         # testy jednostkowe (Vitest)
 | `pending.ts` | Silnik „oczekujących zmian”: zakup od razu zmniejsza PD, zatwierdzenie utrwala, cofnięcie zwraca PD. | Przy zmianie mechaniki wydawania PD. |
 | `gameData.ts` | Dostęp do danych gry (`public/data/*.json`): wczytywanie, wyszukiwanie profesji/klas/ras, dopasowywanie nazw, rozwijalność w profesji, mapowanie nazw cech na kody. | Przy dodawaniu akcesorów do danych. |
 | `storage.ts` | Trwałość: autozapis w `localStorage`, pobieranie i wczytywanie plików JSON/PDF (działa na telefonie i desktopie). | Przy zmianie sposobu zapisu/odczytu. |
+| `postacie.ts` | Lista postaci zapisanych na urządzeniu (`localStorage`). | Przy zmianie listy postaci. |
+| `synchronizacja.ts`, `chmura.ts` | Synchronizacja przez GitHub: wspólny silnik (ten sam plik w Generator_NPC i Cennik_Warhammer_4ed) i wybór danych tego programu. | Przy dodawaniu danych do synchronizacji; silnik zmieniaj we wszystkich trzech programach. |
 | `pdfIo.ts` | Import/eksport karty z/do formularza **PDF** (biblioteka `pdf-lib`). Ładowany leniwie tylko przy operacjach PDF. | Przy zmianie mapowania pól PDF. |
 | `pdfConstants.ts` | Stałe: nazwy pól w formularzu PDF, mapowania. | Gdy zmienia się szablon PDF. |
 | `store.svelte.ts` | Reaktywny store (Svelte 5 *runes*) opakowujący `DataManager` i silnik PD. Łącznik między logiką a komponentami; dostarcza dane do widoków i akcje. | Przy dodawaniu nowych akcji/danych dla UI. |

@@ -19,6 +19,8 @@
   import TabDoswiadczenie from "./components/TabDoswiadczenie.svelte";
   import TabHistoria from "./components/TabHistoria.svelte";
   import CreatorModal from "./components/CreatorModal.svelte";
+  import PostacieModal from "./components/PostacieModal.svelte";
+  import { sync } from "./lib/chmura";
 
   const tabs = [
     { id: "cechy", label: "Cechy", badge: "cechy" },
@@ -56,7 +58,8 @@
   uiScale.subscribe((v) => (scale = v));
 
   // Wczytanie statycznych danych gry (profesje, klasy, talenty).
-  store.init();
+  // Synchronizacja rusza po wczytaniu postaci; bez polaczenia nic nie robi.
+  void store.init().then(() => sync.start());
 
   function newCharacter() {
     const name = prompt("Nazwa nowej postaci:", "Nowa Postać");
@@ -64,6 +67,7 @@
   }
 
   let showCreator = $state(false);
+  let showPostacie = $state(false);
 
   let busy = $state(false);
   let actionError = $state("");
@@ -156,6 +160,9 @@
 
     <div class="header-actions">
       <div class="btn-group">
+        <button title={$sync.tekst || "Lista postaci i synchronizacja między urządzeniami"} onclick={() => (showPostacie = true)} disabled={busy || !store.ready}>
+          Postacie {$sync.konflikt || $sync.blad ? "⚠" : $sync.trwa ? "⟳" : $sync.odblokowane && $sync.polaczone ? "☁ ✓" : "☁"}
+        </button>
         <button title="Wczytaj postać z pliku PDF" onclick={loadPdf} disabled={busy}>Wczytaj z PDF</button>
         <button title="Wczytaj postać z pliku JSON" onclick={loadJson} disabled={busy}>Wczytaj JSON</button>
         <button title="Utwórz nową, pustą postać" onclick={newCharacter} disabled={busy}>Nowa</button>
@@ -217,6 +224,13 @@
     <div class="action-banner" role="status">
       <span class="val-success">{actionInfo}</span>
       <button class="btn-sm ghost" onclick={() => (actionInfo = "")}>✕</button>
+    </div>
+  {/if}
+
+  {#if store.infoZChmury}
+    <div class="action-banner" role="status">
+      <span class="val-success">{store.infoZChmury}</span>
+      <button class="btn-sm ghost" onclick={() => (store.infoZChmury = "")}>✕</button>
     </div>
   {/if}
 
@@ -288,6 +302,10 @@
     <span>Warhammer Fantasy Roleplay 4ed · narzędzie pomocnicze gracza</span>
   </footer>
 </div>
+
+{#if showPostacie}
+  <PostacieModal onClose={() => (showPostacie = false)} />
+{/if}
 
 {#if showCreator}
   <CreatorModal onClose={() => (showCreator = false)} />

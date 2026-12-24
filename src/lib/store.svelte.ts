@@ -28,8 +28,11 @@ import {
   safeFileName,
   pickSaveHandle,
   writeToHandle,
+  type AppSettings,
+  type AutosaveSnapshot,
   type FileHandleLike
 } from "./storage";
+import { idForLoaded, listPostacie, loadCurrentId, loadPostacie, saveCurrentId, savePostacie, type PostacNaLiscie } from "./postacie";
 import { parseSpecialization, buildSpecializedName } from "./specialization";
 import { modifierEffectLabels } from "./modifiers";
 import type { Artefact } from "./artefacts";
@@ -64,6 +67,9 @@ import type {
   CharArmour,
   CharWeapon
 } from "./types";
+
+/** Identyfikator postaci wspolny dla wszystkich urzadzen. */
+const newCharacterId = (): string => crypto.randomUUID();
 
 /** Etykiety wariantow zasad do prezentacji w UI/historii. */
 export const RULESET_LABELS: Record<Ruleset, string> = {
@@ -248,6 +254,9 @@ class CharacterStore {
 
   // ----- Reaktywnosc -----------------------------------------------------
 
+  /** Wywolywane po kazdym zapisie w przegladarce (synchronizacja, patrz chmura.ts). */
+  poZapisie: (() => void) | null = null;
+
   private touch(): void {
     this.rev++;
     this.persist();
@@ -279,9 +288,13 @@ class CharacterStore {
       this.showEvil = settings.showEvil === true;
       this.gmMode = settings.gmMode === true;
       await gameData.loadGameData(import.meta.env.BASE_URL, this.ruleset);
+      this.pustaKarta = JSON.stringify($state.snapshot(this.dm.toDict()));
+      this.characterId = loadCurrentId();
       this.restoreAutosave();
       this.ready = true;
-      this.touch();
+      // Samo otwarcie programu nie jest zmiana postaci: inaczej stara wersja nadpisalaby nowsza z chmury.
+      if (loadPostacie()[this.characterId]) this.rev++;
+      else this.touch();
     } catch (e) {
       this.loadError = e instanceof Error ? e.message : String(e);
     }
@@ -406,7 +419,7 @@ class CharacterStore {
 
   private persist(): void {
     if (!this.ready) return;
-    saveAutosave({
+    const snapshot: AutosaveSnapshot = $state.snapshot({
       character: this.dm.toDict(),
       history: this.history,
       overrideSkills: [...this.overrideSkills],
@@ -415,7 +428,86 @@ class CharacterStore {
       excludedTalents: [...this.excludedTalents],
       // Niezatwierdzone wydatki: po odswiezeniu zaliczane do "wydanych".
       pendingSpent: this.engine.spent
-    });
+    }) as AutosaveSnapshot;
+    saveAutosave(snapshot);
+    // Pusta karta (nic nie wpisano) nie trafia na liste postaci.
+    if (!this.characterId && JSON.stringify(snapshot.character) === this.pustaKarta) {
+      this.poZapisie?.(); // mogly sie zmienic ustawienia
+      return;
+    }
+    if (!this.characterId) this.ustawId(newCharacterId());
+    savePostacie({ ...loadPostacie(), [this.characterId]: snapshot });
+    this.poZapisie?.();
+  }
+
+  // ----- Lista postaci (to urzadzenie i chmura) -------------------------
+
+  /** Wpis biezacej postaci na liscie ("" = jeszcze nie zapisana). */
+  characterId = $state("");
+  /** Zawartosc nowej karty bez zadnych wpisow. */
+  private pustaKarta = "";
+  /** Komunikat po wczytaniu zmian z innego urzadzenia. */
+  infoZChmury = $state("");
+
+  private ustawId(id: string): void {
+    this.characterId = id;
+    saveCurrentId(id);
+  }
+
+  /** Postac z pliku: ta sama nazwa aktualizuje wpis na liscie (stara wersja zostaje obok). */
+  private wpisDlaWczytanej(): void {
+    const { id, list } = idForLoaded(loadPostacie(), this.dm.characterName, newCharacterId);
+    savePostacie(list);
+    this.ustawId(id);
+  }
+
+  get postacie(): PostacNaLiscie[] {
+    void this.tick;
+    return listPostacie(loadPostacie());
+  }
+
+  /** Otwiera postac z listy (biezaca jest juz na niej zapisana). */
+  otworzPostac(id: string): void {
+    const snapshot = loadPostacie()[id];
+    if (!snapshot) return;
+    if (id !== this.characterId) this.unlinkPdf();
+    this.ustawId(id);
+    saveAutosave(snapshot);
+    this.engine.reset();
+    this.restoreAutosave();
+    this.rev++; // bez zapisu: samo otwarcie nie jest zmiana postaci
+  }
+
+  usunPostac(id: string): void {
+    if (id === this.characterId) return;
+    const list = loadPostacie();
+    delete list[id];
+    savePostacie(list);
+    this.rev++;
+    this.poZapisie?.();
+  }
+
+  /** Dane z innego urzadzenia sa juz na liscie; odswieza otwarta postac i ustawienia. */
+  wczytajZChmury(zmienione: string[], settings: AppSettings | null): void {
+    if (settings) {
+      this.ready = false; // ustawienia z chmury nie zapisuja otwartej postaci (na liscie moze juz byc jej nowsza wersja)
+      if (settings.ruleset === "core" || settings.ruleset === "pod_bronia" || settings.ruleset === "domowe") this.setRuleset(settings.ruleset);
+      if (settings.sourceFilter) this.setSourceFilter(settings.sourceFilter as SourceFilter);
+      this.setShowEvil(settings.showEvil === true);
+      this.setGmMode(settings.gmMode === true);
+      this.ready = true;
+    }
+    if (this.characterId && zmienione.includes(this.characterId)) {
+      if (loadPostacie()[this.characterId]) {
+        this.otworzPostac(this.characterId);
+        this.infoZChmury = `Wczytano nowszą wersję postaci „${this.dm.characterName}” z innego urządzenia.`;
+      } else {
+        // Usunieta na innym urzadzeniu, a tu otwarta: zostaje na ekranie, kolejna zmiana zapisze ja jako nowa.
+        this.ustawId("");
+        this.infoZChmury = `Postać „${this.dm.characterName}” usunięto na innym urządzeniu. Kolejna zmiana zapisze ją ponownie.`;
+      }
+    }
+    this.rev++;
   }
 
   private restoreAutosave(): void {
@@ -1540,6 +1632,7 @@ class CharacterStore {
     this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Utworzono nową postać", name);
+    this.ustawId("");
     this.touch();
   }
 
@@ -1556,6 +1649,7 @@ class CharacterStore {
     this.excludedSkills = new Set();
     this.excludedTalents = new Set();
     this.history = [];
+    this.ustawId("");
     this.addHistory(
       "Utworzono postać (kreator)",
       `${input.race} — ${input.name || "Nowa Postać"} (${
@@ -1595,6 +1689,7 @@ class CharacterStore {
     this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Wczytano postać z JSON", this.dm.characterName);
+    this.wpisDlaWczytanej();
     this.touch();
     return true;
   }
@@ -1629,6 +1724,7 @@ class CharacterStore {
     this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Wczytano postać z PDF", this.dm.characterName);
+    this.wpisDlaWczytanej();
     this.touch();
     return true;
   }
