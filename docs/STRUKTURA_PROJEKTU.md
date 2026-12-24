@@ -83,6 +83,7 @@ npm test         # testy jednostkowe (Vitest)
 | `gameData.ts` | Dostęp do danych gry (`public/data/*.json`): wczytywanie, wyszukiwanie profesji/klas/ras, dopasowywanie nazw, rozwijalność w profesji, mapowanie nazw cech na kody. | Przy dodawaniu akcesorów do danych. |
 | `storage.ts` | Trwałość: autozapis w `localStorage`, pobieranie i wczytywanie plików JSON/PDF (działa na telefonie i desktopie). | Przy zmianie sposobu zapisu/odczytu. |
 | `postacie.ts` | Lista postaci zapisanych na urządzeniu (`localStorage`). | Przy zmianie listy postaci. |
+| `kod.ts` | Kod gracza: losowanie, klucze, adres serwera (`SERWER`) i przełączanie między kodem a GitHubem. Serwer jest w `serwer/worker.js`. | Przy zmianie adresu serwera albo działania kodów. |
 | `synchronizacja.ts`, `chmura.ts` | Synchronizacja przez GitHub: wspólny silnik (ten sam plik w Generator_NPC i Cennik_Warhammer_4ed) i wybór danych tego programu. | Przy dodawaniu danych do synchronizacji; silnik zmieniaj we wszystkich trzech programach. |
 | `pdfIo.ts` | Import/eksport karty z/do formularza **PDF** (biblioteka `pdf-lib`). Ładowany leniwie tylko przy operacjach PDF. | Przy zmianie mapowania pól PDF. |
 | `pdfConstants.ts` | Stałe: nazwy pól w formularzu PDF, mapowania. | Gdy zmienia się szablon PDF. |

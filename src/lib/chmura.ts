@@ -5,7 +5,8 @@
 import { loadPostacie, postacName, savePostacie, type Postacie } from "./postacie";
 import { loadSettings, type AppSettings, type AutosaveSnapshot } from "./storage";
 import { store } from "./store.svelte";
-import { Synchronizacja, type Pozycje, type Program } from "./synchronizacja";
+import { SynchronizacjaKarty } from "./kod";
+import type { Pozycje, Program } from "./synchronizacja";
 
 const PREFIX = "postac:";
 
@@ -31,5 +32,5 @@ export const program: Program = {
   bezPytania: ["ustawienia"]
 };
 
-export const sync = new Synchronizacja(program);
+export const sync = new SynchronizacjaKarty(program);
 store.poZapisie = () => sync.zmiana();

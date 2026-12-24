@@ -21,6 +21,7 @@
   import CreatorModal from "./components/CreatorModal.svelte";
   import PostacieModal from "./components/PostacieModal.svelte";
   import { sync } from "./lib/chmura";
+  import { SERWER } from "./lib/kod";
 
   const tabs = [
     { id: "cechy", label: "Cechy", badge: "cechy" },
@@ -68,6 +69,16 @@
 
   let showCreator = $state(false);
   let showPostacie = $state(false);
+
+  // Link z kodu QR: ...#kod=XXXX-XXXX. Sam z siebie nic nie laczy - gracz potwierdza w oknie.
+  let kodZLinku = $state("");
+  function odbierzKod() {
+    if (!SERWER || !location.hash.startsWith("#kod=")) return;
+    kodZLinku = location.hash;
+    history.replaceState(null, "", location.pathname + location.search);
+    showPostacie = true;
+  }
+  odbierzKod();
 
   let busy = $state(false);
   let actionError = $state("");
@@ -137,7 +148,7 @@
   }
 </script>
 
-<svelte:window onwheel={onWheel} />
+<svelte:window onwheel={onWheel} onhashchange={odbierzKod} />
 
 <div class="app-shell">
   <header class="app-header panel">
@@ -304,7 +315,7 @@
 </div>
 
 {#if showPostacie}
-  <PostacieModal onClose={() => (showPostacie = false)} />
+  <PostacieModal {kodZLinku} onClose={() => { showPostacie = false; kodZLinku = ""; }} />
 {/if}
 
 {#if showCreator}

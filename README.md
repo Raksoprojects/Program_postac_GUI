@@ -58,8 +58,9 @@ material from the rulebooks. You need the official rulebook to play.
 - **Przedmioty magiczne** — generator (losowy, pół-losowy, własny) i lista przedmiotów postaci.
 - **Koszty, Doświadczenie, Historia** — kalkulator rozwinięć, PD, dziennik zmian.
 - **PDF i JSON** — import/eksport formularza karty PDF, zapis postaci do JSON, autozapis w przeglądarce.
-- **Lista postaci i synchronizacja** — każda postać zapisuje się na liście „Postacie”; po połączeniu z GitHubem lista
-  jest na wszystkich Twoich urządzeniach, zaszyfrowana ([instrukcja](https://github.com/Raksoprojects/Kompedium_zasad_WFRP/blob/main/docs/SYNCHRONIZACJA.md)).
+- **Lista postaci i synchronizacja** — każda postać zapisuje się na liście „Postacie”, wspólnej dla komputera i telefonu.
+  Gracz łączy urządzenia kodem QR, bez konta (instrukcja w programie pod „?”, serwer: [serwer/README.md](serwer/README.md)).
+  Mistrz gry używa hasła i tokenu GitHub, tak jak w pozostałych programach ([instrukcja](https://github.com/Raksoprojects/Kompedium_zasad_WFRP/blob/main/docs/SYNCHRONIZACJA.md)).
 - **PWA / offline**, skalowanie interfejsu (`+/−`, `Ctrl` + kółko myszy).
 
 ## Technologia
