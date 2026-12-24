@@ -9,8 +9,6 @@ class FakeGitHub {
   plik: { sha: string; content: string } | null = null;
   n = 0;
   zapisy = 0;
-  /** Powyzej 1 MB GitHub nie podaje tresci w tej odpowiedzi. */
-  duzy = false;
   przedZapisem: (() => Promise<void>) | null = null;
 
   fetch = async (url: string, init: RequestInit = {}): Promise<Response> => {
@@ -30,7 +28,8 @@ class FakeGitHub {
     if (s.startsWith("/contents/test.bin")) {
       if ((init.method ?? "GET") === "GET") {
         if (!this.plik) return json(404);
-        return json(200, this.duzy ? { sha: this.plik.sha, encoding: "none", content: "" } : { ...this.plik, encoding: "base64" });
+        // Prawdziwe API potrafi oddac tu przekodowana, zepsuta tresc - liczy sie tylko sha.
+        return json(200, { sha: this.plik.sha, encoding: "base64", content: btoa("zepsute") });
       }
       const hak = this.przedZapisem;
       this.przedZapisem = null;
@@ -195,14 +194,6 @@ describe("synchronizacja dwoch urzadzen", () => {
     const zapisy = hub.zapisy;
     await tel.teraz();
     expect(hub.zapisy).toBe(zapisy);
-  });
-
-  it("plik ponad 1 MB pobiera osobno", async () => {
-    await new Urzadzenie({ a: "x".repeat(1000) }).teraz();
-    hub.duzy = true;
-    const tel = new Urzadzenie({});
-    await tel.teraz();
-    expect(tel.dane.a).toHaveLength(1000);
   });
 
   it("mowi, co jest nie tak", async () => {

@@ -314,11 +314,9 @@ class Repo implements Magazyn {
     const res = await this.gh(`contents/${plik}?ref=${encodeURIComponent(this.c.branch)}`);
     if (res.status === 404) return { dok: null };
     const b = await (await this.musi(res)).json();
-    // Plik ponad 1 MB przychodzi bez treści – trzeba go pobrać osobno.
-    const bajty =
-      b.encoding === "base64"
-        ? zB64(b.content)
-        : new Uint8Array(await (await this.musi(await this.gh(`git/blobs/${b.sha}`, { headers: { Accept: "application/vnd.github.raw+json" } }))).arrayBuffer());
+    // Treści z `contents` nie wolno używać: GitHub bierze zaszyfrowany plik za tekst UTF-16 i go przekodowuje.
+    const surowe = await this.musi(await this.gh(`git/blobs/${b.sha}`, { headers: { Accept: "application/vnd.github.raw+json" } }));
+    const bajty = new Uint8Array(await surowe.arrayBuffer());
     try {
       return { dok: (await odszyfruj(klucz, bajty)) as Dokument, sha: b.sha };
     } catch {
