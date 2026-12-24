@@ -2,6 +2,8 @@
 
 Mały serwer (Cloudflare Worker + baza D1), dzięki któremu gracze synchronizują postacie między komputerem i telefonem samym kodem, bez kont i tokenów. Uruchamia go raz mistrz gry na własnym darmowym koncie. Serwer przechowuje tylko zaszyfrowane pliki i nie zna kodów graczy.
 
+**Stan:** serwer nie jest jeszcze uruchomiony. Dopóki w programie nie ma jego adresu (krok 6), gracze nie widzą kodów, a synchronizacja mistrza gry hasłem i tokenem działa bez zmian.
+
 ## Uruchomienie (raz, około 10 minut, tylko przeglądarka)
 
 ### 1. Konto
@@ -30,6 +32,22 @@ Mały serwer (Cloudflare Worker + baza D1), dzięki któremu gracze synchronizuj
 ### 6. Wpisanie adresu do programu
 1. W pliku [src/lib/kod.ts](../src/lib/kod.ts) wpisz adres serwera (bez ukośnika na końcu) w cudzysłów na końcu wiersza `export const SERWER`.
 2. Wypchnij zmianę na GitHub. Dopóki adres jest pusty, gracze nie widzą kodów.
+3. Po publikacji skreśl w tym pliku akapit „Stan” i sprawdź kod na własnym komputerze i telefonie (niżej).
+
+## Tworzenie i używanie kodu (gracz)
+
+Ta sama instrukcja jest w programie: przycisk **Postacie** → znak **„?”**.
+
+1. Na urządzeniu, na którym jest postać, kliknij **Postacie**, a potem **Utwórz kod**. Pojawi się kod QR i ten sam kod tekstem.
+2. Zeskanuj QR aparatem telefonu i otwórz link. Na telefonie kliknij **Połącz** i poczekaj na „Zsynchronizowano”.
+3. Na liście „Postacie” kliknij **Otwórz** przy swojej postaci.
+
+- **Bez skanowania** (także iPhone z ikoną programu na ekranie głównym): otwórz program na drugim urządzeniu, kliknij **Postacie**, wpisz kod i kliknij **Połącz**.
+- **Kolejne urządzenie:** kod i QR są cały czas widoczne w oknie „Postacie” na każdym połączonym urządzeniu.
+- **Zgubiony telefon:** na komputerze kliknij **Odłącz to urządzenie**, a potem **Utwórz kod**. Stary telefon nie dostanie dalszych zmian.
+- Każdy gracz tworzy własny kod. Kto zna kod, może czytać i zmieniać postacie zapisane pod nim.
+
+Mistrz gry nie używa kodu, tylko części **Mistrz gry** w tym samym oknie (hasło i token). Wpisanie kodu gracza na urządzeniu mistrza gry połączyłoby obie listy postaci.
 
 ## Co warto wiedzieć
 
