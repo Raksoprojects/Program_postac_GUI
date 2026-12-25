@@ -2,7 +2,7 @@
 
 Mały serwer (Cloudflare Worker + baza D1), dzięki któremu gracze synchronizują postacie między komputerem i telefonem samym kodem, bez kont i tokenów. Uruchamia go raz mistrz gry na własnym darmowym koncie. Serwer przechowuje tylko zaszyfrowane pliki i nie zna kodów graczy.
 
-**Stan:** serwer nie jest jeszcze uruchomiony. Dopóki w programie nie ma jego adresu (krok 6), gracze nie widzą kodów, a synchronizacja mistrza gry hasłem i tokenem działa bez zmian.
+**Stan:** serwer działa, a jego adres jest wpisany w [src/lib/kod.ts](../src/lib/kod.ts). Kroki poniżej są potrzebne tylko przy stawianiu serwera od nowa.
 
 ## Uruchomienie (raz, około 10 minut, tylko przeglądarka)
 
@@ -32,7 +32,7 @@ Mały serwer (Cloudflare Worker + baza D1), dzięki któremu gracze synchronizuj
 ### 6. Wpisanie adresu do programu
 1. W pliku [src/lib/kod.ts](../src/lib/kod.ts) wpisz adres serwera (bez ukośnika na końcu) w cudzysłów na końcu wiersza `export const SERWER`.
 2. Wypchnij zmianę na GitHub. Dopóki adres jest pusty, gracze nie widzą kodów.
-3. Po publikacji skreśl w tym pliku akapit „Stan” i sprawdź kod na własnym komputerze i telefonie (niżej).
+3. Po publikacji sprawdź kod na własnym komputerze i telefonie (niżej).
 
 ## Tworzenie i używanie kodu (gracz)
 
@@ -51,6 +51,7 @@ Mistrz gry nie używa kodu, tylko części **Mistrz gry** w tym samym oknie (has
 
 ## Co warto wiedzieć
 
+- Nie włączaj ochrony Cloudflare Access („Protect with Cloudflare”): wymaga logowania, więc kody przestałyby działać.
 - Adres serwera jest jawny i nie jest hasłem. Cloudflare nie potrzebuje żadnego klucza w programie.
 - Darmowy plan D1 pozwala na 100 000 zapisów dziennie i 5 GB danych. Po przekroczeniu limitu synchronizacja przestaje działać do następnego dnia, a postacie zostają na urządzeniach.
 - Mistrz gry nie odczyta postaci graczy ani nie odzyska zgubionego kodu.

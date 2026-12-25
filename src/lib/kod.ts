@@ -17,7 +17,7 @@ import {
 } from "./synchronizacja";
 
 /** Adres Workera Cloudflare, bez ukosnika na koncu. Pusty = kody sa wylaczone i gracze ich nie widza. */
-export const SERWER: string = import.meta.env?.VITE_SERWER_KODOW ?? "";
+export const SERWER: string = import.meta.env?.VITE_SERWER_KODOW ?? "https://warhammer.warhammer-fantasy.workers.dev";
 
 const LS_KOD = "wfrp4e:kod";
 /** Bez I, L, O, U: nie myla sie przy przepisywaniu. */
