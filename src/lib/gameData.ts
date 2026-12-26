@@ -731,8 +731,10 @@ function buildSpecIndex(): Map<string, string[]> {
     add("Błogosławieństwo", d);
     add("Inwokacja", d);
   }
-  // Mistrz Splatania [dom]: te same Wiatry Magii co umiejetnosc Splatanie Magii.
-  for (const wind of [...(idx.get("splatanie magii")?.values() ?? [])]) add("Mistrz Splatania", wind);
+  // Talenty z LAWhammera [dom] biora specjalizacje od umiejetnosci, ktorej dotycza.
+  for (const [skill, talent] of [["splatanie magii", "Mistrz Splatania"], ["sztuka", "Fałszerz"], ["występy", "Gwiazdor"], ["muzyka", "Talent Muzyczny"]]) {
+    for (const spec of [...(idx.get(skill)?.values() ?? [])]) add(talent, spec);
+  }
   const out = new Map<string, string[]>();
   for (const [b, m] of idx) out.set(b, [...m.values()].sort((x, y) => x.localeCompare(y, "pl")));
   return out;

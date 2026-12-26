@@ -8,7 +8,12 @@
     "max_raw": "Bonus z Inteligencji",
     "tests": "Rzemiosło (Aptekarstwo)",
     "description": "Jesteś świetnym aptekarzem i lepiej od innych wyrabiasz pigułki, maści, smarowidła, olejki, kremy i im podobne. Możesz odwrócić kolejność kości nieudanego Testu Rzemiosła (Aptekarstwa), jeśli nowy wynik pozwoli ci odnieść sukces.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Jesteś świetnym aptekarzem i lepiej od innych wyrabiasz pigułki, maści, smarowidła, olejki, kremy i im podobne. Możesz odwrócić kolejność kości nieudanego Testu Rzemiosła (Aptekarstwa), jeśli nowy wynik pozwoli ci odnieść sukces. Dodatkowo (LAWhammer): W czasie pomiędzy przygodami możesz podjąć tyle darmowych Zajęć Wytwórstwo z Rzemiosłem (Aptekarstwo), ile razy wykupiłeś ten Talent."
+      }
+    }
   },
   "Arcydzieło": {
     "max": {
@@ -17,7 +22,12 @@
     "max_raw": "brak",
     "tests": null,
     "description": "Jesteś niekwestionowanym mistrzem w swojej dziedzinie, tworzącym dzieła tak złożone, że inni mogą je tylko podziwiać, zachwycając się twoim geniuszem. Za każdym razem, gdy wykupujesz ten Talent, tworzysz niezwykłe dzieło, wykorzystując Umiejętność Sztuka lub Rzemiosło. Nie ma ono sobie równych, będzie po wieki inspirowało, zadziwiało i budziło zachwyt swoją wyjątkowością. MG określa premie, które ci przysługują z tej racji. Zwykle wpływają one na Testy Ogłady w kontaktach z tymi, którzy podziwiają twoją sztukę. Sprzedaż dzieła powinna dać ci przynajmniej dziesięciokrotną wartość zwykłej ceny, a czasami nawet więcej.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Jesteś niekwestionowanym mistrzem w swojej dziedzinie, tworzącym dzieła tak złożone, że inni mogą je tylko podziwiać, zachwycając się twoim geniuszem. Za każdym razem, gdy wykupujesz ten Talent, tworzysz niezwykłe dzieło, wykorzystując Umiejętność Sztuka lub Rzemiosło. Nie ma ono sobie równych, będzie po wieki inspirowało, zadziwiało i budziło zachwyt swoją wyjątkowością. MG określa premie, które ci przysługują z tej racji. Zwykle wpływają one na Testy Ogłady w kontaktach z tymi, którzy podziwiają twoją sztukę. Sprzedaż dzieła powinna dać ci przynajmniej dziesięciokrotną wartość zwykłej ceny, a czasami nawet więcej. Dodatkowo (LAWhammer): Dzieło zyskuje tyle Zalet przedmiotu, ile razy wykupiłeś ten Talent, bez względu na wynik Testu; możesz o tym zdecydować już po rzucie. W czasie pomiędzy przygodami możesz też podjąć tyle samo darmowych Zajęć Wytwórstwo z wybraną Sztuką albo Rzemiosłem."
+      }
+    }
   },
   "Artylerzysta": {
     "max": {
@@ -474,7 +484,12 @@
     "max_raw": "Bonus z Wytrzymałości",
     "tests": "Charyzma i Plotkowanie podczas przyjęć, Mocna Głowa",
     "description": "Wiesz, jak pić i jak dobrze się bawić. Możesz zamienić kostki nieudanego Testu Mocnej Głowy, jeśli nowy wynik będzie sukcesem.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Wiesz, jak pić i jak dobrze się bawić. Możesz zamienić kostki nieudanego Testu Mocnej Głowy, jeśli nowy wynik będzie sukcesem. Dodatkowo (LAWhammer): Tyle razy na sesję, ile razy wykupiłeś ten Talent, możesz sam wybrać wynik z tabeli „Śmierdzący ochlapus” zamiast rzucać."
+      }
+    }
   },
   "Inspirujący": {
     "max": {
@@ -742,7 +757,12 @@
     "max_raw": "Bonus z Ogłady",
     "tests": "Charyzma (Żebractwo)",
     "description": "Doskonaliłeś się w żebraniu tak długo, że teraz wzruszysz nawet osobę o sercu z najtwardszego kamienia. Testy Charyzmy podczas żebrania wykonujesz co pół godziny, a nie co godzinę (patrz strona 120).",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Doskonaliłeś się w żebraniu tak długo, że teraz wzruszysz nawet osobę o sercu z najtwardszego kamienia. Testy Charyzmy podczas żebrania wykonujesz co pół godziny, a nie co godzinę (patrz strona 120). Dodatkowo (LAWhammer): Wszystkie twoje Testy żebrania są Łatwe (+40), a udany Test przynosi dodatkowo 1k10 monet za każde wykupienie tego Talentu."
+      }
+    }
   },
   "Naśladowca": {
     "max": {
@@ -1169,7 +1189,12 @@
     "max_raw": "Bonus z Inteligencji",
     "tests": "Rzemiosło (Aptekarstwo)",
     "description": "Wiesz, jak przyrządzać napary, wywary i susze. Możesz podjąć się jednego darmowego Zajęcia Wytwórstwa, by użyć Rzemiosła (Aptekarstwa) bez dostępu do Warsztatu. Pozostałe Zajęcia Wytwórstwa należy przeprowadzić normalnie.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Wiesz, jak przyrządzać napary, wywary i susze. Możesz podjąć się jednego darmowego Zajęcia Wytwórstwa, by użyć Rzemiosła (Aptekarstwa) bez dostępu do Warsztatu. Pozostałe Zajęcia Wytwórstwa należy przeprowadzić normalnie. Dodatkowo (LAWhammer): Z każdej mikstury, naparu, zupy czy innego płynu, który przyrządzasz Rzemiosłem, uzyskujesz tyle dodatkowych porcji, ile razy wykupiłeś ten Talent."
+      }
+    }
   },
   "Riposta": {
     "max": {
@@ -1766,7 +1791,12 @@
     "max_raw": "1",
     "tests": null,
     "description": "Gdy miałeś 10 lat kapłan Morra, zwany Czarnowidzem, zabrał cię do siebie, by na osobności przepowiedzieć ci twą zgubę. Dokonało się to podczas obrzędu w oparach kadzidła, nazywanego Wróżbą Losu. Omówcie tę sprawę z MG i wymyślcie coś odpowiedniego. Jeśli twoja postać zginie w okolicznościach, które przypominają te z przepowiedni, kolejna postać którą stworzysz otrzymuje połowę jej punktów doświadczenia, które pierwsza zdobyła podczas gry. WRÓŻONO NAM ZGUBĘ! Poniżej znajduje się kilka przykładów wizji zguby, które mogą pomóc w stworzeniu własnych na potrzeby Talentu Wróżba Losu: • Czarnopióry kruk wspaniały krąg zatacza tuż! • Bestie z pól mają na cię baczenie. • Plaga i zaraza rzucą cię na kolana. • W pustce serce twe słabnie. • Miecz sprawiedliwości nic ci nie przyniesie, jeno zgubę. • Bułeczka! Ciasta! Szarlotka! To jadło w sali Morra! • Rytm bębna zaprowadzi cię do grobu. • Kres żywota twego nie będzie twoim końcem. • Głęboko zaczerpniesz z nieczystego kielicha zepsucia. • Im wyżej zajdziesz, tym gorzej skończysz.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Gdy miałeś 10 lat kapłan Morra, zwany Czarnowidzem, zabrał cię do siebie, by na osobności przepowiedzieć ci twą zgubę. Dokonało się to podczas obrzędu w oparach kadzidła, nazywanego Wróżbą Losu. Omówcie tę sprawę z MG i wymyślcie coś odpowiedniego. Jeśli twoja postać zginie w okolicznościach, które przypominają te z przepowiedni, kolejna postać którą stworzysz otrzymuje połowę jej punktów doświadczenia, które pierwsza zdobyła podczas gry. WRÓŻONO NAM ZGUBĘ! Poniżej znajduje się kilka przykładów wizji zguby, które mogą pomóc w stworzeniu własnych na potrzeby Talentu Wróżba Losu: • Czarnopióry kruk wspaniały krąg zatacza tuż! • Bestie z pól mają na cię baczenie. • Plaga i zaraza rzucą cię na kolana. • W pustce serce twe słabnie. • Miecz sprawiedliwości nic ci nie przyniesie, jeno zgubę. • Bułeczka! Ciasta! Szarlotka! To jadło w sali Morra! • Rytm bębna zaprowadzi cię do grobu. • Kres żywota twego nie będzie twoim końcem. • Głęboko zaczerpniesz z nieczystego kielicha zepsucia. • Im wyżej zajdziesz, tym gorzej skończysz. Dodatkowo (LAWhammer): Jeśli masz 0 Punktów Przeznaczenia i giniesz w sposób, który zdaniem MG przeczy przepowiedni, rzuć 1k10. 1–7: umierasz. 8–10: dostajesz darmowy Punkt Przeznaczenia, by uniknąć śmierci."
+      }
+    }
   },
   "Wstrzemięźliwy": {
     "max": {
@@ -2695,5 +2725,233 @@
     "description": "[dom] Wiesz, jak przebłagać bogów. MG musi cię ostrzec, gdy zamierzasz zrobić coś, co ściągnie na ciebie niełaskę któregoś z bogów. Na odpowiedniej świętej ziemi możesz też wykonać Test Modlitwy, by zrozumieć, dlaczego związane z nią bóstwo jest niezadowolone.",
     "source": "Zasady domowe (LAWhammer Talents 4.3)",
     "page": 2
+  },
+  "Bankier": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Int",
+      "attr_name": "Inteligencji"
+    },
+    "max_raw": "Bonus z Inteligencji",
+    "tests": null,
+    "description": "[dom] Wiesz, jak wycisnąć jak najwięcej z systemu bankowego. W czasie pomiędzy przygodami możesz za darmo podjąć Zajęcie Oszczędzanie i złożyć pieniądze w banku. Do odsetek przy udanej wypłacie dodajesz 1% za każde wykupienie tego Talentu.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 2
+  },
+  "Znawca Pogody": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": "Wiedza (Pogoda)",
+    "description": "[dom] Trafnie przewidujesz pogodę: dzięki wróżbom, magii albo niezwykłemu zmysłowi. Udany Test Wiedzy (Pogoda) mówi ci, jaka będzie pogoda przez tyle kolejnych dni, ile uzyskałeś PS. Jeśli MG zmieni potem prognozę (magią, boskim wpływem albo kaprysem), możesz wykonać bierny Test Wiedzy (Pogoda), by zauważyć nadchodzącą zmianę.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 25
+  },
+  "Bombardier": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Zr",
+      "attr_name": "Zręczności"
+    },
+    "max_raw": "Bonus z Zręczności",
+    "tests": "Broń Zasięgowa (Materiały Wybuchowe)",
+    "description": "[dom] Znasz się na prochu i wyczuwasz, kiedy coś idzie nie tak. Jeśli twój ładunek wybuchowy zawiedzie, możesz Darmową Akcją odrzucić go, zanim eksploduje, używając Broni Zasięgowej (Miotanej).",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 3
+  },
+  "Empatyczny": {
+    "max": {
+      "type": "characteristic",
+      "attr": "I",
+      "attr_name": "Inicjatywy"
+    },
+    "max_raw": "Bonus z Inicjatywy",
+    "tests": "Intuicja",
+    "description": "[dom] Potrafisz czytać w ludziach. MG nie może wykonywać za ciebie tajnych Testów Intuicji ani ukrywać ich wyniku. Zawsze rzucasz sam i możesz normalnie wydać przy tym rzucie Punkty Szczęścia.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 4
+  },
+  "Fałszerz (Sztuka)": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Zr",
+      "attr_name": "Zręczności"
+    },
+    "max_raw": "Bonus z Zręczności",
+    "tests": "Sztuka (wybrana specjalizacja)",
+    "description": "[dom] Zwykłym Testem Sztuki (wybrana specjalizacja) potrafisz podrobić cudzy styl w tej dziedzinie. Podczas Zajęcia Dochód z użyciem tej Umiejętności zarabiasz dodatkowo 1 zk za każde wykupienie tego Talentu, o ile masz dostęp do narzędzi i warsztatu. Maksimum liczysz osobno dla każdej specjalizacji Sztuki.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 5
+  },
+  "Gwiazdor (Występy)": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Ogd",
+      "attr_name": "Ogłady"
+    },
+    "max_raw": "Bonus z Ogłady",
+    "tests": "Występy (wybrana specjalizacja)",
+    "description": "[dom] Nikt nie potrafi wejść na scenę tak jak ty. Możesz bez rzutu zdać dowolny Test Występów (wybrana specjalizacja), uzyskując tyle PS, ile razy wykupiłeś ten Talent. Możesz też rzucać normalnie, jeśli chcesz uzyskać więcej PS, ale ryzykujesz porażkę.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 6
+  },
+  "Kapłan Wojownik": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": null,
+    "description": "[dom] Wykrzykujesz modlitwy w trakcie walki. Możesz przywołać cud Darmową Akcją, ale nie uzyskasz przy tym więcej PS, niż razy wykupiłeś ten Talent. W tej samej Turze nie możesz wykonać żadnej innej Akcji wymagającej mowy. Tylko dla postaci z Talentem Błogosławieństwo albo Inwokacja.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 6
+  },
+  "Łamacz Szyfrów": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Int",
+      "attr_name": "Inteligencji"
+    },
+    "max_raw": "Bonus z Inteligencji",
+    "tests": "Wiedza (Szyfry)",
+    "description": "[dom] Szyfry? Złamane. Trudność Testu złamania każdego szyfru spada o jeden poziom za każde wykupienie tego Talentu.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 7
+  },
+  "Łowca Okazji": {
+    "max": {
+      "type": "characteristic",
+      "attr": "I",
+      "attr_name": "Inicjatywy"
+    },
+    "max_raw": "Bonus z Inicjatywy",
+    "tests": null,
+    "description": "[dom] Znasz miejsca, w których trafia się dobra okazja. Co tydzień możesz podnieść Dostępność o 10% tylu przedmiotom, ile razy wykupiłeś ten Talent. Premię możesz zastosować także po rzucie na Dostępność.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 7
+  },
+  "Mistrz Rozpraszania": {
+    "max": {
+      "type": "characteristic",
+      "attr": "I",
+      "attr_name": "Inicjatywy"
+    },
+    "max_raw": "Bonus z Inicjatywy",
+    "tests": "Język (Magiczny) przy rozpraszaniu zaklęć",
+    "description": "[dom] Rozpraszasz nadchodzące zaklęcia w zawrotnym tempie. W każdej Rundzie masz tyle dodatkowych prób rozproszenia, ile razy wykupiłeś ten Talent, ale każde zaklęcie możesz próbować rozproszyć tylko raz. Tylko dla postaci rzucających zaklęcia.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 8
+  },
+  "Nauczyciel (Umiejętność)": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Ogd",
+      "attr_name": "Ogłady"
+    },
+    "max_raw": "Bonus z Ogłady",
+    "tests": null,
+    "description": "[dom] Jesteś urodzonym nauczycielem wybranej Umiejętności. Rozwinięcia tej Umiejętności spoza Profesji kosztują twoich uczniów o 5 PD mniej za każde wykupienie tego Talentu (najmniej 5 PD za Rozwinięcie). Możesz uczyć aż do poziomu swoich Rozwinięć w tej Umiejętności, a nie o 10 niżej. Możesz też nauczyć każdej Profesji, którą ukończyłeś, razem z Talentami znanymi ci z tej Profesji; uczeń musi wtedy zmienić Profesję na tę, której uczysz. Maksimum liczysz osobno dla każdej Umiejętności.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 9
+  },
+  "Obojętny (Źródło Stresu)": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": "Opanowanie przy opieraniu się wybranemu źródłu",
+    "description": "[dom] Nie łamiesz się łatwo. Wybierz źródło: np. bestie, demony, choroby, ogień, zielonoskórzy, monstrualne stworzenia albo wnętrzności. Nie dostajesz od niego Punktów Stresu i nie działa na ciebie wywoływany przez nie Strach, a jego Grozę traktujesz jak Strach. Maksimum liczysz osobno dla każdego źródła.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 11
+  },
+  "Ostrożny Strzał": {
+    "max": {
+      "type": "characteristic",
+      "attr": "US",
+      "attr_name": "Umiejętności Strzeleckich"
+    },
+    "max_raw": "Bonus z Umiejętności Strzeleckich",
+    "tests": null,
+    "description": "[dom] Nie spieszysz się, żeby trafić idealnie. Poświęć Akcję i Ruch, by wykonać atak Bronią Zasięgową: zadaje on +1 Obrażenie za każde wykupienie tego Talentu.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 12
+  },
+  "Podburzanie Tłumu": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Ogd",
+      "attr_name": "Ogłady"
+    },
+    "max_raw": "Bonus z Ogłady",
+    "tests": "Charyzma podczas przemawiania do tłumu",
+    "description": "[dom] Napełniasz serca słuchaczy oburzeniem i gniewem. Osoby, na które wpłynęło twoje przemówienie, mogą nabrać Nienawiści do wybranej grupy. Musi ona pasować do twoich poglądów religijnych albo politycznych; decyduje MG.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 12
+  },
+  "Talent Muzyczny (Muzyka)": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Zr",
+      "attr_name": "Zręczności"
+    },
+    "max_raw": "Bonus z Zręczności",
+    "tests": "Muzyka (wybrana specjalizacja)",
+    "description": "[dom] Jesteś utalentowanym muzykiem. Możesz bez rzutu zdać dowolny Test Muzyki (wybrana specjalizacja), uzyskując tyle PS, ile razy wykupiłeś ten Talent. Możesz też rzucać normalnie, jeśli chcesz uzyskać więcej PS, ale ryzykujesz porażkę. Maksimum liczysz osobno dla każdej specjalizacji Muzyki.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 18
+  },
+  "Wybawca": {
+    "max": {
+      "type": "characteristic",
+      "attr": "I",
+      "attr_name": "Inicjatywy"
+    },
+    "max_raw": "Bonus z Inicjatywy",
+    "tests": null,
+    "description": "[dom] Żyjesz dla innych. Na każdej sesji możesz wydać na rzecz widzianych sojuszników łącznie tyle swoich Punktów Przeznaczenia i Szczęścia, ile razy wykupiłeś ten Talent.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 22
+  },
+  "Wyrachowany": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Int",
+      "attr_name": "Inteligencji"
+    },
+    "max_raw": "Bonus z Inteligencji",
+    "tests": "Wiedza (Polityka)",
+    "description": "[dom] Twoje plany bywają niebezpieczne, ale są konieczne. Nie testujesz Stresu z powodu wydarzeń, które bezpośrednio służą twojej Ambicji długoterminowej.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 23
+  },
+  "Zmęczony Wojną": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": "Odporność, by uniknąć skutków Ran Krytycznych",
+    "description": "[dom] Przywykłeś do wojny w straszliwy sposób. Nie dostajesz Punktów Stresu z powodu okropności wojny ani z powodu otrzymanych Ran Krytycznych.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 24
+  },
+  "Błogosławieństwo Hekarti": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": "Splatanie Magii (Dhar)",
+    "description": "[dom] Możesz przerzucić dowolny Test Splatania Magii (Dhar). Tylko dla elfów.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 3
   }
 }

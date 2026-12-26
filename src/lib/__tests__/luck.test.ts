@@ -117,9 +117,14 @@ describe("postac w programie", () => {
   });
 
   it("[dom] talenty z LAWhammera maja zrodlo domowe, a Mistrz Splatania podpowiada Wiatry", () => {
-    for (const n of ["Mistrz Splatania (Aqshy)", "Przebłagujący"]) expect(gd.talentSourceGroup(n), n).toBe("domowe");
+    for (const n of ["Mistrz Splatania (Aqshy)", "Przebłagujący", "Bankier", "Gwiazdor (Śpiewanie)", "Wybawca"]) expect(gd.talentSourceGroup(n), n).toBe("domowe");
     expect(gd.specializationSuggestions("Mistrz Splatania")).toEqual(gd.specializationSuggestions("Splatanie Magii"));
     expect(gd.specializationSuggestions("Mistrz Splatania")).toContain("Aqshy");
+    // Talenty na wzor umiejetnosci grupowych podpowiadaja jej specjalizacje.
+    expect(gd.specializationSuggestions("Fałszerz")).toEqual(gd.specializationSuggestions("Sztuka"));
+    expect(gd.specializationSuggestions("Gwiazdor")).toEqual(gd.specializationSuggestions("Występy"));
+    expect(gd.specializationSuggestions("Talent Muzyczny")).toEqual(gd.specializationSuggestions("Muzyka"));
+    for (const t of ["Sztuka", "Występy", "Muzyka"]) expect(gd.specializationSuggestions(t).length, t).toBeGreaterThan(2);
   });
 
   it("karta PDF w zasadach domowych: prog w polu Bohatera, obecny Stres w polu Determinacji", async () => {
