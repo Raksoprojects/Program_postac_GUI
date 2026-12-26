@@ -437,10 +437,18 @@ export interface ModifierLocationRow {
 }
 
 /** Komplet katalogu modyfikatorow (public/data/modifiers.json). */
+/** Stan spoza podrecznika podstawowego (Przymus), pokazywany jako podglad przy opisach. */
+export interface ConditionDef {
+  name: string;
+  effect: string;
+  source: string;
+}
+
 export interface ModifiersData {
   note?: string;
   categories: ModifierCategory[];
   locations?: ModifierLocationRow[];
+  conditions?: ConditionDef[];
   entries: ModifierDef[];
 }
 

@@ -9,6 +9,7 @@
     newModifierId
   } from "../lib/modifiers";
   import type { CharacterModifier, ModifierDef, ModifierValue } from "../lib/types";
+  import ConditionNote from "./ConditionNote.svelte";
   import Modal from "./Modal.svelte";
   import ModifierEditorModal from "./ModifierEditorModal.svelte";
 
@@ -186,6 +187,7 @@
             aria-expanded={expanded[mod.id] ? "true" : "false"}
             onclick={() => (expanded[mod.id] = !expanded[mod.id])}
           >ⓘ {mod.description}</button>
+          {#key store.ruleset}<ConditionNote text={mod.description} />{/key}
         {/if}
       </div>
     {/each}
@@ -231,6 +233,7 @@
           <div class="fx">{#each labels as l (l)}<span class="chip">{l}</span>{/each}</div>
         {/if}
         <p class="text-dim">{describeModifierDef(picked)}</p>
+        <ConditionNote text={describeModifierDef(picked)} />
       </div>
     {/if}
     {#snippet footer()}

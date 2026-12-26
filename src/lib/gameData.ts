@@ -13,6 +13,7 @@ import {
   type SpecInfo
 } from "./specialization";
 import type {
+  ConditionDef,
   ArtefactsData,
   MagicItemsData,
   NamesData,
@@ -909,6 +910,11 @@ export function modifierEntries(categoryId?: string): ModifierDef[] {
 /** Etykieta kategorii po id (lub samo id, gdy nieznana). */
 export function modifierCategoryLabel(categoryId: string): string {
   return modifierCategories().find((c) => c.id === categoryId)?.label ?? categoryId;
+}
+
+/** Stany spoza podrecznika (np. Przymus) wspomniane w tekscie: "zyskuje Stan Przymus", "tyle Stanów Przymus". */
+export function mentionedConditions(text: string): ConditionDef[] {
+  return (modifiers.conditions ?? []).filter((c) => new RegExp(`Stan\\p{L}*\\s+${c.name}(?!\\p{L})`, "u").test(text));
 }
 
 /** Dane zaklec (tradycje + zaklecia). */

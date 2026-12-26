@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { loadTestGameData } from "./loadData";
+import * as gd from "../gameData";
 import { DataManager } from "../character";
 import { ATTRIBUTES } from "../rules";
 import {
@@ -159,5 +160,19 @@ describe("DataManager: wplyw modyfikatorow", () => {
     expect(dm2.modifiers).toHaveLength(1);
     expect(dm2.attributes.WW.current).toBe(40);
     expect(dm2.stats.movement).toBe(6);
+  });
+});
+
+describe("stany spoza podrecznika", () => {
+  it("Dominacja ma tylko wlasny tekst, a Stan Przymus jest osobnym podgladem", () => {
+    const gift = () => gd.modifierEntries().find((e) => e.name === "Dominacja")!.effect ?? "";
+    gd.setRuleset("core");
+    expect(gd.mentionedConditions(gift()).map((c) => c.name)).toEqual(["Przymus"]);
+    expect(gd.mentionedConditions(gift())[0].effect).toContain("Determinacj");
+    gd.setRuleset("domowe");
+    expect(gift()).not.toContain("Oszołomienie");
+    expect(gd.mentionedConditions(gift())[0].effect).not.toMatch(/Determinacj|Bohater/);
+    expect(gd.mentionedConditions("Przymus ucieczki")).toEqual([]);
+    gd.setRuleset("core");
   });
 });

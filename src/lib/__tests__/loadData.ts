@@ -14,6 +14,7 @@ import type {
   SpellsData,
   TalentsData,
   AgeOptionsData,
+  ModifiersData,
   HomeStatuses,
   OriginsData,
   StartingCareersData
@@ -46,6 +47,7 @@ export function loadTestGameData(): void {
     origins: optionalJson<OriginsData>("origins.json"),
     homeStatuses: optionalJson<HomeStatuses>("statuses.domowe.json"),
     startingCareers: optionalJson<StartingCareersData>("starting_careers.json"),
-    ageOptions: optionalJson<AgeOptionsData>("age_options.json")
+    ageOptions: optionalJson<AgeOptionsData>("age_options.json"),
+    modifiers: readJson<ModifiersData>("modifiers.json")
   });
 }

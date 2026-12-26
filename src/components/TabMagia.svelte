@@ -3,6 +3,7 @@
   import * as gameData from "../lib/gameData";
   import { casterKind } from "../lib/magic";
   import type { PrayerDef, SpellDef } from "../lib/types";
+  import ConditionNote from "./ConditionNote.svelte";
   import Modal from "./Modal.svelte";
 
   // Dane zaleza od wariantu zasad (opisy domowe), wiec odswiezaja sie po jego zmianie.
@@ -186,6 +187,7 @@
             <button type="button" class="desc text-dim" class:expanded={expanded["s:" + s.name]} onclick={() => toggle("s:" + s.name)}>
               ⓘ {s.description}
             </button>
+            {#key store.ruleset}<ConditionNote text={s.description} />{/key}
           </div>
         {/each}
       {/each}
