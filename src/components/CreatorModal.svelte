@@ -2,6 +2,12 @@
   import Modal from "./Modal.svelte";
   import SpecializationModal from "./SpecializationModal.svelte";
   import CharacteristicBonusModal from "./CharacteristicBonusModal.svelte";
+  import CreatorAppearance, { type Looks } from "./CreatorAppearance.svelte";
+  import CreatorCareer from "./CreatorCareer.svelte";
+  import CreatorAdvances from "./CreatorAdvances.svelte";
+  import CreatorEquipment from "./CreatorEquipment.svelte";
+  import CreatorSummary from "./CreatorSummary.svelte";
+  import { tick } from "svelte";
   import { store, ATTRIBUTE_FULL_NAMES } from "../lib/store.svelte";
   import * as gameData from "../lib/gameData";
   import {
@@ -15,16 +21,54 @@
     characteristicBonus,
     computeWounds,
     movementSteps,
+    ageEffectLabels,
+    applyAgeLuck,
+    homeLuckPool,
+    homePoolNeedsRuling,
+    mergeAgeEffects,
+    raceWithAge,
     type CharacteristicRolls
   } from "../lib/creation";
+  import {
+    addMoney,
+    advancesProblem,
+    buildCareerInput,
+    careerBonusPd,
+    careerTables,
+    emptyAdvancePick,
+    emptyCareerPick,
+    emptyMoney,
+    moneyRule,
+    resolveKit,
+    rollMoney,
+    startingKit,
+    startingLevel,
+    type AdvancePick,
+    type CareerPick,
+    type KitItem
+  } from "../lib/creationCareer";
   import { ATTRIBUTES } from "../lib/rules";
-  import type { RaceCreationInput } from "../lib/types";
+  import type { Money, RaceCreationInput } from "../lib/types";
 
   let { onClose }: { onClose: () => void } = $props();
 
   const raceNames = gameData.allRaceNames();
 
-  let step = $state(1);
+  const STEP_LABELS = {
+    race: "Rasa",
+    looks: "Wiek i wygląd",
+    chars: "Cechy",
+    points: "Punkty",
+    skills: "Umiejętności",
+    talents: "Talenty",
+    career: "Profesja",
+    advances: "Rozwinięcia",
+    kit: "Wyposażenie",
+    summary: "Podsumowanie"
+  };
+  type StepId = keyof typeof STEP_LABELS;
+
+  let step = $state<StepId>("race");
   let name = $state("Nowa Postać");
   let nameSex = $state<"M" | "K">("M");
 
@@ -40,7 +84,12 @@
   // Pochodzenie (lokacja startowa) - opcjonalne, modyfikuje umiej./talenty rasowe.
   let originName = $state("");
 
-  // Krok 2 - cechy
+  // Wiek i wyglad; opcje wieku zmieniaja pule punktow, wiec krok jest przed cechami.
+  const emptyLooks = (): Looks => ({ age: "", height: "", eyes: "", hair: "" });
+  let ageIds = $state<string[]>([]);
+  let looks = $state<Looks>(emptyLooks());
+
+  // Cechy
   type CharMode = "ordered" | "rearranged" | "pointbuy" | "sandbox";
   /** Minimalna i maksymalna wartosc przydzialu w trybie punktowym oraz pula. */
   const POINT_MIN = 4;
@@ -58,18 +107,22 @@
   /** Recznie wpisane wartosci w trybie piaskownicy. */
   let sandboxVals = $state<Record<string, number>>({});
 
-  // Krok 3 - Los / Hart
+  // Los / Hart
   let fate = $state(0);
   let resilience = $state(0);
 
-  // Krok 4 - umiejetnosci rasowe (nazwa -> 0 | 5 | 3)
+  // Umiejetnosci rasowe (nazwa -> 0 | 5 | 3)
   let skillChoice = $state<Record<string, number>>({});
   // Wybrana specjalizacja dla umiejetnosci typu "(Dowolny)"/wyboru (raw -> pelna nazwa).
   let skillSpec = $state<Record<string, string>>({});
   // Oczekujacy wybor specjalizacji przy zaznaczaniu umiejetnosci.
   let specTarget = $state<{ skill: string; val: number; info: SpecInfo } | null>(null);
+  let specError = $state("");
 
-  // Krok 5 - talenty rasowe
+  // Talenty rasowe
+  // Wybrana specjalizacja talentu "(Dowolny)" (nazwa z listy -> pelna nazwa).
+  let talentSpecs = $state<Record<string, string>>({});
+  let talentSpecTarget = $state<{ talent: string; info: SpecInfo } | null>(null);
   let talentChoice = $state<Record<number, string>>({});
   // Losowe talenty rasowe - kazdy w osobnym slocie z wlasnym rzutem k100,
   // przerzutem i usunieciem (pkt 3). Klucz = numer slotu (0..liczba-1).
@@ -82,10 +135,20 @@
   let charBonusQueue = $state<{ name: string; code: string }[]>([]);
   let charBonusIndex = $state(0);
 
+  // Profesja, rozwiniecia i wyposazenie
+  let career = $state<CareerPick>(emptyCareerPick());
+  let advances = $state<AdvancePick>(emptyAdvancePick());
+  let kit = $state<KitItem[]>([]);
+  let money = $state<Money | null>(null);
+  /** Profesja, dla ktorej przygotowano rozwiniecia i wyposazenie. */
+  let preparedFor = $state("");
+
   const race = $derived(raceName ? gameData.getRace(raceName) : undefined);
 
   // Pochodzenia dostepne dla wybranej rasy (puste = brak; krok pochodzenia ukryty).
-  const raceOrigins = $derived(raceName ? gameData.getOrigins(raceName) : []);
+  const raceOrigins = $derived(
+    raceName ? gameData.getOrigins(raceName).filter((o) => store.optionalVisible(o.optional)) : []
+  );
   const origin = $derived(originName ? gameData.getOrigin(raceName, originName) : undefined);
   /**
    * Rasa z zastosowanym pochodzeniem: pochodzenie NADPISUJE liste umiejetnosci
@@ -100,6 +163,11 @@
       talents: origin.talents ?? race.talents
     };
   });
+
+  // Opcje wieku i dziedzictwa (Długobrody, Starsi Asurów, Krew Aenariona).
+  const ageOptions = $derived(raceName ? gameData.getAgeOptions(raceName) : []);
+  const chosenAges = $derived(ageOptions.filter((o) => ageIds.includes(o.id)));
+  const ageEffects = $derived(mergeAgeEffects(chosenAges));
 
   /** Bazowa wartosc rasowa danej cechy (czesc niezalezna od rzutu). */
   function raceBase(attr: string): number {
@@ -145,15 +213,32 @@
     if (rerolled || !rolls) return 0;
     return charMode === "ordered" ? 50 : 25;
   });
-  const totalBonusPd = $derived(raceBonusPd + charBonusPd);
+  const sandbox = $derived(charMode === "sandbox");
+  const careerPd = $derived(careerBonusPd(career, sandbox));
+  const agePd = $derived(sandbox ? 0 : (ageEffects.xp ?? 0));
+  const totalBonusPd = $derived(raceBonusPd + charBonusPd + careerPd + agePd);
+  const pdParts = $derived([
+    { label: "rasa", value: raceBonusPd },
+    { label: "cechy", value: charBonusPd },
+    { label: "profesja", value: careerPd },
+    ...(agePd ? [{ label: "opcja wieku", value: agePd }] : [])
+  ]);
+
+  /** Cechy z opcja wieku, bez rozwiniec z profesji. */
+  const attributes = $derived(
+    Object.fromEntries(ATTRIBUTES.map((a) => [a, (chars[a] ?? 0) + (ageEffects.characteristics?.[a] ?? 0)]))
+  );
 
   /** Zasady domowe: jedna pula Punktow Przeznaczenia (Przeznaczenie + Bohater). */
   const luckMerged = $derived(gameData.isLuckPoolMerged(store.ruleset));
-  const luckPool = $derived(race ? gameData.startingLuckPool(race) : 0);
+  const luckPool = $derived(race ? homeLuckPool(race, ageEffects) : 0);
 
+  const agedRace = $derived(race ? raceWithAge(race, ageEffects) : undefined);
   const fatePool = $derived(
-    race ? race.fate + race.resilience + race.extraPoints : 0
+    agedRace ? agedRace.fate + agedRace.resilience + agedRace.extraPoints : 0
   );
+  /** Przeznaczenie i Bohater po rozdaniu puli i zmianach z opcji wieku. */
+  const luckAfterAge = $derived(applyAgeLuck(fate, resilience, ageEffects));
   /** Punkty z puli extraPoints jeszcze nierozdzielone (w trybie domowym zawsze 0). */
   const fateRemaining = $derived(luckMerged ? 0 : fatePool - fate - resilience);
 
@@ -168,7 +253,65 @@
     effRace ? effRace.talents.reduce((n, t) => n + (t.type === "random" ? t.count : 0), 0) : 0
   );
 
-  // --- Krok 1 ---
+  // --- Profesja: dane z poprzednich krokow ---
+  const originTables = $derived(raceName ? careerTables(raceName, origin) : []);
+  const careerLevel = $derived(career.name ? startingLevel(career.name) : undefined);
+  const careerMoney = $derived(moneyRule(careerLevel));
+  const kitItems = $derived(resolveKit(kit));
+
+  const resolvedTalent = (raw: string) => gameData.canonicalTalentName(talentSpecs[raw] ?? raw);
+  const talentNeedsSpec = (raw: string) => needsSpecialization(parseSpecialization(raw));
+  /** Talenty przed wyborem profesji: rasowe, losowe i z opcji wieku. */
+  const racialTalents = $derived([...fixedAndChosenTalents(), ...randomTalents].map(resolvedTalent));
+  const ownedTalents = $derived([...racialTalents, ...(ageEffects.talents ?? [])]);
+  /** Rozwiniecia rasowe i z opcji wieku (nazwa -> liczba). */
+  const racialAdvances = $derived.by(() => {
+    const out: Record<string, number> = {};
+    for (const [raw, v] of Object.entries(skillChoice)) if (v) out[skillSpec[raw] ?? raw] = v;
+    for (const [s, v] of Object.entries(ageEffects.skills ?? {})) {
+      const key = gameData.findOwnedName(out, s) ?? s;
+      out[key] = (out[key] ?? 0) + v;
+    }
+    return out;
+  });
+
+  /** Nowa rasa albo pochodzenie: inna tabela losowania i inne rozwiniecia rasowe. */
+  function resetCareer(): void {
+    career = emptyCareerPick();
+    advances = emptyAdvancePick();
+    kit = [];
+    money = null;
+    preparedFor = "";
+  }
+
+  /** Po wyborze profesji: puste rozwiniecia, wyposazenie z rzutami, stale pieniadze (Zloto). */
+  function prepareCareer(): void {
+    if (!careerLevel || preparedFor === career.name) return;
+    preparedFor = career.name;
+    advances = emptyAdvancePick(careerLevel);
+    kit = startingKit(career.name);
+    money = careerMoney?.fixed ? rollMoney(careerMoney) : null;
+  }
+
+  function skipCareer(): void {
+    career = { ...career, name: "", method: "free", skipped: true };
+    preparedFor = "";
+    goTo("summary");
+  }
+
+  /** Opcje wieku zmieniaja pule punktow, wiec rozdzial zaczyna sie od nowa. */
+  function setAgeOptions(ids: string[]): void {
+    ageIds = ids;
+    fate = race?.fate ?? 0;
+    resilience = race?.resilience ?? 0;
+  }
+
+  function toggleNations(on: boolean): void {
+    store.setShowNations(on);
+    if (originName && !store.optionalVisible(gameData.getOrigin(raceName, originName)?.optional)) selectOrigin("");
+  }
+
+  // --- Rasa ---
   function selectRace(n: string): void {
     raceName = n;
     resetDerivedFromRace();
@@ -180,6 +323,8 @@
     skillChoice = {};
     skillSpec = {};
     talentChoice = {};
+    talentSpecs = {};
+    resetCareer();
     randomRolls = {};
     talentRollMsg = {};
   }
@@ -204,13 +349,18 @@
     fate = def ? def.fate : 0;
     resilience = def ? def.resilience : 0;
     skillChoice = {};
+    skillSpec = {};
     talentChoice = {};
+    talentSpecs = {};
     randomRolls = {};
     talentRollMsg = {};
     originName = "";
+    ageIds = [];
+    looks = emptyLooks();
+    resetCareer();
   }
 
-  // --- Krok 2 ---
+  // --- Cechy ---
   function rollChars(): void {
     if (!race) return;
     const r = rollRaceCharacteristics(race);
@@ -323,7 +473,7 @@
   }
 
 
-  // --- Krok 3 ---
+  // --- Punkty ---
   // Pula extraPoints rozdzielana niezaleznie miedzy Przeznaczenie i Bohatera.
   // Kazda wartosc nie schodzi ponizej minimum rasowego; suma = fatePool.
   function incFate(): void {
@@ -339,7 +489,7 @@
     if (race && resilience > race.resilience) resilience -= 1;
   }
 
-  // --- Krok 4 ---
+  // --- Umiejetnosci rasowe ---
   function toggleSkill(skill: string, val: number): void {
     const cur = skillChoice[skill] ?? 0;
     if (cur === val) {
@@ -353,6 +503,7 @@
     // Umiejetnosc ze specjalizacja "(Dowolny)"/wyboru — zapytaj przed przydzialem.
     const info = parseSpecialization(skill);
     if (needsSpecialization(info) && !skillSpec[skill]) {
+      specError = "";
       specTarget = { skill, val, info };
       return;
     }
@@ -362,6 +513,11 @@
   function onSkillSpecConfirm(fullName: string): void {
     if (!specTarget) return;
     const { skill, val } = specTarget;
+    const target = gameData.normalize(fullName);
+    if (effRace?.skills.some((s) => s !== skill && gameData.normalize(skillSpec[s] ?? s) === target)) {
+      specError = `„${fullName}” jest już na liście umiejętności rasowych — wybierz inną specjalizację.`;
+      return;
+    }
     skillSpec = { ...skillSpec, [skill]: fullName };
     skillChoice = { ...skillChoice, [skill]: val };
     specTarget = null;
@@ -372,9 +528,36 @@
     skillSpec = {};
   }
 
-  // --- Krok 5 ---
+  // --- Talenty rasowe ---
   function selectTalent(idx: number, option: string): void {
     talentChoice = { ...talentChoice, [idx]: option };
+  }
+
+  /** Talent wziety juz z innej pozycji rasowej (np. Charyzmatyczny w dwoch wyborach Tilei). */
+  function takenElsewhere(idx: number, option: string): boolean {
+    const target = gameData.normalize(option);
+    return (effRace?.talents ?? []).some((t, i) => {
+      if (i === idx || t.type === "random") return false;
+      return gameData.normalize(t.type === "fixed" ? t.name : (talentChoice[i] ?? "")) === target;
+    });
+  }
+
+  function openTalentSpec(talent: string): void {
+    specError = "";
+    talentSpecTarget = { talent, info: parseSpecialization(talent) };
+  }
+
+  function onTalentSpecConfirm(fullName: string): void {
+    if (!talentSpecTarget) return;
+    const { talent } = talentSpecTarget;
+    const full = gameData.canonicalTalentName(fullName);
+    const others = [...fixedAndChosenTalents(), ...randomTalents].filter((t) => t !== talent).map(resolvedTalent);
+    if (others.some((o) => gameData.normalize(o) === gameData.normalize(full))) {
+      specError = `Talent „${full}” postać już ma — wybierz inną specjalizację.`;
+      return;
+    }
+    talentSpecs = { ...talentSpecs, [talent]: full };
+    talentSpecTarget = null;
   }
 
   function fixedAndChosenTalents(): string[] {
@@ -398,14 +581,14 @@
     const others = Object.entries(randomRolls)
       .filter(([k]) => Number(k) !== slot)
       .map(([, r]) => r.talent);
-    const taken = new Set<string>([...fixedAndChosenTalents(), ...others]);
+    const taken = new Set<string>([...fixedAndChosenTalents(), ...others].map(gameData.normalize));
     const roll = rollK100();
     const t = gameData.randomTalentForRoll(roll);
     if (!t) {
       talentRollMsg = { ...talentRollMsg, [slot]: `Rzut ${roll}: brak talentu w tabeli — rzuć ponownie.` };
       return;
     }
-    if (taken.has(t)) {
+    if (taken.has(gameData.normalize(t))) {
       talentRollMsg = { ...talentRollMsg, [slot]: `Rzut ${roll}: „${t}” już posiadany — rzuć ponownie.` };
       return;
     }
@@ -429,23 +612,30 @@
   // --- Walidacja krokow ---
   const canNext = $derived.by(() => {
     switch (step) {
-      case 1:
+      case "race":
         return raceName !== "";
-      case 2:
+      case "chars":
         if (charMode === "pointbuy") return pointRemaining === 0;
         if (charMode === "sandbox")
           return ATTRIBUTES.every((a) => (chars[a] ?? 0) > 0);
         return rolls !== null;
-      case 3:
+      case "points":
         return fateRemaining === 0;
-      case 4:
+      case "skills":
         return plus5Count === 3 && plus3Count === 3;
-      case 5:
+      case "talents":
         return (
           (effRace?.talents.filter((t) => t.type === "choice").length ?? 0) ===
             Object.values(talentChoice).filter(Boolean).length &&
-          randomTalents.length === randomTalentCount
+          randomTalents.length === randomTalentCount &&
+          [...fixedAndChosenTalents(), ...randomTalents].every((t) => !talentNeedsSpec(t) || talentSpecs[t])
         );
+      case "career":
+        return career.name !== "" || career.skipped;
+      case "advances":
+        return !!careerLevel && advancesProblem(careerLevel, advances, ownedTalents, attributes) === "";
+      case "kit":
+        return money !== null || careerMoney === null;
       default:
         return true;
     }
@@ -453,9 +643,9 @@
 
   const derivedStats = $derived.by(() => {
     if (!race) return null;
-    const sB = characteristicBonus(chars["S"] ?? 0);
-    const wtB = characteristicBonus(chars["Wt"] ?? 0);
-    const swB = characteristicBonus(chars["SW"] ?? 0);
+    const sB = characteristicBonus(attributes["S"]);
+    const wtB = characteristicBonus(attributes["Wt"]);
+    const swB = characteristicBonus(attributes["SW"]);
     return {
       wounds: computeWounds(sB, wtB, swB, race.woundsIncludeStrength),
       move: movementSteps(race.movement)
@@ -467,44 +657,91 @@
     sandboxVals = { ...sandboxVals, [attr]: v };
   }
 
+  /** Bez profesji odpadaja kroki rozwiniec i wyposazenia. */
+  const steps = $derived(
+    (Object.keys(STEP_LABELS) as StepId[]).filter((id) => !career.skipped || (id !== "advances" && id !== "kit"))
+  );
+  const stepIndex = $derived(steps.indexOf(step));
+  let stepsEl = $state<HTMLElement>();
+
+  async function goTo(id: StepId | undefined): Promise<void> {
+    if (!id) return;
+    step = id;
+    await tick();
+    stepsEl?.scrollIntoView({ block: "nearest" });
+  }
   function next(): void {
-    if (step < 6) step++;
+    if (step === "career") prepareCareer();
+    void goTo(steps[stepIndex + 1]);
   }
   function back(): void {
-    if (step > 1) step--;
+    void goTo(steps[stepIndex - 1]);
   }
 
-  function finish(): void {
-    if (!race) return;
+  /** Dane postaci ze wszystkich krokow (podsumowanie i zapis korzystaja z tych samych). */
+  function buildInput(): RaceCreationInput {
     const skillsPlus5 = Object.entries(skillChoice)
       .filter(([, v]) => v === 5)
       .map(([k]) => skillSpec[k] ?? k);
     const skillsPlus3 = Object.entries(skillChoice)
       .filter(([, v]) => v === 3)
       .map(([k]) => skillSpec[k] ?? k);
-    const talents = [...fixedAndChosenTalents(), ...randomTalents];
-    const input: RaceCreationInput = {
+    const withCareer = !career.skipped && careerLevel ? careerLevel : undefined;
+    const income = withCareer?.income && withCareer.income !== withCareer.status ? ` (Dochód: ${withCareer.income})` : "";
+    return {
       name: name.trim() || "Nowa Postać",
       race: raceName,
       sex: nameSex,
       characteristics: { ...chars },
       // Zasady domowe: cala pula w polu Przeznaczenia (Bohater = 0).
-      fate: luckMerged ? luckPool : fate,
-      resilience: luckMerged ? 0 : resilience,
+      fate: luckMerged ? luckPool : luckAfterAge.fate,
+      resilience: luckMerged ? 0 : luckAfterAge.resilience,
       wounds: derivedStats?.wounds ?? 0,
-      movement: race.movement,
+      movement: race?.movement ?? 0,
       skillsPlus5,
       skillsPlus3,
-      talents,
-      experience: totalBonusPd
+      talents: racialTalents,
+      experience: totalBonusPd,
+      origin: originName,
+      details: { ...looks, status: withCareer ? `${withCareer.status ?? ""}${income}` : "" },
+      age: {
+        names: chosenAges.map((o) => o.name),
+        characteristics: ageEffects.characteristics,
+        skills: ageEffects.skills,
+        talents: ageEffects.talents
+      },
+      ...(withCareer
+        ? {
+            career: buildCareerInput(career.name, withCareer, advances),
+            trappings: kitItems.trappings,
+            weapons: kitItems.weapons,
+            armour: kitItems.armour,
+            money: addMoney(money ?? emptyMoney(), kitItems.money)
+          }
+        : {})
     };
+  }
+
+  /** Opcje wieku w podsumowaniu: policzone skutki i pelny tekst zasady. */
+  const manualNotes = $derived(
+    chosenAges.map((o) => ({
+      name: o.name,
+      applied: ageEffectLabels(o.effects ?? {}).join(", "),
+      text: o.text ?? "",
+      ruling: luckMerged && homePoolNeedsRuling(o.effects)
+    }))
+  );
+
+  function finish(): void {
+    if (!race) return;
+    const input = buildInput();
     store.createFromRace(input);
     // Wylosowane/wybrane talenty +cecha wymagaja jeszcze wyboru bonusu
     // (+5 albo rzut 1k10). Pokazujemy modal po kolei; zamykamy dopiero po
     // ostatnim wyborze.
     const queue: { name: string; code: string }[] = [];
-    for (const tname of talents) {
-      const code = gameData.getTalent(tname)?.adds_characteristic;
+    for (const tname of new Set([...input.talents, ...(input.age?.talents ?? []), input.career?.talent ?? ""])) {
+      const code = tname ? gameData.findTalentDef(tname)?.adds_characteristic : undefined;
       if (code) queue.push({ name: tname, code });
     }
     if (queue.length > 0) {
@@ -532,6 +769,14 @@
   }
 </script>
 
+{#snippet specButton(talent: string)}
+  {#if talentNeedsSpec(talent)}
+    <button class="btn-sm ghost" onclick={() => openTalentSpec(talent)}>
+      {talentSpecs[talent] ? "✎ Zmień" : "Wybierz specjalizację"}
+    </button>
+  {/if}
+{/snippet}
+
 {#snippet nameField()}
   <div class="fld">
     <span>Nazwa postaci</span>
@@ -546,14 +791,16 @@
   </div>
 {/snippet}
 
-<Modal title="Kreator postaci — rasa i pochodzenie" {onClose}>
-  <ol class="steps">
-    {#each ["Rasa", "Cechy", "Punkty", "Umiejętności", "Talenty", "Podsumowanie"] as label, i (label)}
-      <li class:active={step === i + 1} class:done={step > i + 1}>{i + 1}. {label}</li>
+<Modal title="Kreator postaci" {onClose}>
+  <ol class="steps" bind:this={stepsEl}>
+    {#each steps as id, i (id)}
+      <li class:active={step === id} class:done={stepIndex > i} title={STEP_LABELS[id]}>
+        {i + 1}<span class="step-label">. {STEP_LABELS[id]}</span>
+      </li>
     {/each}
   </ol>
 
-  {#if step === 1}
+  {#if step === "race"}
     <p class="text-dim">Wybierz rasę z listy lub wylosuj ją (k100). Akceptacja
       wylosowanej rasy daje +20&nbsp;PD.</p>
     <div class="race-grid">
@@ -574,6 +821,12 @@
     {#if acceptRandomRace}
       <p class="bonus">✓ Zaakceptowano wylosowaną rasę: +20 PD</p>
     {/if}
+    {#if raceName}
+      <label class="check">
+        <input type="checkbox" checked={store.showNations} onchange={(e) => toggleNations(e.currentTarget.checked)} />
+        Nacje Ludzkości (treści opcjonalne)
+      </label>
+    {/if}
     {#if raceOrigins.length > 0}
       <label class="fld origin-pick">
         <span>Pochodzenie (lokacja startowa)</span>
@@ -584,14 +837,21 @@
           {/each}
         </select>
       </label>
-      {#if origin?.description}
-        <p class="text-dim">{origin.description}</p>
+      {#if origin}
+        <div class="origin-info">
+          {#if origin.description}<p>{origin.description}</p>{/if}
+          {#if origin.source}<p class="text-dim">Źródło: {origin.source}. Zastępuje umiejętności i talenty rasowe{origin.startingCareers?.length ? " oraz tabelę profesji" : ""}.</p>{/if}
+        </div>
       {/if}
     {/if}
     {#if raceName}{@render nameField()}{/if}
   {/if}
 
-  {#if step === 2}
+  {#if step === "looks"}
+    <CreatorAppearance race={raceName} options={ageOptions} chosen={ageIds} onChange={setAgeOptions} bind:looks />
+  {/if}
+
+  {#if step === "chars"}
     <p class="text-dim">Wybierz sposób wyznaczenia cech. Każda cecha = baza rasowa
       + część zmienna (rzut, przydział lub wartość ręczna).</p>
     <fieldset class="modes">
@@ -703,7 +963,7 @@
     <p class="bonus">Bonusowe PD z tego kroku: {charBonusPd} &nbsp;·&nbsp; razem: {totalBonusPd} PD</p>
   {/if}
 
-  {#if step === 3 && race}
+  {#if step === "points" && race}
     <div class="stat-cards">
       <div class="stat"><span>Żywotność</span><strong>{derivedStats?.wounds ?? 0}</strong></div>
       <div class="stat"><span>Szybkość</span><strong>{race.movement}</strong></div>
@@ -718,6 +978,9 @@
           <strong>{luckPool}</strong>
         </div>
       </div>
+      {#if homePoolNeedsRuling(ageEffects)}
+        <p class="val-warning">Pula zmieniona przez: {chosenAges.map((o) => o.name).join(", ")}. Podręcznik nie zna wspólnej puli, więc ta wartość jest do decyzji MG.</p>
+      {/if}
     {:else}
     <p class="text-dim">Rozdaj pulę {fatePool} pkt na Punkty Przeznaczenia
       i Punkty Bohatera. Minimum rasowe: Przeznaczenie {race.fate}, Bohatera
@@ -743,10 +1006,14 @@
       </div>
     </div>
     <p class="text-dim" class:bonus={fateRemaining === 0}>Rozdysponowano: {fate + resilience} / {fatePool}</p>
+    {#if luckAfterAge.fate !== fate || luckAfterAge.resilience !== resilience}
+      <p>Po zmianach z opcji „{chosenAges.map((o) => o.name).join(", ")}”:
+        Przeznaczenie <strong>{luckAfterAge.fate}</strong>, Bohatera <strong>{luckAfterAge.resilience}</strong>.</p>
+    {/if}
     {/if}
   {/if}
 
-  {#if step === 4 && effRace}
+  {#if step === "skills" && effRace}
     <p class="text-dim">Wybierz <strong>3</strong> umiejętności po +5 oraz kolejne
       <strong>3</strong> po +3.</p>
     <div class="pick-counters">
@@ -779,14 +1046,15 @@
     </ul>
   {/if}
 
-  {#if step === 5 && effRace}
+  {#if step === "talents" && effRace}
     <p class="text-dim">Talenty rasowe. Dla wyborów „albo” wskaż jeden talent;
       talenty losowe wylosuj z tabeli (k100).</p>
     <ul class="talent-list">
       {#each effRace.talents as t, i (i)}
         <li>
           {#if t.type === "fixed"}
-            <span class="tg-fixed">✓ {t.name}</span>
+            <span class="tg-fixed">✓ {resolvedTalent(t.name)}</span>
+            {@render specButton(t.name)}
           {:else if t.type === "choice"}
             <div class="tg-choice">
               <span class="dim tg-label">Wybierz:</span>
@@ -794,9 +1062,11 @@
                 <button
                   class="pick"
                   class:on={talentChoice[i] === opt}
+                  disabled={takenElsewhere(i, opt)}
                   onclick={() => selectTalent(i, opt)}
                 >{opt}</button>
               {/each}
+              {#if talentChoice[i]}{@render specButton(talentChoice[i])}{/if}
             </div>
           {:else}
             <span class="dim">Losowe talenty: {t.count}</span>
@@ -817,7 +1087,8 @@
             {@const r = randomRolls[slot]}
             <li>
               {#if r}
-                <span class="roll-num">🎲 {r.roll}</span> → <strong>{r.talent}</strong>
+                <span class="roll-num">🎲 {r.roll}</span> → <strong>{resolvedTalent(r.talent)}</strong>
+                {@render specButton(r.talent)}
                 <button class="btn-sm ghost" onclick={() => rollTalentSlot(slot)}>🎲 Przerzuć</button>
                 <button class="btn-sm ghost" aria-label="Usuń wynik" onclick={() => clearTalentSlot(slot)}>✕</button>
               {:else}
@@ -831,28 +1102,21 @@
     {/if}
   {/if}
 
-  {#if step === 6 && race}
+  {#if step === "career"}
+    <CreatorCareer race={raceName} sex={nameSex} {sandbox} tables={originTables} bind:pick={career} onSkip={skipCareer} />
+  {/if}
+
+  {#if step === "advances" && careerLevel}
+    <CreatorAdvances level={careerLevel} {attributes} racialSkills={racialAdvances} {ownedTalents} bind:pick={advances} />
+  {/if}
+
+  {#if step === "kit"}
+    <CreatorEquipment race={raceName} rule={careerMoney} cash={kitItems.money} bind:kit bind:money />
+  {/if}
+
+  {#if step === "summary" && race}
     {@render nameField()}
-    <div class="summary">
-      <p><strong>Rasa:</strong> {raceName}</p>
-      <p><strong>Cechy:</strong>
-        {#each ATTRIBUTES as a (a)}<span class="chip">{a} {chars[a] ?? 0}</span>{/each}
-      </p>
-      <p><strong>Żywotność:</strong> {derivedStats?.wounds ?? 0} &nbsp;
-        <strong>Szybkość:</strong> {race.movement} ({derivedStats?.move.walk}/{derivedStats?.move.run})</p>
-      {#if luckMerged}
-        <p><strong>Punkty Przeznaczenia:</strong> {luckPool}</p>
-      {:else}
-        <p><strong>Punkty Przeznaczenia:</strong> {fate} &nbsp;
-          <strong>Punkty Bohatera:</strong> {resilience}</p>
-      {/if}
-      <p><strong>Umiejętności +5:</strong>
-        {Object.entries(skillChoice).filter(([, v]) => v === 5).map(([k]) => k).join(", ")}</p>
-      <p><strong>Umiejętności +3:</strong>
-        {Object.entries(skillChoice).filter(([, v]) => v === 3).map(([k]) => k).join(", ")}</p>
-      <p><strong>Talenty:</strong> {[...fixedAndChosenTalents(), ...randomTalents].join(", ")}</p>
-      <p class="bonus">Bonusowe PD startowe: {totalBonusPd}</p>
-    </div>
+    <CreatorSummary input={buildInput()} pd={pdParts} manual={manualNotes} {luckMerged} />
   {/if}
 
   {#if dragAttr !== null && dragPos}
@@ -861,8 +1125,8 @@
 
   {#snippet footer()}
     <button class="ghost" onclick={onClose}>Anuluj</button>
-    {#if step > 1}<button class="ghost" onclick={back}>Wstecz</button>{/if}
-    {#if step < 6}
+    {#if stepIndex > 0}<button class="ghost" onclick={back}>Wstecz</button>{/if}
+    {#if step !== "summary"}
       <button class="primary" onclick={next} disabled={!canNext}>Dalej</button>
     {:else}
       <button class="primary" onclick={finish}>Utwórz postać</button>
@@ -873,8 +1137,18 @@
 {#if specTarget}
   <SpecializationModal
     info={specTarget.info}
+    error={specError}
     onConfirm={onSkillSpecConfirm}
     onClose={() => (specTarget = null)}
+  />
+{/if}
+
+{#if talentSpecTarget}
+  <SpecializationModal
+    info={talentSpecTarget.info}
+    error={specError}
+    onConfirm={onTalentSpecConfirm}
+    onClose={() => (talentSpecTarget = null)}
   />
 {/if}
 
@@ -909,12 +1183,24 @@
   }
   .steps li.active {
     background: var(--accent-strong);
-    color: #fff;
+    color: var(--accent-contrast);
     border-color: var(--accent-strong);
   }
   .steps li.done {
     color: var(--success-strong, #4caf50);
     border-color: var(--success-strong, #4caf50);
+  }
+  /* Telefon: przy dziesieciu krokach nazwe ma tylko biezacy. */
+  @media (max-width: 640px) {
+    .steps {
+      gap: 4px;
+    }
+    .steps li {
+      padding: 2px 7px;
+    }
+    .steps li:not(.active) .step-label {
+      display: none;
+    }
   }
 
   .row {
@@ -945,7 +1231,7 @@
   .race-btn.sel {
     border-color: var(--accent-strong);
     background: var(--accent-strong);
-    color: #fff;
+    color: var(--accent-contrast);
   }
 
   .ctab {
@@ -993,7 +1279,7 @@
   }
   .roll-chip.sel {
     background: var(--accent-strong);
-    color: #fff;
+    color: var(--accent-contrast);
   }
   .roll-chip.dragging {
     opacity: 0.4;
@@ -1017,7 +1303,7 @@
     padding: 4px 12px;
     border-radius: var(--radius, 6px);
     background: var(--accent-strong);
-    color: #fff;
+    color: var(--accent-contrast);
     font-variant-numeric: tabular-nums;
     pointer-events: none;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
@@ -1101,7 +1387,7 @@
   }
   .pick.on {
     background: var(--accent-strong);
-    color: #fff;
+    color: var(--accent-contrast);
     border-color: var(--accent-strong);
   }
   .pick:disabled {
@@ -1158,21 +1444,14 @@
     color: var(--text-dim, inherit);
   }
 
-  .summary {
+  .origin-info {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    font-size: var(--fs-sm);
   }
-  .summary p {
+  .origin-info p {
     margin: 0;
-  }
-  .chip {
-    display: inline-block;
-    margin: 2px;
-    padding: 1px 6px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: var(--fs-xs, 0.78rem);
   }
   .fld {
     display: flex;

@@ -92,29 +92,24 @@
         <span>Chód / Bieg</span>
         <output>{store.stats.movement * 2} / {store.stats.movement * 4}</output>
       </div>
-      {#if luckMerged}
-        <!-- Zasady domowe: Przeznaczenie i Bohater jako jedna pula (zapis: fate = pula, resilience = 0). -->
-        <label class="stat-fld" title="Zasady domowe: wspólna pula Przeznaczenia i Bohatera">
-          <span>Punkty Przeznaczenia</span>
-          <input type="number" min="0" value={store.stats.fate + store.stats.resilience}
-            oninput={(e) => {
-              store.setStat("fate", Math.max(0, +(e.currentTarget as HTMLInputElement).value));
-              store.setStat("resilience", 0);
-            }} />
-        </label>
-      {:else}
-      <label class="stat-fld">
+      <label class="stat-fld" title={luckMerged ? "Zasady domowe: Przeznaczenie + Bohater − 1" : undefined}>
         <span>Punkty Przeznaczenia</span>
         <input type="number" min="0" value={store.stats.fate}
           oninput={(e) => store.setStat("fate", Math.max(0, +(e.currentTarget as HTMLInputElement).value))} />
       </label>
-      {/if}
       <label class="stat-fld" title="Maksimum = Punkty Przeznaczenia + wykupienia talentu Szczęście">
         <span>Punkty Szczęścia <span class="text-dim">(maks. {store.luckStats.fortuneMax})</span></span>
         <input type="number" min="0" value={store.stats.fortune}
           oninput={(e) => store.setStat("fortune", Math.max(0, +(e.currentTarget as HTMLInputElement).value))} />
       </label>
-      {#if !luckMerged}
+      {#if luckMerged}
+      <label class="stat-fld" class:over={store.stats.stress > store.luckStats.stressMax}
+        title="Próg Stresu = Bonus z Siły Woli + Bonus z Inteligencji + wykupienia Talentu Odporność Psychiczna. Po przekroczeniu: Test Opanowania (+0) przy każdym kolejnym zysku.">
+        <span>Punkty Stresu <span class="text-dim">(próg {store.luckStats.stressMax})</span></span>
+        <input type="number" min="0" value={store.stats.stress}
+          oninput={(e) => store.setStat("stress", Math.max(0, +(e.currentTarget as HTMLInputElement).value))} />
+      </label>
+      {:else}
       <label class="stat-fld">
         <span>Punkty Bohatera</span>
         <input type="number" min="0" value={store.stats.resilience}
@@ -164,6 +159,10 @@
   .stat-fld > span {
     font-size: var(--fs-sm);
     color: var(--text-dim, #999);
+  }
+  .stat-fld.over input {
+    color: var(--danger, #e06c6c);
+    border-color: currentColor;
   }
   .stat-fld.wide {
     grid-column: 1 / -1;

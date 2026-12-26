@@ -115,6 +115,18 @@
   ]);
 </script>
 
+{#snippet originInfo(name: string)}
+  {@const def = gameData.getProfession(name)}
+  <p class="origin text-dim">
+    {#if def?.onlyRaces?.length}<span class="tag">Tylko: {def.onlyRaces.join(", ")}</span>{/if}
+    {#if def?.variantOf}<span class="tag">Wariant profesji: {store.professionLabel(def.variantOf)}</span>{/if}
+    {#if def?.optional === "nacje"}<span class="tag">Nacje Ludzkości (opcja)</span>{/if}
+    {#if def?.evil}<span class="tag">Profesja zła</span>{/if}
+    <b>Źródło:</b> {gameData.professionSourceFull(name) || "—"}
+    {#if gameData.professionOrigin(name)} · <b>Wywodzi się z:</b> {gameData.professionOrigin(name)}{/if}
+  </p>
+{/snippet}
+
 <section class="tab">
   <header class="tab-head">
     <div>
@@ -212,12 +224,13 @@
         <input type="checkbox" checked={store.showEvil} onchange={(e) => store.setShowEvil(e.currentTarget.checked)} />
         Profesje zła
       </label>
+      <label class="check evil-toggle" title="Fanowski dodatek „Nacje Ludzkości”: profesje, talenty, cuda i pochodzenia spoza Imperium — opcjonalne, domyślnie ukryte">
+        <input type="checkbox" checked={store.showNations} onchange={(e) => store.setShowNations(e.currentTarget.checked)} />
+        Nacje Ludzkości
+      </label>
     </div>
     {#if selProfession && gameData.getProfession(selProfession)}
-      <p class="origin text-dim">
-        <b>Źródło:</b> {gameData.professionSourceFull(selProfession)}
-        {#if gameData.professionOrigin(selProfession)} · <b>Wywodzi się z:</b> {gameData.professionOrigin(selProfession)}{/if}
-      </p>
+      {@render originInfo(selProfession)}
     {/if}
     <div class="ed-actions">
       <button class="ghost" onclick={onSetCareer}>Ustaw / popraw (bez kosztu)</button>
@@ -267,15 +280,15 @@
   {/if}
 
   {#if profSchema}
-    <p class="origin text-dim">
-      <b>Źródło:</b> {gameData.professionSourceFull(currentCareer) || "—"}
-      {#if gameData.professionOrigin(currentCareer)} · <b>Wywodzi się z:</b> {gameData.professionOrigin(currentCareer)}{/if}
-    </p>
+    {@render originInfo(currentCareer)}
     <div class="levels">
       {#each profSchema.levels as lvl (lvl.level)}
         <div class="lvl panel" class:current={lvl.level === currentLevel}>
           <div class="lvl-head">
             <strong>{lvl.level}. {store.levelTitle(currentCareer, lvl.level) || lvl.title}</strong>
+            {#if lvl.status}
+              <span class="chip status" title={gameData.statusLabel(lvl).full}>{gameData.statusLabel(lvl).short}</span>
+            {/if}
             {#if lvl.level === currentLevel}
               <span class="chip accent">OBECNY POZIOM</span>
             {:else if lvl.level < currentLevel}
@@ -290,8 +303,8 @@
           {#if lvl.skills?.length}
             <p class="text-dim"><b>Umiejętności:</b> {#each lvl.skills as s, i (s)}<span
                   class:earning={lvl.earning_skills?.includes(s)}
-                  title={lvl.earning_skills?.includes(s) ? "Umiejętność zarobkowa" : undefined}
-                >{s}</span>{#if i < lvl.skills.length - 1}, {/if}{/each}</p>
+                  title={lvl.earning_skills?.includes(s) ? "Umiejętność zarobkowa — nią zarabiasz między przygodami" : undefined}
+                >{s}{#if gameData.getSkillDef(s)?.note}&nbsp;[dom]{/if}{#if lvl.earning_skills?.includes(s)}&nbsp;(zarobek){/if}</span>{#if i < lvl.skills.length - 1}{", "}{/if}{/each}</p>
           {/if}
           {#if lvl.talents?.length}
             <p class="text-dim"><b>Talenty:</b> {lvl.talents.join(", ")}</p>
@@ -422,6 +435,12 @@
     gap: var(--space-2);
   }
 
+  /* Dlugi wybor (profesja, wpis, specjalizacja) zawija sie zamiast wystawac poza ekran. */
+  .chips .chip {
+    white-space: normal;
+    max-width: 100%;
+  }
+
   .rm {
     min-height: auto;
     padding: 0 var(--space-1);
@@ -430,6 +449,15 @@
     margin-left: var(--space-1);
   }
 
+  .tag {
+    display: inline-block;
+    padding: 0 0.4rem;
+    margin-right: 0.3rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 0.8em;
+    color: var(--accent);
+  }
   .origin {
     margin: 0;
     font-size: var(--fs-sm);
@@ -453,8 +481,11 @@
   }
 
   .earning {
-    font-style: italic;
+    color: var(--success-strong, #7fbf7f);
     font-weight: 600;
+  }
+  .status {
+    font-variant-numeric: tabular-nums;
   }
 
   .lvl-head {
@@ -463,6 +494,11 @@
     justify-content: space-between;
     gap: var(--space-2);
     flex-wrap: wrap;
+  }
+
+  /* Dlugi status (np. dochod zalezny od kultu) musi sie zawijac na telefonie. */
+  .lvl .status {
+    white-space: normal;
   }
 
   .lvl p {

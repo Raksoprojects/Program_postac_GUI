@@ -2,7 +2,7 @@
   import { store, ATTRIBUTE_FULL_NAMES, type PhantomEntry } from "../lib/store.svelte";
   import type { ChoiceSlot } from "../lib/types";
   import { ATTRIBUTES } from "../lib/rules";
-  import { characteristicToCode, specPlaceholderInfo } from "../lib/gameData";
+  import { characteristicToCode, getSkillDef, specPlaceholderInfo } from "../lib/gameData";
   import Modal from "./Modal.svelte";
   import Autocomplete from "./Autocomplete.svelte";
   import SpecializationModal from "./SpecializationModal.svelte";
@@ -190,6 +190,7 @@
       <div class="row panel" class:dev-row={row.developable}>
         <div class="name">
           <strong class:earning={row.earning}>{row.name}</strong>
+          {#if getSkillDef(row.name)?.note}<span class="chip tag" title={getSkillDef(row.name)?.note}>[dom]</span>{/if}
           <span class="text-dim">({row.attribute}){row.developable ? " +" : ""}</span>
           {#if row.entry.is_new}<span class="chip accent tag">nowa</span>{/if}
           {#if row.earning}<span class="chip tag earning-tag" title="Umiejętność zarobkowa profesji">zarobkowa</span>{/if}
@@ -227,6 +228,7 @@
       <div class="row panel dev-row phantom">
         <div class="name">
           <strong class:earning={store.isEarningSkill(ph.name)}>{ph.name}</strong> <span class="text-dim">+</span>
+          {#if getSkillDef(ph.name)?.note}<span class="chip tag" title={getSkillDef(ph.name)?.note}>[dom]</span>{/if}
           {#if ph.slot}<span class="chip tag" title="Wybór zostanie zapamiętany jako umiejętność profesji">wybór · poz. {ph.slot.level}</span>{/if}
           {#if store.isEarningSkill(ph.name)}<span class="chip tag earning-tag" title="Umiejętność zarobkowa profesji">zarobkowa</span>{/if}
         </div>
@@ -353,14 +355,14 @@
     font-size: calc(11px * var(--ui-scale));
   }
 
-  .earning {
-    font-style: italic;
+  .earning,
+  .earning-tag {
+    color: var(--success-strong, #7fbf7f);
   }
 
   .earning-tag {
-    background: var(--surface-3, var(--surface-2));
-    color: var(--text-dim, inherit);
-    font-style: italic;
+    border-color: currentColor;
+    font-weight: 600;
   }
 
   .stats {

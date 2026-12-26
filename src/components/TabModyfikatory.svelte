@@ -28,7 +28,7 @@
 
   const norm = (s: string) => s.trim().toLowerCase();
   let catalog = $derived(
-    gameData
+    (store.ruleset, gameData)
       .modifierEntries(catFilter || undefined)
       .filter((e) => !search.trim() || norm(e.name).includes(norm(search)) || norm(e.effect ?? "").includes(norm(search)))
   );

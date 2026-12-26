@@ -26,11 +26,42 @@
 
   const describe = (q: string) => gameData.equipmentQualityDescription(q);
 
+  // --- Pozostale wyposazenie i pieniadze ---
+  let newTrapping = $state("");
+  const MONEY = [
+    { key: "zk", label: "Złote korony (ZK)" },
+    { key: "s", label: "Srebrne szylingi (s)" },
+    { key: "p", label: "Brązowe pensy (p)" }
+  ] as const;
+
+  function addTrapping() {
+    if (!newTrapping.trim()) return;
+    store.setTrappings([...store.trappings, newTrapping]);
+    newTrapping = "";
+  }
+  /** Pusta nazwa usuwa pozycje. */
+  function editTrapping(i: number, value: string) {
+    store.setTrappings(store.trappings.map((t, j) => (j === i ? value : t)));
+  }
+
   // --- Okno dodawania z katalogu ---
   let picker = $state<"weapon" | "armour" | null>(null);
   let search = $state("");
   let groupFilter = $state("");
   let sel = $state<string | null>(null);
+
+  const PRICE_HELP =
+    "Cena bazowa ze Skarbca Imperium (cena wytwórcy). Nie uwzględnia miejsca, marży kupca, popytu ani wydarzeń. " +
+    "Cenę u konkretnego kupca podaje Skarbiec. Pozycje spoza Skarbca mają cenę z podręcznika.";
+  let priceHelp = $state(false);
+
+  /** Zasady domowe: ceny bazowe ze Skarbca Imperium zamiast podrecznikowych. */
+  let homePrices = $derived(store.ruleset === "domowe");
+  function priceInfo(d: { price?: string; basePrice?: string }): string {
+    const price = homePrices ? (d.basePrice ?? d.price) : d.price;
+    if (!price) return "";
+    return homePrices && !d.basePrice ? ` · ${price} (podręcznik)` : ` · ${price}`;
+  }
 
   type Entry = { name: string; kind: "melee" | "ranged" | "armour"; group: string; info: string };
   let entries = $derived.by((): Entry[] => {
@@ -38,7 +69,7 @@
       return Object.entries(catalog.armour).map(([name, a]) => ({
         name, kind: "armour" as const, group: a.type,
         info: `PP ${a.ap} · ${a.locations.join(", ")}${a.qualities.length ? ` · ${a.qualities.join(", ")}` : ""}${
-          a.enc ? ` · Obc. ${a.enc}` : ""}${a.price ? ` · ${a.price}` : ""}`
+          a.enc ? ` · Obc. ${a.enc}` : ""}${priceInfo(a)}`
       }));
     }
     if (picker !== "weapon") return [];
@@ -47,7 +78,7 @@
         name, kind, group: w.group,
         info: `${damageLabel(w)} · ${kind === "ranged" ? (w.range ? `${w.range} m` : "") : (w.reach ?? "")}${
           w.qualities.length || w.flaws.length ? ` · ${[...w.qualities, ...w.flaws].join(", ")}` : ""}${
-          w.enc ? ` · Obc. ${w.enc}` : ""}${w.price ? ` · ${w.price}` : ""}`
+          w.enc ? ` · Obc. ${w.enc}` : ""}${priceInfo(w)}`
       }));
     return [...list("melee"), ...list("ranged")];
   });
@@ -219,6 +250,31 @@
       {#if shield}<div class="loc"><span class="text-dim small">Tarcza</span><b>{shield}</b></div>{/if}
     </div>
   </div>
+
+  <div class="panel block">
+    <h3>Pieniądze i wyposażenie</h3>
+    <div class="money">
+      {#each MONEY as m (m.key)}
+        <label class="fld">
+          <span class="text-dim small">{m.label}</span>
+          <input type="number" min="0" value={store.money[m.key]}
+            onchange={(e) => store.setMoney({ [m.key]: Math.max(0, Math.trunc(+e.currentTarget.value) || 0) })} />
+        </label>
+      {/each}
+    </div>
+    <ul class="things">
+      {#each store.trappings as t, i (i)}
+        <li>
+          <input value={t} onchange={(e) => editTrapping(i, e.currentTarget.value)} aria-label="Przedmiot" />
+          <button class="btn-sm ghost" onclick={() => editTrapping(i, "")} aria-label={`Usuń: ${t}`}>✕</button>
+        </li>
+      {/each}
+      <li>
+        <input placeholder="Nowy przedmiot…" bind:value={newTrapping} onkeydown={(e) => e.key === "Enter" && addTrapping()} aria-label="Nowy przedmiot" />
+        <button class="btn-sm" onclick={addTrapping} disabled={!newTrapping.trim()} aria-label="Dodaj przedmiot">+</button>
+      </li>
+    </ul>
+  </div>
 </section>
 
 {#if picker}
@@ -234,7 +290,13 @@
           {#each [...new Set(Object.values(catalog.armour).map((a) => a.type))] as g (g)}<option value={g}>{g}</option>{/each}
         {/if}
       </select>
+      {#if homePrices}
+        <button class="btn-sm ghost help" aria-expanded={priceHelp} title={PRICE_HELP} onclick={() => (priceHelp = !priceHelp)}>Ceny bazowe ?</button>
+      {/if}
     </div>
+    {#if homePrices && priceHelp}
+      <p class="text-dim small">{PRICE_HELP}</p>
+    {/if}
     <div class="pick-list">
       {#each filtered as e (e.kind + e.name)}
         <button class="pick-item" class:sel={sel === e.name} onclick={() => (sel = e.name)} ondblclick={() => { sel = e.name; addSelected(); }}>
@@ -317,6 +379,30 @@
   }
   .small {
     font-size: var(--fs-sm);
+  }
+  .money {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(calc(100px * var(--ui-scale)), 1fr));
+    gap: var(--space-2);
+  }
+  .money input {
+    width: 100%;
+  }
+  .things {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(260px * var(--ui-scale))), 1fr));
+    gap: var(--space-1) var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .things li {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .things input {
+    flex: 1;
+    min-width: 0;
   }
   .table-wrap {
     overflow-x: auto;

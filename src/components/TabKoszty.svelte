@@ -238,7 +238,10 @@
 
   @media (max-width: 640px) {
     .grid {
-      grid-template-columns: 50px minmax(110px, 1fr) 44px 44px 44px 44px 44px;
+      grid-template-columns: 38px minmax(0, 1fr) repeat(5, 34px);
+      gap: var(--space-1);
+      padding-inline: 0;
+      overflow-wrap: anywhere;
       font-size: calc(11px * var(--ui-scale));
     }
     .result {

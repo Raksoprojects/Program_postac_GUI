@@ -5,9 +5,10 @@
   import type { PrayerDef, SpellDef } from "../lib/types";
   import Modal from "./Modal.svelte";
 
-  const spellsData = gameData.getSpellsData();
-  const prayersData = gameData.getPrayersData();
-  const lores = spellsData.lores;
+  // Dane zaleza od wariantu zasad (opisy domowe), wiec odswiezaja sie po jego zmianie.
+  let spellsData = $derived((store.ruleset, gameData.getSpellsData()));
+  let prayersData = $derived((store.ruleset, gameData.getPrayersData()));
+  let lores = $derived(spellsData.lores);
   const loreLabel = (key: string) => lores[key]?.label ?? key;
 
   let profile = $derived(store.magicProfile());
@@ -25,10 +26,17 @@
 
   // Grupy tradycji do filtrow.
   const GROUP_LABEL: Record<string, string> = { petty: "Magia Prosta", arcane: "Magia Tajemna", chaos: "Magia Chaosu" };
-  const loreOptions = Object.entries(lores)
-    .map(([key, l]) => ({ key, label: l.label, group: l.group }))
-    .sort((a, b) => a.group.localeCompare(b.group) || a.label.localeCompare(b.label, "pl"));
-  const deityOptions = Object.keys(prayersData.deities);
+  let loreOptions = $derived(
+    Object.entries(lores)
+      .filter(([, l]) => store.optionalVisible(l.optional))
+      .map(([key, l]) => ({ key, label: l.label, group: l.group }))
+      .sort((a, b) => a.group.localeCompare(b.group) || a.label.localeCompare(b.label, "pl"))
+  );
+  let deityOptions = $derived(
+    Object.entries(prayersData.deities)
+      .filter(([, d]) => store.optionalVisible(d.optional))
+      .map(([name]) => name)
+  );
 
   // --- Okno wyszukiwarki ---
   let picker = $state<"spell" | "miracle" | null>(null);
@@ -55,6 +63,7 @@
     if (picker !== "spell") return [];
     const q = norm(search);
     return spellsData.spells
+      .filter((s) => store.optionalVisible(s.optional) || profile.arcaneLores.includes(s.lore))
       .filter((s) => !loreFilter || s.lore === loreFilter || (loreFilter.startsWith("@") && lores[s.lore]?.group === loreFilter.slice(1)))
       .filter((s) => !q || norm(s.name).includes(q) || norm(s.description).includes(q))
       .map((s) => ({ def: s, offer: store.spellOffer(s) }))
@@ -66,6 +75,7 @@
     if (picker !== "miracle") return [];
     const q = norm(search);
     return prayersData.miracles
+      .filter((m) => store.optionalVisible(m.optional) || profile.invokes.some((i) => i.deity === m.deity))
       .filter((m) => !deityFilter || m.deity === deityFilter)
       .filter((m) => !q || norm(m.name).includes(q) || norm(m.description).includes(q))
       .map((m) => ({ def: m, offer: store.miracleOffer(m) }))

@@ -2,6 +2,7 @@
   import Modal from "./Modal.svelte";
   import { buildSpecializedName, type SpecInfo } from "../lib/specialization";
   import * as gameData from "../lib/gameData";
+  import { store } from "../lib/store.svelte";
 
   let {
     info,
@@ -43,6 +44,7 @@
       ? gameData
           .specializationSuggestions(info.base)
           .filter((s) => !ownedSet.has(buildSpecializedName(info.base, s)))
+          .filter((s) => store.optionalVisible(gameData.specializationOptional(info.base, s)))
       : []
   );
   const suggestions = $derived(

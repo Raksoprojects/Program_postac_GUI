@@ -1,6 +1,6 @@
 <script lang="ts">
   import Modal from "./Modal.svelte";
-  import { ATTRIBUTE_FULL_NAMES } from "../lib/store.svelte";
+  import { ATTRIBUTE_FULL_NAMES, store } from "../lib/store.svelte";
 
   let {
     talentName,
@@ -19,7 +19,11 @@
   const charName = $derived(ATTRIBUTE_FULL_NAMES[charCode] ?? charCode);
   const title = $derived(`Bonus do cechy — ${talentName}`);
 
+  /** Rzut +k10 zamiast +5 to zasada domowa HR-001; podrecznik daje samo +5. */
+  const canRoll = $derived(store.ruleset === "domowe");
+
   function rollK10() {
+    if (rolled !== null) return;
     rolled = Math.floor(Math.random() * 10) + 1;
   }
 </script>
@@ -27,16 +31,19 @@
 <Modal {title} {onClose}>
   <p class="text-dim">
     Talent <strong>{talentName}</strong> na stałe podnosi cechę
-    <strong>{charName}</strong>. Wybierz wartość bonusu (raz, na stałe):
+    <strong>{charName}</strong>.
+    {#if canRoll}Wybierz wartość bonusu przed rzutem (raz, na stałe) <strong>[dom]</strong>:{/if}
   </p>
 
   <div class="opts">
-    <button type="button" class="opt" onclick={() => onConfirm(5)}>
+    <button type="button" class="opt" disabled={rolled !== null} onclick={() => onConfirm(5)}>
       Stałe +5
     </button>
-    <button type="button" class="opt" onclick={rollK10}>
-      Rzut 1k10{rolled !== null ? ` → ${rolled}` : ""}
-    </button>
+    {#if canRoll}
+      <button type="button" class="opt" disabled={rolled !== null} onclick={rollK10}>
+        Rzut 1k10{rolled !== null ? ` → ${rolled}` : ""}
+      </button>
+    {/if}
   </div>
 
   {#if rolled !== null}
@@ -47,11 +54,13 @@
 
   {#snippet footer()}
     <button class="ghost" onclick={onClose}>Anuluj</button>
-    <button
-      class="primary"
-      disabled={rolled === null}
-      onclick={() => rolled !== null && onConfirm(rolled)}
-    >Zatwierdź rzut</button>
+    {#if canRoll}
+      <button
+        class="primary"
+        disabled={rolled === null}
+        onclick={() => rolled !== null && onConfirm(rolled)}
+      >Zatwierdź rzut</button>
+    {/if}
   {/snippet}
 </Modal>
 
