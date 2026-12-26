@@ -26,6 +26,8 @@ Thumbs.db
 
 # --- Podreczniki zrodlowe do przegladu (lokalne, NIE na repo) ---
 Sources/
+Program Python/reference/
+Program Python/_pdf_extract/
 
 # --- Prywatne notatki i PDF-y w docs/ (lokalnie). W repo tylko struktura projektu ---
 docs/*
