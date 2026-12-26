@@ -15540,7 +15540,7 @@
           "Broń Biała (Drzewcowa)",
           "Broń Zasięgowa (Łuk)",
           "Broń Zasięgowa (Kusza)",
-          "Żeglarstwo (Dowolne)",
+          "Żeglarstwo (Dowolne)+",
           "Pływanie"
         ],
         "talents": [
@@ -16759,7 +16759,7 @@
           "Zastraszanie",
           "Intuicja",
           "Wiedza (Khorne albo Ulryk)",
-          "Broń Biała (Bijatyka)",
+          "Broń Biała (Bijatyka)+",
           "Sztuka Przetrwania"
         ],
         "talents": [
@@ -20970,7 +20970,7 @@
           "Unik",
           "Hazard",
           "Plotkowanie",
-          "Broń Biała (Podstawowa)",
+          "Broń Biała (Podstawowa)+",
           "Sztuka Przetrwania",
           "Rzemiosło (Dowolne)"
         ],
@@ -24343,7 +24343,7 @@
           "Odporność",
           "Hazard",
           "Zastraszanie",
-          "Broń Biała (Bijatyka)",
+          "Broń Biała (Bijatyka)+",
           "Skradanie (Miasto)"
         ],
         "talents": [
@@ -25051,7 +25051,7 @@
           "Zastraszanie",
           "Język (Bitewny)",
           "Wiedza (Heraldyka)",
-          "Broń Biała (Kawaleryjska)",
+          "Broń Biała (Kawaleryjska)+",
           "Jeździectwo (Zmora)"
         ],
         "talents": [
@@ -25172,7 +25172,7 @@
           "Język (Bitewny)",
           "Wiedza (Zwierzęta)",
           "Broń Biała (Bijatyka)",
-          "Skradanie (Dowolne)"
+          "Skradanie (Dowolne)+"
         ],
         "talents": [
           "Posłuch u Zwierząt",
@@ -25285,7 +25285,7 @@
         "skills": [
           "Charyzma",
           "Unik",
-          "Występy (Dowolne)",
+          "Występy (Dowolne)+",
           "Plotkowanie",
           "Intuicja",
           "Hazard",
@@ -25407,7 +25407,7 @@
           "Unik",
           "Odporność",
           "Intuicja",
-          "Język (Magiczny)",
+          "Język (Magiczny)+",
           "Dowodzenie",
           "Wiedza (Magia)",
           "Broń Biała (Bijatyka)"
@@ -25521,7 +25521,7 @@
           "Atletyka",
           "Wspinaczka",
           "Opanowanie",
-          "Zastraszanie",
+          "Zastraszanie+",
           "Broń Biała (Podstawowa)",
           "Skradanie (Dowolne)",
           "Tropienie"
@@ -25634,7 +25634,7 @@
           "Inicjatywa"
         ],
         "skills": [
-          "Charyzma",
+          "Charyzma+",
           "Plotkowanie",
           "Targowanie",
           "Zastraszanie",

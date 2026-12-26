@@ -58,9 +58,11 @@
   /** Zasady domowe: ceny bazowe ze Skarbca Imperium zamiast podrecznikowych. */
   let homePrices = $derived(store.ruleset === "domowe");
   function priceInfo(d: { price?: string; basePrice?: string }): string {
-    const price = homePrices ? (d.basePrice ?? d.price) : d.price;
+    const fromTreasury = !!d.basePrice && (homePrices || !d.price);
+    const price = fromTreasury ? d.basePrice : d.price;
     if (!price) return "";
-    return homePrices && !d.basePrice ? ` · ${price} (podręcznik)` : ` · ${price}`;
+    if (fromTreasury === homePrices) return ` · ${price}`;
+    return ` · ${price} (${fromTreasury ? "Skarbiec" : "podręcznik"})`;
   }
 
   type Entry = { name: string; kind: "melee" | "ranged" | "armour"; group: string; info: string };

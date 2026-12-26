@@ -884,9 +884,9 @@ export function getStartingCareers(): StartingCareersData {
   return startingCareers;
 }
 
-/** Opcje wieku dla rasy (np. Długobrody). */
+/** Opcje wieku dla rasy (np. Długobrody) wg aktywnego wariantu zasad. */
 export function getAgeOptions(raceName: string): AgeOption[] {
-  return ageOptions.options.filter((o) => o.race === raceName);
+  return resolveVariants(ageOptions.options.filter((o) => o.race === raceName));
 }
 
 // ---------------------------------------------------------------------------

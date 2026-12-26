@@ -394,7 +394,8 @@ describe("opcje wieku a pula punktow", () => {
       expect(homeLuckPool(gameData.getRace(race)!, undefined)).toBe(gameData.startingLuckPool(gameData.getRace(race)!));
     }
     expect(homeLuckPool(elf(), { extraPoints: -2 })).toBe(0);
-    expect(homePoolNeedsRuling({ extraPoints: -2 })).toBe(true);
+    expect(homePoolNeedsRuling({ effects: { extraPoints: -2 } })).toBe(true);
+    expect(homePoolNeedsRuling({ effects: { extraPoints: -2 }, ruled: true })).toBe(false);
     expect(homePoolNeedsRuling({})).toBe(false);
   });
 
@@ -417,6 +418,28 @@ describe("opcje wieku a pula punktow", () => {
     dm.createFromRace(input({ race: "Wysoki elf", fate: 2, resilience: 1, age: { talents: blood.effects!.talents } }));
     expect(dm.stats.fate).toBe(2);
     expect(dm.talents["Krew Aenariona"].advances).toBe(1);
+  });
+
+  it("[dom] Czas Cieni: pula 0 i Odporność Psychiczna x2; w podstawce bez tego Talentu", () => {
+    const before = gameData.getRuleset();
+    try {
+      gameData.setRuleset("core");
+      expect(option("Wysoki elf", "starszy-cieni").effects!.talents).toBeUndefined();
+      expect(option("Wysoki elf", "starszy-cieni").text).toContain("Punkty Bohatera");
+      gameData.setRuleset("domowe");
+      const shadows = option("Wysoki elf", "starszy-cieni");
+      expect(homeLuckPool(elf(), shadows.effects)).toBe(0);
+      expect(homePoolNeedsRuling(shadows)).toBe(false);
+      expect(ageEffectLabels(shadows.effects!)).toContain("talent Odporność Psychiczna ×2");
+      const dm = new DataManager();
+      dm.createFromRace(input({ race: "Wysoki elf", fate: 0, resilience: 0, age: { talents: shadows.effects!.talents } }));
+      expect(dm.talents["Odporność Psychiczna"].advances).toBe(2);
+      for (const race of ["Krasnolud", "Wysoki elf"]) {
+        for (const o of gameData.getAgeOptions(race)) expect(o.text, o.id).not.toMatch(/Bohater|Determinac/);
+      }
+    } finally {
+      gameData.setRuleset(before);
+    }
   });
 
   it("efekty kilku opcji sumuja sie", () => {

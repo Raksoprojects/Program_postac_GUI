@@ -250,6 +250,9 @@ export interface AgeOption {
   corruption?: number;
   /** Cechy psychologiczne na start. */
   psychology?: string[];
+  /** Wplyw na wspolna pule domowa jest juz rozstrzygniety przez MG. */
+  ruled?: boolean;
+  variants?: EntryVariants<AgeOption>;
 }
 
 export interface AgeOptionsData {

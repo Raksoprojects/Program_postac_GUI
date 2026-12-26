@@ -140,7 +140,7 @@ test.
 | `data/statuses.domowe.json` | Status domowy [dom]: klucz `Profesja\|poziom`, `status` = Pozycja, `income` = Dochód, `extra` = dopisek. Tylko poziomy inne niż w podręczniku, dane ze Skarbca. Warianty krasnoludzkie dziedziczą Status niezmienionych poziomów profesji bazowej. |
 | `data/origins.json` | Pochodzenia ras (krasnoludy, wysokie elfy, Tilea; Nacje jako `optional`). Pola nadpisują wartości rasy. |
 | `data/starting_careers.json` | Tabele k100 profesji początkowej (klucz: `id` + `race`), premie PD i opcjonalne drugie rzuty z dodatków. |
-| `data/age_options.json` | Opcje wieku z podręczników ras (Długobrody, Starsi Asurów, Krew Aenariona) ze źródłem i efektami. |
+| `data/age_options.json` | Opcje wieku z podręczników ras (Długobrody, Starsi Asurów, Krew Aenariona) ze źródłem i efektami. `variants.domowe` = tekst i efekty bez Punktów Bohatera, `ruled` = wpływ na pulę rozstrzygnięty przez MG. |
 | `data/skills.json` | Kanoniczna lista umiejętności (nazwa, cecha wiodąca, czy grupowa). Pole `note` = dopisek [dom] pokazywany przy umiejętności (Zaklinanie Run: dodatek MG). |
 | `data/talents.json` | Talenty: limity (maksima), testy, opisy, źródło. `variants.domowe` = opis wg zasad domowych [dom]. Talenty z LAWhammera (Mistrz Splatania, Przebłagujący) mają źródło „Zasady domowe (LAWhammer Talents 4.3)” i są na liście tylko w wariancie „Pełne Domowe”. |
 | `data/spells.json` | Zaklęcia (642) w 36 tradycjach z metadanymi (`group`: petty/arcane/chaos, `aliases` = nazwy w talentach, `optional: "nacje"` = treść ukryta do włączenia). Z bazy Generatora BN, Necromancer Career, Warriors of Chaos (Hashut) i Nacji Ludzkości. |
@@ -225,7 +225,7 @@ node tools/import_modifiers.mjs            # domyślnie ../Generator_NPC/public/
   w `public/data/`.
 - **Dodać profesję z dodatku** → nowy wpis w `professions.json` i nazwa profesji
   w liście `careers` klasy w `classes.json` (test `dataConsistency` sprawdza spójność).
-- **Oznaczyć umiejętność zarobkową** → przyrostek `+` przy nazwie w `skills` poziomu 1 (np. `"Leczenie+"`).
+- **Oznaczyć umiejętność zarobkową** → przyrostek `+` przy nazwie w `skills` poziomu 1 (np. `"Leczenie+"`). Dziesięć profesji z dodatków nie miało jej w źródle (Straż Morska, Berserker, Zbrojny, Luchador z Lustrii, Krwawy Rycerz, Król Ghuli, Dworka, Lektor, Nocny Łupieżca, Wampirzy Hrabia); została dobrana na polecenie MG [dom].
 - **Profesja tylko dla wybranych ras** → `onlyRaces`; odmiana innej profesji → `variantOf`; treść ukryta
   do włączenia → `optional: "nacje"`, profesja zła → `evil: true`. Skąd się wywodzi: `profession_origins.json`.
 - **Opis inny w zasadach domowych** → `variants.domowe` we wpisie (tylko zmieniane pola).

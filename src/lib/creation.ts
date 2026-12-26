@@ -244,7 +244,10 @@ export function ageEffectLabels(e: AgeEffects): string[] {
     ...named("Punkty Dodatkowe", e.extraPoints),
     ...Object.entries(e.characteristics ?? {}).flatMap(([c, n]) => named(c, n)),
     ...Object.entries(e.skills ?? {}).flatMap(([s, n]) => named(s, n)),
-    ...(e.talents ?? []).map((t) => `talent ${t}`),
+    ...[...new Set(e.talents ?? [])].map((t) => {
+      const count = e.talents!.filter((x) => x === t).length;
+      return `talent ${t}${count > 1 ? ` ×${count}` : ""}`;
+    }),
     ...named("PD", e.xp)
   ];
 }
@@ -279,7 +282,7 @@ const luckChange = (effects: AgeEffects | undefined): number =>
   (effects?.fate ?? 0) + (effects?.resilience ?? 0) + (effects?.extraPoints ?? 0);
 
 /** Opcje zmieniaja wspolna pule domowa: podreczniki tego nie rozstrzygaja (decyzja MG). */
-export const homePoolNeedsRuling = (effects: AgeEffects | undefined): boolean => luckChange(effects) !== 0;
+export const homePoolNeedsRuling = (o: Pick<AgeOption, "effects" | "ruled">): boolean => !o.ruled && luckChange(o.effects) !== 0;
 
 /** Zasady domowe: startowa pula Przeznaczenia po zmianach z opcji wieku (nie mniej niz 0). */
 export function homeLuckPool(race: RaceDef, effects: AgeEffects | undefined): number {

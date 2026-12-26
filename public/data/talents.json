@@ -948,6 +948,13 @@
     "source": "Podręcznik podstawowy",
     "variants": {
       "domowe": {
+        "max": {
+          "type": "characteristic",
+          "attr": "SW",
+          "attr_name": "Siły Woli",
+          "half": true
+        },
+        "max_raw": "połowa Bonusu z Siły Woli (zaokrąglona w górę)",
         "description": "[dom] Jesteś uosobieniem determinacji i niezłomności. Twój próg Punktów Stresu rośnie o 1 za każde wykupienie tego Talentu. Dodatkowo raz na sesję za każde wykupienie tego Talentu możesz, bez wydawania Punktu Szczęścia, wybrać jedno: • usunąć z siebie jeden Stan (przy Powaleniu wstajesz i odzyskujesz 1 Punkt Żywotności; Utrata Przytomności ustępuje tylko do końca Rundy, jeśli nie zniknęła jej przyczyna); • do końca następnej Rundy być niewrażliwym na efekty Psychologii (np. Strach i Grozę); • nie otrzymać Punktów Stresu z jednego źródła. Talent nie zwiększa puli Punktów Szczęścia."
       }
     }

@@ -728,7 +728,7 @@
       name: o.name,
       applied: ageEffectLabels(o.effects ?? {}).join(", "),
       text: o.text ?? "",
-      ruling: luckMerged && homePoolNeedsRuling(o.effects)
+      ruling: luckMerged && homePoolNeedsRuling(o)
     }))
   );
 
@@ -978,8 +978,8 @@
           <strong>{luckPool}</strong>
         </div>
       </div>
-      {#if homePoolNeedsRuling(ageEffects)}
-        <p class="val-warning">Pula zmieniona przez: {chosenAges.map((o) => o.name).join(", ")}. Podręcznik nie zna wspólnej puli, więc ta wartość jest do decyzji MG.</p>
+      {#if chosenAges.some(homePoolNeedsRuling)}
+        <p class="val-warning">Pula zmieniona przez: {chosenAges.filter(homePoolNeedsRuling).map((o) => o.name).join(", ")}. Podręcznik nie zna wspólnej puli, więc ta wartość jest do decyzji MG.</p>
       {/if}
     {:else}
     <p class="text-dim">Rozdaj pulę {fatePool} pkt na Punkty Przeznaczenia
