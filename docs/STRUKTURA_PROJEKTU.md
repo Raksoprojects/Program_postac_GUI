@@ -77,6 +77,8 @@ npm test         # testy jednostkowe (Vitest)
 | `artefacts.ts` | Generator przedmiotów magicznych (przeniesiony z Generatora BN): tabele k100 z *Treasure & Artefacts*, Zalety/Wady, klątwy, runy krasnoludzkie i Klausera, Broń Chaosu/demoniczna, przedmioty z podręczników. `rollArtefact`, `categoryList`, `categoryChoices`, `artefactToText`. | Przy zmianie zasad losowania przedmiotów. |
 | `career.ts` | Awans profesji jako zmiana oczekująca („Cofnij zmiany” przywraca profesję i PD); blokada awansu na tę samą profesję i poziom. | Przy zmianie zasad awansu. |
 | `equipment.ts` | Broń i pancerz: kopia pozycji z katalogu, Obrażenia (+BS), umiejętność ataku, PP na lokacjach, Tarcza, suma Obciążenia. Funkcje czyste. | Przy zmianie zasad broni/pancerza. |
+| `luck.ts` | Pule Przeznaczenia i Szczęścia w obu zapisach: osobne (podręcznik) i wspólne (domowe), przeliczanie przy zmianie wariantu, próg Stresu. Funkcje czyste. | Przy zmianie zasad Przeznaczenia lub Stresu. |
+| `creationCareer.ts` | Krok profesji w kreatorze: tabele losowania, premie PD, limity rozwinięć, wyposażenie, pieniądze, wiek i wygląd. Funkcje czyste. | Przy zmianie zasad tworzenia postaci. |
 | `dice.ts` | Kości i losowanie z wstrzykiwanym RNG (`seedRng` do testów). | Rzadko. |
 | `modifiers.ts` | Modyfikatory postaci (mutacje, wampiryzm, Dary Chaosu/Krwi, własne): rzuty kośćmi z katalogu, tworzenie modyfikatora, sumowanie zmian cech/umiejętności/Żywotności. Funkcje czyste. | Przy zmianie zasad działania modyfikatorów. |
 | `pending.ts` | Silnik „oczekujących zmian”: zakup od razu zmniejsza PD, zatwierdzenie utrwala, cofnięcie zwraca PD. | Przy zmianie mechaniki wydawania PD. |
@@ -115,7 +117,7 @@ npm test         # testy jednostkowe (Vitest)
 | `TabKoszty.svelte` | Zakładka **Koszty**: kalkulator na żywo i tabela progów rozwinięć. |
 | `TabDoswiadczenie.svelte` | Zakładka **Doświadczenie**: ustawianie/dodawanie PD. |
 | `TabHistoria.svelte` | Zakładka **Historia**: log zdarzeń ze znacznikami czasu. |
-| `CreatorModal.svelte` | Kreator nowej postaci (rasa → cechy → punkty → umiejętności → talenty → podsumowanie). |
+| `CreatorModal.svelte`, `Creator*.svelte` | Kreator nowej postaci: rasa i pochodzenie, cechy, punkty, umiejętności i talenty rasowe, profesja z rozwinięciami, wyposażenie, wiek i wygląd, podsumowanie. Kroki są w osobnych komponentach. |
 | `SummaryCards.svelte` | Karty podsumowania (wartości drugorzędne). |
 | `Modal.svelte` | Bazowe okno modalne (wielokrotnego użytku). |
 | `Autocomplete.svelte` | Pole z podpowiedziami (np. wybór profesji/umiejętności). |
@@ -135,10 +137,14 @@ test.
 | `data/professions.json` | Profesje (kariery) i ich 4 poziomy: cechy, umiejętności, talenty, wyposażenie. |
 | `data/classes.json` | Klasy i przypisane do nich profesje (lista `careers`). Profesje z `evil: true` (Warriors of Chaos) są domyślnie ukryte — przełącznik „Profesje zła” w zakładce Profesja pokazuje je w osobnych grupach wg klas. |
 | `data/races.json` | Rasy: bazowe cechy, ruch, Żywotność, pule Przeznaczenia/Bohatera, tabele losowania. W wariancie „Pełne Domowe” Przeznaczenie i Bohater to jedna pula **Punktów Przeznaczenia**: start = `fate + resilience + extraPoints − 1` albo stała wartość z opcjonalnego pola `luckPool` rasy. Punkty Szczęścia są osobne (maks. = Przeznaczenie + wykupienia talentu Szczęście). |
-| `data/skills.json` | Kanoniczna lista umiejętności (nazwa, cecha wiodąca, czy grupowa). |
-| `data/talents.json` | Talenty: limity (maksima), testy, opisy, źródło. |
-| `data/spells.json` | Zaklęcia (594) w 32 tradycjach z metadanymi (`group`: petty/arcane/chaos, `aliases` = nazwy w talentach). Z bazy Generatora BN + Necromancer Career (przekład). |
-| `data/prayers.json` | Błogosławieństwa (19), przydział 6 na bóstwo, cuda (131): podstawka, Zwinne Stopy Lekkie Palce (aspekty Ranalda, Taal), Warriors of Salvation (przekład). |
+| `data/statuses.domowe.json` | Status domowy [dom]: klucz `Profesja\|poziom`, `status` = Pozycja, `income` = Dochód, `extra` = dopisek. Tylko poziomy inne niż w podręczniku, dane ze Skarbca. Warianty krasnoludzkie dziedziczą Status niezmienionych poziomów profesji bazowej. |
+| `data/origins.json` | Pochodzenia ras (krasnoludy, wysokie elfy, Tilea; Nacje jako `optional`). Pola nadpisują wartości rasy. |
+| `data/starting_careers.json` | Tabele k100 profesji początkowej (klucz: `id` + `race`), premie PD i opcjonalne drugie rzuty z dodatków. |
+| `data/age_options.json` | Opcje wieku z podręczników ras (Długobrody, Starsi Asurów, Krew Aenariona) ze źródłem i efektami. |
+| `data/skills.json` | Kanoniczna lista umiejętności (nazwa, cecha wiodąca, czy grupowa). Pole `note` = dopisek [dom] pokazywany przy umiejętności (Zaklinanie Run: dodatek MG). |
+| `data/talents.json` | Talenty: limity (maksima), testy, opisy, źródło. `variants.domowe` = opis wg zasad domowych [dom]. Talenty z LAWhammera (Mistrz Splatania, Przebłagujący) mają źródło „Zasady domowe (LAWhammer Talents 4.3)” i są na liście tylko w wariancie „Pełne Domowe”. |
+| `data/spells.json` | Zaklęcia (642) w 36 tradycjach z metadanymi (`group`: petty/arcane/chaos, `aliases` = nazwy w talentach, `optional: "nacje"` = treść ukryta do włączenia). Z bazy Generatora BN, Necromancer Career, Warriors of Chaos (Hashut) i Nacji Ludzkości. |
+| `data/prayers.json` | Błogosławieństwa (19), przydział 6 na bóstwo, cuda (185): podstawka, Pod Bronią (Myrmidia), Zwinne Stopy Lekkie Palce (aspekty Ranalda, Taal), Warriors of Salvation i Nacje Ludzkości (opcjonalne). |
 | `data/modifiers.json` | Katalog modyfikatorów: mutacje (podręcznik i Mutant's Handbook), Dary Chaosu, przemiana w wampira (tylko zasady domowe), Dary Krwi, Słabości, profile bohatera. Generowany skryptem `tools/import_modifiers.mjs` z danych `Generator_NPC`, potem można edytować ręcznie. |
 | `data/weapons.json` | Katalog broni (białej 58, zasięgowej 37), pancerzy (14) i opisów Zalet/Wad. Kopia z `Generator_NPC` uzupełniona skryptem `tools/weapons_core.mjs` danymi z podręcznika podstawowego (ceny, Obciążenie pancerzy, poprawione Obrażenia), potem `tools/equipment_books.mjs` (broń i pancerze z Podręcznika Gracza: Krasnoludy i Wysokie Elfy, bomby, pancerze uproszczone) — po ponownym skopiowaniu uruchomić oba skrypty w tej kolejności. |
 | `data/profession_origins.json` | Skąd wywodzi się profesja spoza podstawki (np. Piromanta — Czarodziej Kolegium Płomienia). Pokazywane w zakładce Profesja obok źródła. |
@@ -219,6 +225,10 @@ node tools/import_modifiers.mjs            # domyślnie ../Generator_NPC/public/
   w `public/data/`.
 - **Dodać profesję z dodatku** → nowy wpis w `professions.json` i nazwa profesji
   w liście `careers` klasy w `classes.json` (test `dataConsistency` sprawdza spójność).
+- **Oznaczyć umiejętność zarobkową** → przyrostek `+` przy nazwie w `skills` poziomu 1 (np. `"Leczenie+"`).
+- **Profesja tylko dla wybranych ras** → `onlyRaces`; odmiana innej profesji → `variantOf`; treść ukryta
+  do włączenia → `optional: "nacje"`, profesja zła → `evil: true`. Skąd się wywodzi: `profession_origins.json`.
+- **Opis inny w zasadach domowych** → `variants.domowe` we wpisie (tylko zmieniane pola).
 - **Zmienić koszty rozwoju / progi** → `src/lib/rules.ts`.
 - **Zmienić zasady tworzenia postaci** → `src/lib/creation.ts` i `src/components/CreatorModal.svelte`.
 - **Zmienić wygląd** → `src/styles/global.css` (zmienne) lub style w komponentach.

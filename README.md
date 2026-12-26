@@ -46,12 +46,14 @@ material from the rulebooks. You need the official rulebook to play.
 
 ## Funkcje
 
-- **Kreator postaci** — rasa i pochodzenie, rzut na cechy, Przeznaczenie/Bohater, umiejętności i talenty
-  rasowe, losowanie imienia, płeć (żeńskie nazwy profesji).
+- **Kreator postaci** — rasa i pochodzenie, rzut na cechy, Przeznaczenie, umiejętności i talenty
+  rasowe, profesja początkowa (losowanie k100 z premią PD, rozwinięcia, talent, wyposażenie i pieniądze),
+  wiek i wygląd, losowanie imienia, płeć (żeńskie nazwy profesji).
 - **Cechy, Umiejętności, Talenty** — rozwinięcia z kosztami PD, rezerwacja i zatwierdzanie wydatków,
   „Zgoda MG”, podpowiedzi specjalizacji („Język (…)”, „Magia Tajemna (Tradycja)”).
 - **Profesja** — kompletowanie poziomu, awans, ścieżka kariery, wybory „(Dowolna)” / „albo”,
-  profesje z dodatków oraz opcjonalne „Profesje zła” (Warriors of Chaos).
+  profesje z dodatków, warianty krasnoludzkie oraz opcjonalne „Profesje zła” (Chaos, wampiry)
+  i „Nacje Ludzkości”. Umiejętność zarobkowa jest wyróżniona kolorem, Status domowy to Pozycja/Dochód (np. Z1/S4).
 - **Zaklęcia/Modlitwy** — nauka zaklęć i cudów wg zasad podręcznika.
 - **Modyfikatory** — mutacje, Dary Chaosu, wampiryzm, własne modyfikatory cech.
 - **Broń i pancerz** — katalog, Obrażenia z BS, PP na lokacjach, Tarcza, Obciążenie.
@@ -62,6 +64,15 @@ material from the rulebooks. You need the official rulebook to play.
   Gracz łączy urządzenia kodem QR, bez konta (instrukcja w programie pod „?”, serwer: [serwer/README.md](serwer/README.md)).
   Mistrz gry używa hasła i tokenu GitHub, tak jak w pozostałych programach ([instrukcja](https://github.com/Raksoprojects/Kompedium_zasad_WFRP/blob/main/docs/SYNCHRONIZACJA.md)).
 - **PWA / offline**, skalowanie interfejsu (`+/−`, `Ctrl` + kółko myszy).
+
+### Warianty zasad
+
+- **Pełne Domowe** (domyślny) — bez Punktów Bohatera i Determinacji: Przeznaczenie = Przeznaczenie + Bohater − 1,
+  a na karcie w ich polach jest Stres (próg BSW + BInt, +1 za każde wykupienie Odporności Psychicznej, i stan obecny). Statusy, ceny bazowe i opisy talentów wg zasad domowych.
+- **Podstawowe** — wg podręcznika podstawowego.
+- **Pod Bronią** — podstawowe z regułami opcjonalnymi dodatku.
+
+Zmiana wariantu przelicza pule postaci w obie strony i zapisuje to w historii.
 
 ## Technologia
 
