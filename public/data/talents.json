@@ -760,7 +760,7 @@
     "source": "Podręcznik podstawowy",
     "variants": {
       "domowe": {
-        "description": "[dom] Doskonaliłeś się w żebraniu tak długo, że teraz wzruszysz nawet osobę o sercu z najtwardszego kamienia. Testy Charyzmy podczas żebrania wykonujesz co pół godziny, a nie co godzinę (patrz strona 120). Dodatkowo (LAWhammer): Wszystkie twoje Testy żebrania są Łatwe (+40), a udany Test przynosi dodatkowo 1k10 monet za każde wykupienie tego Talentu."
+        "description": "[dom] Doskonaliłeś się w żebraniu tak długo, że teraz wzruszysz nawet osobę o sercu z najtwardszego kamienia. Testy Charyzmy podczas żebrania wykonujesz co pół godziny, a nie co godzinę (patrz strona 120). Dodatkowo (LAWhammer): Wszystkie twoje Testy żebrania są Przeciętne (+20), a udany Test przynosi dodatkowo 1k10 monet za każde wykupienie tego Talentu."
       }
     }
   },
