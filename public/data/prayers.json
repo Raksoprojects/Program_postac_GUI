@@ -1,5 +1,5 @@
 {
-  "note": "Błogosławieństwa i Cuda. Talent Błogosławieństwo (Bóstwo) daje wszystkie 6 błogosławieństw bóstwa; Inwokacja (Bóstwo) daje 1 cud, kolejne kosztują 100 PD × liczba znanych cudów. aspect = aspekt Ranalda (Zwinne Stopy, Lekkie Palce) — dostępny przez Inwokację (aspekt). Źródła: podręcznik podstawowy, Zwinne Stopy Lekkie Palce, Warriors of Salvation (nieoficjalny, przekład).",
+  "note": "Błogosławieństwa i Cuda. Talent Błogosławieństwo (Bóstwo) daje wszystkie 6 błogosławieństw bóstwa; Inwokacja (Bóstwo) daje 1 cud, kolejne kosztują 100 PD × liczba znanych cudów. aspect = aspekt Ranalda (Zwinne Stopy, Lekkie Palce) — dostępny przez Inwokację (aspekt). Źródła: podręcznik podstawowy, Zwinne Stopy Lekkie Palce, Pod Bronią (Cuda Myrmidii, s. 79), Warriors of Salvation (nieoficjalny, przekład).",
   "deities": {
     "Manann": {
       "blessings": [
@@ -137,6 +137,105 @@
       "aliases": [
         "Vereny"
       ]
+    },
+    "Dazh": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Ochrony",
+        "Błogosławieństwo Odwagi",
+        "Błogosławieństwo Sprytu",
+        "Błogosławieństwo Sumienia",
+        "Błogosławieństwo Szczęścia"
+      ],
+      "aliases": [
+        "Dazha"
+      ],
+      "optional": "nacje"
+    },
+    "Tor": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Dzikości",
+        "Błogosławieństwo Nieustępliwości",
+        "Błogosławieństwo Odwagi",
+        "Błogosławieństwo Siły",
+        "Błogosławieństwo Wytrzymałości"
+      ],
+      "aliases": [
+        "Tora"
+      ],
+      "optional": "nacje"
+    },
+    "Ursun": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Odwagi",
+        "Błogosławieństwo Prawości",
+        "Błogosławieństwo Siły",
+        "Błogosławieństwo Wytrzymałości",
+        "Błogosławieństwo Łowów"
+      ],
+      "aliases": [
+        "Ursuna"
+      ],
+      "optional": "nacje"
+    },
+    "Ormazd": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Mądrości",
+        "Błogosławieństwo Nieustępliwości",
+        "Błogosławieństwo Ochrony",
+        "Błogosławieństwo Odwagi",
+        "Błogosławieństwo Wdzięku"
+      ],
+      "aliases": [
+        "Ormazda"
+      ],
+      "optional": "nacje"
+    },
+    "Dewowie Indu": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Ochrony",
+        "Błogosławieństwo Sprytu",
+        "Błogosławieństwo Szczęścia",
+        "Błogosławieństwo Uzdrawiania",
+        "Błogosławieństwo Zdrowia"
+      ],
+      "aliases": [
+        "Dewowie"
+      ],
+      "optional": "nacje"
+    },
+    "Pomarańczowa Simca": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Odwagi",
+        "Błogosławieństwo Prawości",
+        "Błogosławieństwo Siły",
+        "Błogosławieństwo Szczęścia",
+        "Błogosławieństwo Wytrzymałości"
+      ],
+      "aliases": [
+        "Pomarańczowa Simka",
+        "Pomarańczowej Simcy"
+      ],
+      "optional": "nacje"
+    },
+    "Pani Jeziora": {
+      "blessings": [
+        "Błogosławieństwo Bitwy",
+        "Błogosławieństwo Ochrony",
+        "Błogosławieństwo Odwagi",
+        "Błogosławieństwo Prawości",
+        "Błogosławieństwo Siły",
+        "Błogosławieństwo Szczęścia"
+      ],
+      "aliases": [
+        "Pani z Jeziora"
+      ],
+      "optional": "nacje"
     }
   },
   "blessings": [
@@ -1496,6 +1595,537 @@
       "duration": "Liczba Rund równa Bonusowi z Ogłady",
       "description": "Oskarżasz jedną osobę o ciężką zbrodnię zasługującą na najsurowszy wyrok Vereny, a ta staje w boskich płomieniach. Niewinny nie odnosi szkód, a płomienie gasną. Winny otrzymuje co Rundę 1+PS Stanów Podpalenie, których nie można usunąć. Kult używa tego Cudu tylko wobec najcięższych zbrodniarzy. Jeśli oskarżyłeś fałszywie, otrzymujesz 3 Punkty Grzechu i natychmiast rzucasz na tabeli Gniewu Bogów.",
       "source": "Warriors of Salvation (nieoficjalny)"
+    },
+    {
+      "name": "Dowodzenie legionem",
+      "deity": "Myrmidia",
+      "range": "Patrz opis",
+      "target": "Dowolny sojusznik",
+      "duration": "Natychmiast",
+      "description": "Myrmidia niesie twój rozkaz przez całe pole bitwy. Wydajesz rozkaz dowolnemu sojusznikowi, który znajduje się w zasięgu wzroku. Polecenie musi wiązać się z przebiegiem walki albo realizacją aktualnej strategii. Wszystkie Testy Dowodzenia potrzebne w następstwie tego Cudu otrzymują premię +10.",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Mściwy gniew",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "6 Rund",
+      "description": "Przepełnia cię sprawiedliwy gniew Myrmidii. W czasie trwania Cudu musisz szarżować i atakować najbliższego wroga, który nie okazuje skruchy. Możesz za to przerzucać każdy Test Umiejętności Broń Biała.",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Na zabójczej ziemi",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Obszarowy (liczba metrów równa Sile Woli, tylko sojusznicy)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Wzywasz Myrmidię, by wygnała z umysłów twoich sojuszników wszelkie myśli o odwrocie. W czasie trwania Cudu objęci nim sojusznicy nie mogą otrzymać Stanu Panika.",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Oddanie tarczowniczki (Pod Bronią)",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Obszarowy (liczba metrów równa Sile Woli, tylko sojusznicy)",
+      "duration": "4 Rundy",
+      "description": "Twoje modlitwy napełniają serca wiernych odwagą najbardziej nieustraszonych tarczowniczek bogini. Wszyscy myrmidianie w zasięgu Cudu zyskują +1 wykupienie Talentu Nieustraszony (Wróg). Wrogiem może być konkretna osoba albo konkretna rasa. (W podręczniku Cud nazywa się „Oddanie tarczowniczki”; dopisek odróżnia go od nieoficjalnego Cudu z Warriors of Salvation).",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Przerażenie wroga",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "1 Runda",
+      "description": "Ucieleśniasz najbardziej gniewny z aspektów Myrmidii. Otrzymujesz Cechę Stworzenia Groza (1).",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Szybki cios",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "3 Rundy",
+      "description": "Moc Myrmidii daje ci szybszy refleks i pozwala przewidywać ruchy przeciwnika. Na początku każdej Rundy w czasie trwania Cudu możesz wykonać Wymagający (+0) Test Inicjatywy. Sukces oznacza, że natychmiast wykonujesz darmowy atak poza kolejnością Inicjatywy, bronią trzymaną w dominującej ręce.",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Umiejętności bojowe",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Obszarowy (liczba metrów równa Sile Woli, tylko sojusznicy)",
+      "duration": "4 Rundy",
+      "description": "Użyczasz sojusznikom bitewnych umiejętności Myrmidii. W czasie trwania Cudu wszyscy sojusznicy w jego zasięgu otrzymują +10 do Walki Wręcz i Umiejętności Strzeleckich.",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Z zachowaniem porządku",
+      "deity": "Myrmidia",
+      "range": "Rzucający",
+      "target": "Obszarowy (liczba metrów równa Sile Woli, tylko sojusznicy)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Modlisz się, aby twoje siły nie padły ofiarą katastrofalnej klęski. W czasie trwania Cudu każdy objęty nim sojusznik może wycofać się z walki, nie przyznając przeciwnikowi Przewagi i nie prowokując darmowego ataku (patrz Ucieczka, strona 165 podręcznika podstawowego).",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Znaj wroga swego",
+      "deity": "Myrmidia",
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Prosisz Myrmidię o wiedzę o mocnych i słabych stronach pobliskiego wroga. MG powinien pozwolić ci zobaczyć rozpiskę celu: Cechy, Umiejętności i Talenty.",
+      "source": "Pod Bronią"
+    },
+    {
+      "name": "Błogosławieństwo Dazha",
+      "deity": "Dazh",
+      "range": "Dotyk",
+      "target": "1",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Dotknięty cel traci wszystkie poziomy Podpalenia, a przez czas trwania Cudu nie może zyskać nowych. Jest też odporny na Obrażenia od ognia z każdego niemagicznego źródła, w tym od Zionięcia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Blask",
+      "deity": "Dazh",
+      "range": "Obszarowy (liczba metrów równa wartości Ogłady)",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Oślepiająca fala świętego ognia. Wszystkie stworzenia w zasięgu muszą zdać Test Inicjatywy (+0), inaczej mają karę −20 do Testów Walki Wręcz, Umiejętności Strzeleckich, Zwinności i Percepcji. Nie działa na istoty bez oczu ani na te, które zasłoniły wzrok.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Dazh Szheg!",
+      "deity": "Dazh",
+      "range": "Liczba metrów równa Bonusowi z Ogłady",
+      "target": "Obszarowy",
+      "duration": "Natychmiast",
+      "description": "Promień świętego światła. Wszystkie stworzenia w obszarze muszą zdać Test Zwinności (−10), inaczej otrzymują Bonus z Ogłady + 4 Obrażeń ignorujących pancerz. Cel, który straci choć 1 punkt Żywotności, zyskuje też tyle poziomów Podpalenia, ile wynosi Twój Bonus z Ogłady.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Taniec Alari",
+      "deity": "Dazh",
+      "range": "Liczba mil równa Bonusowi z Ogłady",
+      "target": "Specjalny",
+      "duration": "Liczba godzin równa Bonusowi z Ogłady",
+      "description": "Na północnym niebie tańczą Alari, wojownicze towarzyszki Dazha. Ich blask daje dość światła, by widzieć w nocy.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Dar Ognia",
+      "deity": "Dazh",
+      "range": "Specjalny",
+      "target": "Specjalny",
+      "duration": "Liczba godzin równa Bonusowi z Ogłady",
+      "description": "W wybranym miejscu w zasięgu pojawia się ognisko. Nie zużywa opału i niczego nie podpala, ale grzeje żywe ciała (i tylko je), można na nim gotować i zagotować wodę, a jego ciepło znosi skutki mrozu.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Rozbudzenie Węgli",
+      "deity": "Dazh",
+      "range": "Liczba metrów równa Bonusowi z Siły Woli",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Łatwopalny cel (rozstrzyga MG) staje w płomieniach i otrzymuje 1k10 + BSW poziomów Podpalenia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Święty Gość",
+      "deity": "Dazh",
+      "range": "Dotyk",
+      "target": "1",
+      "duration": "Specjalny",
+      "description": "Dazh czuwa nad Tobą jako gościem. Jeśli gospodarz nadużyje swojej pozycji lub okaże się niegościnny, spada na niego klątwa wybrana przez MG, np. ogień nie daje się rozpalić, nie grzeje albo zużywa opał cztery razy szybciej. Trwa, póki gospodarz Cię nie przeprosi lub nie wymodli przebaczenia w świątyni Dazha.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Wieniec Płomieni",
+      "deity": "Dazh",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Otacza Cię święty płomień. Kto chce uderzyć Cię bronią ręczną, musi zdać Test Siły Woli (+0), inaczej ma −30 do Testu WW lub US; nawet po udanym Teście ma −10. Jesteś odporny na wszystkie Obrażenia od ataków ogniem.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 42",
+      "optional": "nacje"
+    },
+    {
+      "name": "Wezwanie Tora",
+      "deity": "Tor",
+      "range": "Obszarowy (liczba mil równa Bonusowi z Siły Woli)",
+      "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Odpowiada Ci potężny grom. Wszyscy Kislevici i sojusznicy w zasięgu mogą zaatakować dwa razy w ramach jednej Szarży.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Rozcięcie Nieba",
+      "deity": "Tor",
+      "range": "Liczba mil równa Bonusowi z Siły Woli",
+      "target": "Specjalny",
+      "duration": "Liczba dni równa Bonusowi z Siły Woli",
+      "description": "Działa tylko pod zachmurzonym niebem. Po 1k10 Rundach zaczyna się ulewa, śnieg, deszcz ze śniegiem lub grad (zależnie od pory roku). Co Rundę wszystkie objęte cele muszą zdać Test Zwinności (+0), inaczej ich Ruch spada o połowę.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Do Tor!",
+      "deity": "Tor",
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Piorun, magiczny pocisk o Obrażeniach +6 ignorujących pancerz. Jeśli zabije cel, przeskakuje na kolejnego wroga w promieniu 4 metrów, i tak dalej, aż któryś przeżyje. Przy +6 PS lub więcej albo Krytycznym Sukcesie nakłada Oszołomienie, a cel musi zdać Test Odporności (−20), inaczej otrzymuje też Powalenie.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Nadciągająca Burza",
+      "deity": "Tor",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+      "duration": "Liczba minut równa Sile Woli",
+      "description": "Gdy postać, która w chwili przywołania Cudu była w zasięgu, zostanie Zaskoczona, może od razu wykonać Test Siły Woli (+20), by otrząsnąć się i działać normalnie.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Grom Wojny",
+      "deity": "Tor",
+      "range": "Obszarowy (liczba metrów równa wartości Ogłady)",
+      "target": "Rzucający",
+      "duration": "Natychmiast",
+      "description": "Ogłuszający huk gromu. Wszyscy wrogowie w zasięgu muszą zdać Test Opanowania (−20), inaczej ogarnia ich Strach. Porażka o 6 PS lub więcej daje tyle poziomów Paniki, ile wynosi Twój Bonus z Ogłady.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Furia Tora",
+      "deity": "Tor",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Gdy walczysz toporem, każdy udany atak wręcz automatycznie zadaje jedną Ranę Krytyczną. Jeśli wyrzucisz Trafienie Krytyczne, rzuć dwa razy na Tabeli Ran Krytycznych i wybierz wyższy wynik.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Gniew Tora",
+      "deity": "Tor",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Na Twojej broni trzaskają błyskawice: jest magiczna i zadaje dodatkowo Bonus z Ogłady Obrażeń. Rany ignorują pancerz, a cel musi zdać Test Odporności (+0), inaczej otrzymuje Oszołomienie. Małe stworzenia i zwierzęta stadne uciekają przed Tobą; pozostałe zwierzęta oraz te, którymi ktoś kieruje, muszą zdać Test Siły Woli (+20), by nie uciec.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 43",
+      "optional": "nacje"
+    },
+    {
+      "name": "Błogosławieństwo Zlizanej Łapy",
+      "deity": "Ursun",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Natychmiast",
+      "description": "Liczysz się jak ktoś, komu udzielono pomocy medycznej. Leczysz u siebie jeden uraz (złamaną kość albo zerwany mięsień) odniesiony w ciągu ostatniej godziny. Każdy PS usuwa 1 poziom Krwawienia i przywraca 1 punkt Żywotności.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Błogosławieństwo Ursuna",
+      "deity": "Ursun",
+      "range": "Liczba metrów równa Bonusowi z Ogłady",
+      "target": "1",
+      "duration": "Liczba godzin równa Bonusowi z Siły Woli",
+      "description": "Cel ma +20 do Testów Nawigacji i Sztuki Przetrwania w lasach, górach, jaskiniach i na równinach.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Ojciec Niedźwiedź",
+      "deity": "Ursun",
+      "range": "Liczba mil równa Bonusowi z Ogłady",
+      "target": "Specjalny",
+      "duration": "Specjalny",
+      "description": "Jeden niedźwiedź w zasięgu nie zaatakuje, póki sam nie zostanie zaatakowany, i odpowie na pytania w Twoim ojczystym języku, korzystając z własnej wiedzy (nie z wiedzy Ursuna). Możesz wykonać Test Ogłady (+20), by dołączył do drużyny, póki nie zechce wrócić do domu (ustala MG).",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Warcząca Furia",
+      "deity": "Ursun",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Zyskujesz +1 poziom Talentów Bitewna Furia i Szał Bojowy, +10 do Testów Walki Wręcz i Cechę Stworzenia Szybki.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Skóra Lodowego Niedźwiedzia",
+      "deity": "Ursun",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Wszystkie Twoje ataki zadają +1 Obrażeń, masz +2 PP na wszystkich częściach ciała oraz Talenty Wyczulony Zmysł (wszystkie zmysły) i +1 poziom Nieustraszony (Wszystko).",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Niedźwiedzia Siła",
+      "deity": "Ursun",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Siły",
+      "description": "+20 do Siły i do Umiejętności Broń Biała (Bijatyka), dodatkowe +10 do Testów Siły w Zapasach ze stworzeniami o Rozmiarze Średni lub mniejszym (razem +30), a Twoje ataki wręcz zadają +1 Obrażeń. W Zapasach ze stworzeniem o Rozmiarze Duży nie potrzebujesz już Krytycznego Sukcesu w Przeciwstawnym Teście Siły.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Nieugięty Ursun",
+      "deity": "Ursun",
+      "range": "Obszarowy (liczba metrów równa wartości Ogłady)",
+      "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Wszyscy Kislevici i członkowie drużyny w zasięgu mogą zyskać +1 poziom Talentów Nieustraszony (Wszystko) i Niewzruszony.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Zimowy Sen",
+      "deity": "Ursun",
+      "range": "Obszarowy (liczba metrów równa wartości Ogłady)",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Wszystkie żywe stworzenia w obszarze, także sojusznicy, ale nie Ty, muszą zdać Test Siły Woli (+20), inaczej zapadają w głęboki sen. Śpiący są bezbronni.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 44",
+      "optional": "nacje"
+    },
+    {
+      "name": "Płonące Piaski",
+      "deity": "Ormazd",
+      "range": "Rzucający",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Ogłady)",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Otacza Cię wicher płonącego piasku. Każdy w promieniu, kto nie wyznaje Ormazda, otrzymuje 1 poziom Podpalenia i 1 poziom Oślepienia oraz 1 Obrażenie na koniec każdej Tury spędzonej w chmurze. Za każde +2 PS: +1 Obrażenie na koniec każdej Tury.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 47",
+      "optional": "nacje"
+    },
+    {
+      "name": "Pogrzeb Duszy",
+      "deity": "Ormazd",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "1",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Płuca celu wypełniają się piaskiem. Cel nie może mówić, otrzymuje Stany Ogłuszenie i Zmęczenie i podlega zasadom Uduszenia (podstawka, s. 181), póki Cud działa.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 47",
+      "optional": "nacje"
+    },
+    {
+      "name": "Przebaczenie Al-Alnona",
+      "deity": "Ormazd",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Natychmiast",
+      "description": "Tracisz 1 Punkt Zepsucia i 1 Punkt Grzechu zdobyte w ciągu ostatnich tylu minut, ile wynosi Twoja Ogłada. Za każde +2 PS usuwasz dodatkowo 1 Punkt Zepsucia albo Grzechu. Nie działa, jeśli popełniłeś czyn potępiany przez Twoje bóstwo (ocenia MG); nie liczą się do tego Manifestacje ani wpływy Zepsucia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 47",
+      "optional": "nacje"
+    },
+    {
+      "name": "Uzdrawiające Piaski",
+      "deity": "Ormazd",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "1",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Cel traci wszystkie poziomy Krwawienia, a na koniec każdej Rundy odzyskuje tyle Żywotności, ile wynosi Bonus z Siły Woli. Trwa najwyżej do odzyskania pełnej Żywotności.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 47",
+      "optional": "nacje"
+    },
+    {
+      "name": "Miecz Ormazda",
+      "deity": "Ormazd",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Trzymany miecz jest magiczny, zadaje dodatkowo Bonus z Ogłady Obrażeń, a każdy trafiony otrzymuje Podpalenie i Oślepienie. Trafieni nieumarli otrzymują jeszcze dodatkowo Bonus z Siły Woli Obrażeń.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 47",
+      "optional": "nacje"
+    },
+    {
+      "name": "Wody Życia",
+      "deity": "Ormazd",
+      "range": "Dotyk",
+      "target": "Rzucający",
+      "duration": "1 Runda",
+      "description": "W dotkniętym miejscu powstaje lśniąca sadzawka; w każdej Rundzie działania wody starcza dla 1 osoby. Kto się napije, odzyskuje tyle Żywotności, ile wynosi Twój Bonus z Ogłady, i pozbywa się skutków pragnienia. Potrzebne jest zagłębienie, w którym woda się zbierze. Trzeba ją wypić szybko, bo znika nawet z butelek i bukłaków.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 47",
+      "optional": "nacje"
+    },
+    {
+      "name": "Awatar Vaishny",
+      "deity": "Dewowie Indu",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Stajesz się wcieleniem Zachowawcy: oczy jarzą Ci się, a skóra błękitnieje. Póki chronisz coś o wielkim znaczeniu, masz Cechy Stworzenia Elita i Niewrażliwość na Psychologię. Po zakończeniu Cudu tracisz przytomność do następnego wschodu słońca.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 49",
+      "optional": "nacje"
+    },
+    {
+      "name": "Wygnanie Niegodziwca",
+      "deity": "Dewowie Indu",
+      "range": "Dotyk",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Uderzasz wroga otwartą dłonią, zadając 1k10 + PS Obrażeń ignorujących Bonus z Wytrzymałości i Punkty Pancerza. Jeśli cel ma Cechę Stworzenia Spaczenie, otrzymuje dodatkowo 1k10 Obrażeń za każdy stopień Spaczenia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Dar Brahmira",
+      "deity": "Dewowie Indu",
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Sojusznicy w zasięgu, którzy stoją na gołej ziemi, odzyskują na początku każdej Rundy tyle Żywotności, ile wynosi Twój Bonus z Siły Woli. Ty tracisz 1 punkt Żywotności za każdą Rundę działania Cudu.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Taniec Płomienia",
+      "deity": "Dewowie Indu",
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Liczba sojuszników równa Bonusowi z Siły Woli",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Ty i Twoi sojusznicy zyskujecie Cechę Stworzenia Kwasowa Krew i jesteście odporni na Obrażenia od swojej krwi nawzajem.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Fortuna Gilgadresha",
+      "deity": "Dewowie Indu",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Specjalny",
+      "description": "Zyskujesz 1 Punkt Szczęścia, a za każde +2 PS kolejny 1, nawet ponad zwykłe maksimum. Nie możesz przywołać tego Cudu ponownie, póki nie zejdziesz do 0 Punktów Szczęścia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Wola Idrana",
+      "deity": "Dewowie Indu",
+      "range": "Liczba mil równa Bonusowi z Siły Woli",
+      "target": "Specjalny",
+      "duration": "Liczba minut równa Bonusowi z Siły Woli",
+      "description": "Po (10 − Bonus z Ogłady) Rundach zaczyna się ulewa. Póki trwa, możesz wykonywać dodatkowe Testy Modlitwy, by razić jednego wroga piorunem za 1k10 + Bonus z Ogłady Obrażeń ignorujących pancerz.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Pot Stworzenia",
+      "deity": "Dewowie Indu",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Zyskujesz Cechę Stworzenia Regeneracja. Gdy Cud się kończy, otrzymujesz 1 poziom Zmęczenia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Trójząb Shaivi",
+      "deity": "Dewowie Indu",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Przywołujesz trójząb z czystego światła, którym walczysz Umiejętnością Broń Biała (Drzewcowa): Zasięg Bardzo Długi, Obrażenia BS + BSW, broń magiczna. Za każde +2 PS dodajesz mu +1 Obrażeń albo jedną Zaletę broni.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Dar Wschodzącego Słońca",
+      "deity": "Pomarańczowa Simca",
+      "range": "Rzucający",
+      "target": "Obszarowy",
+      "duration": "Natychmiast",
+      "description": "Rozbłysk złotego światła. Wszyscy, którzy nie wyznają Simcy, a patrzą w Twoją stronę, otrzymują 1 poziom Oślepienia. Za każde +2 PS: dodatkowy 1 poziom Oślepienia.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Oko Węża",
+      "deity": "Pomarańczowa Simca",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Przywołujesz widmowego węża. Zachowuje się jak zwykły wąż, ale nie wpływa na świat i nie można go zranić. Kierujesz nim i widzisz jego oczami; wzrok masz ostry, ale bez własnych Talentów wyostrzających zmysły, takich jak Widzenie w Ciemności. Nie widzisz wtedy własnymi oczami, więc możesz być bezbronny.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 50",
+      "optional": "nacje"
+    },
+    {
+      "name": "Wezwanie Bushido",
+      "deity": "Pomarańczowa Simca",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "Liczba sojuszników równa Bonusowi z Siły",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Objęci sojusznicy zyskują +1 poziom Talentów Musztra i Nieustraszony wobec każdego wroga, z którym walczą wręcz.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 51",
+      "optional": "nacje"
+    },
+    {
+      "name": "Szarża Banzai",
+      "deity": "Pomarańczowa Simca",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "Liczba sojuszników równa Bonusowi z Siły",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Objęci sojusznicy zyskują +1 poziom Talentu Berserkerska Szarża. Za każde +2 PS: kolejny +1 poziom.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 51",
+      "optional": "nacje"
+    },
+    {
+      "name": "Tarcza Słońca",
+      "deity": "Pomarańczowa Simca",
+      "range": "Liczba metrów równa wartości Ogłady",
+      "target": "Liczba sojuszników równa Bonusowi z Siły",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Pasma światła osłaniają sojuszników: każdy objęty ma +1 PP na wszystkich częściach ciała.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 51",
+      "optional": "nacje"
+    },
+    {
+      "name": "Kara Czerwonego Słońca",
+      "deity": "Pomarańczowa Simca",
+      "range": "Rzucający",
+      "target": "Rzucający",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Trzymana przez Ciebie naginata zyskuje Zaletę Druzgocząca i jest magiczna.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 51",
+      "optional": "nacje"
+    },
+    {
+      "name": "Latarnia Świętej Potęgi",
+      "deity": "Pomarańczowa Simca",
+      "range": "Rzucający",
+      "target": "Obszarowy",
+      "duration": "Liczba Rund równa Bonusowi z Ogłady",
+      "description": "Sojusznicy, którzy Cię widzą, natychmiast tracą wszystkie poziomy Paniki i mają Talent Nieustraszony, póki Cud działa i póki pozostają w Twoim polu widzenia. Słudzy Chaosu i skaveni w Twoim polu widzenia podlegają Strachowi (1).",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 51",
+      "optional": "nacje"
+    },
+    {
+      "name": "Słoneczny Ogień",
+      "deity": "Pomarańczowa Simca",
+      "range": "Rzucający",
+      "target": "Obszarowy",
+      "duration": "Natychmiast",
+      "description": "Święty ogień rozchodzi się od Ciebie na tyle metrów, ile wynosi Bonus z Ogłady. Wszystkie cele w zasięgu otrzymują 1k10 Ran ignorujących Bonus z Wytrzymałości i Punkty Pancerza. Skaveni oraz istoty z Cechą Stworzenia Ożywieniec lub Demoniczny otrzymują też Podpalenie. Za każde +2 PS: obszar większy o Bonus z Ogłady metrów albo +2 Obrażenia przeciw skavenom, nieumarłym i sługom Niszczycielskich Potęg.",
+      "source": "Nacje Ludzkości (nieoficjalny), s. 51",
+      "optional": "nacje"
     }
   ]
 }

@@ -67,7 +67,12 @@
     "tests": null,
     "adds_characteristic": "S",
     "description": "Twoja początkowa Siła zostaje na stałe podniesiona o +5, co nie liczy się do sumy twoich Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Twoja początkowa Siła zostaje na stałe podniesiona o +5 albo +1k10, co nie liczy się do sumy twoich Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Bardzo Szybki": {
     "max": {
@@ -99,7 +104,12 @@
     "max_raw": "Bonus z Wytrzymałości",
     "tests": "Opieranie się Niszczycielskim Potęgom",
     "description": "Swój ból ofiarowałeś wyznawanemu bogu. Każdego dnia musisz spędzić pół dzwonu (pół godziny) na modlitwie, otrzymując obrażenia na poziomie liczby wykupień tego Talentu. Jeśli posiadasz Talent Szał Bojowy, to do położenia się na najbliższy spoczynek możesz natychmiast wpaść w Szał Bojowy bez wykonywania Testów. Szał Bojowy zostaje dodany do listy Talentów dostępnych dla twojej bieżącej Profesji. Jeśli zaniedbasz biczowanie przez jeden dzień lub pozwolisz, by poszarpana skóra została uleczona, nie będziesz mógł wydawać Punktów Bohatera ani Determinacji, póki się znów nie wybiczujesz.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Swój ból ofiarowałeś wyznawanemu bogu. Każdego dnia musisz spędzić pół dzwonu (pół godziny) na modlitwie, otrzymując obrażenia na poziomie liczby wykupień tego Talentu. Jeśli posiadasz Talent Szał Bojowy, to do położenia się na najbliższy spoczynek możesz natychmiast wpaść w Szał Bojowy bez wykonywania Testów. Szał Bojowy zostaje dodany do listy Talentów dostępnych dla twojej bieżącej Profesji. Jeśli zaniedbasz biczowanie przez jeden dzień lub pozwolisz, by poszarpana skóra została uleczona, to póki się znów nie wybiczujesz, nie będziesz mógł wydawać Punktów Szczęścia na efekty przejęte z Determinacji (niewrażliwość na Psychologię, ignorowanie modyfikatorów Ran Krytycznych, usunięcie Stanu) ani Punktów Przeznaczenia na „Odrzucam cię!” ani „Nie zawiodę!”."
+      }
+    }
   },
   "Bitewna Furia": {
     "max": {
@@ -163,7 +173,12 @@
     "tests": null,
     "adds_characteristic": "Int",
     "description": "Twoja początkowa Inteligencja zostaje zwiększona o +5, co nie liczy się do twojej sumy Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Twoja początkowa Inteligencja zostaje zwiększona o +5 albo +1k10, co nie liczy się do twojej sumy Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Celny Strzał": {
     "max": {
@@ -185,7 +200,12 @@
     "tests": null,
     "adds_characteristic": "Ogd",
     "description": "Twoja początkowa Ogłada zwiększa się na stałe o +5 (co nie wlicza się do sumy Rozwinięć postaci).",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Twoja początkowa Ogłada zwiększa się na stałe o +5 albo +1k10 (co nie wlicza się do sumy Rozwinięć postaci). Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Chirurgia": {
     "max": {
@@ -258,7 +278,12 @@
     "max_raw": "Bonus z Siły Woli",
     "tests": null,
     "description": "Sama z siebie nauczyłaś się, jak rzucać czary, często robiąc to metodą prób i błędów. Dodaj Język (Magiczny) do listy Umiejętności każdej bieżącej Profesji. Jeśli się już na niej znajduje, każde Rozwinięcie tej Umiejętności kosztuje cię o 5 PD mniej. Co więcej, możesz w dowolnym momencie wydać Punkt Bohatera, by Twoja postać mogła rzucić wybrane przez ciebie zaklęcie z dowolnej Tradycji Magii Tajemnej. Zostaje ono dodane do listy znanych postaci czarów. Możesz tak uczynić tyle razy, ile razy masz wykupiony ten Talent.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Sama z siebie nauczyłaś się, jak rzucać czary, często robiąc to metodą prób i błędów. Dodaj Język (Magiczny) do listy Umiejętności każdej bieżącej Profesji. Jeśli się już na niej znajduje, każde Rozwinięcie tej Umiejętności kosztuje cię o 5 PD mniej. Co więcej, możesz w dowolnym momencie wydać Punkt Przeznaczenia, by Twoja postać mogła rzucić wybrane przez ciebie zaklęcie z dowolnej Tradycji Magii Tajemnej. Zostaje ono dodane do listy znanych postaci czarów. Możesz tak uczynić tyle razy, ile razy masz wykupiony ten Talent."
+      }
+    }
   },
   "Człowiek Guma": {
     "max": {
@@ -280,7 +305,12 @@
     "tests": null,
     "adds_characteristic": "I",
     "description": "Swoją początkową Inicjatywę zwiększasz na stałe o +5, co nie liczy się do sumy Rozwinięć twojej postaci.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Swoją początkową Inicjatywę zwiększasz na stałe o +5 albo +1k10, co nie liczy się do sumy Rozwinięć twojej postaci. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Czysta Dusza": {
     "max": {
@@ -569,7 +599,12 @@
     "max_raw": "brak",
     "tests": null,
     "description": "Jesteś bajecznie bogaty i rzadko kiedy brakuje ci pieniędzy. Kiedy zarabiasz (włączając w to Zajęcie Dochód), zarabiasz +1 złotą koronę więcej za każdy poziom tego Talentu.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Jesteś bajecznie bogaty i rzadko kiedy brakuje ci pieniędzy. Kiedy zarabiasz (włączając w to Zajęcie Dochód), za każde wykupienie tego Talentu dostajesz dodatkowo k5 monet swojego Poziomu Statusu: Brąz — pensy, Srebro — szylingi, Złoto — złote korony."
+      }
+    }
   },
   "Mały": {
     "max": {
@@ -750,7 +785,7 @@
     },
     "max_raw": "Bonus z Wytrzymałości",
     "tests": null,
-    "description": "Wytrzymujesz trudy z godnym podziwu uporem. Kiedy liczysz kary wynikające ze Stanu Zmęczenie możesz zignorować jeden Poziom Zmęczenia za każde wykupienie Talentu.",
+    "description": "Wytrzymujesz trudy z godnym podziwu uporem. Kiedy liczysz kary wynikające ze Stanu Zmęczenie możesz zignorować jeden Poziom Zmęczenia oraz po jednym dodatkowym za każde wykupienie Talentu (np. przy 4 Poziomach Zmęczenia i 2 wykupieniach ignorujesz 3 i dostajesz tylko −10 do wszystkich Testów).",
     "source": "Podręcznik Gracza: Krasnoludy"
   },
   "Nieubłagany": {
@@ -828,7 +863,12 @@
     "tests": null,
     "adds_characteristic": "Wt",
     "description": "Twoja początkowa Wytrzymałość zostaje na stałe podniesiona o +5, co nie liczy się do sumy twoich Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Twoja początkowa Wytrzymałość zostaje na stałe podniesiona o +5 albo +1k10, co nie liczy się do sumy twoich Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Nos do Kłopotów": {
     "max": {
@@ -882,7 +922,19 @@
     "max_raw": "Bonus z Wytrzymałości",
     "tests": null,
     "description": "Jesteś uodporniony na zaklęcia. Poziom Sukcesów czarów rzucanych na ciebie jest obniżony o 2 za każde wykupienie tego Talentu. Poziom Sukcesów jest obniżany tylko od najwyższej Odporności na Magię w obszarze oddziaływania czaru. Co więcej, nie możesz wykupić Talentów: Magia Tajemna, Błogosławieństwo, Inwokacja, Magia Prosta i Czarownica.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "max": {
+          "type": "characteristic",
+          "attr": "SW",
+          "attr_name": "Siły Woli",
+          "half": true
+        },
+        "max_raw": "połowa Bonusu z Siły Woli (zaokrąglona w górę)",
+        "description": "[dom] Jesteś uodporniony na zaklęcia. Gdy ma na ciebie zadziałać zaklęcie, rzuć k10: wynik równy lub wyższy niż 10 − X, gdzie X to liczba wykupień tego Talentu, całkowicie niweluje efekty zaklęcia na tobie (np. przy 2 wykupieniach: 8–10). Rzut jest dobrowolny: możesz z niego zrezygnować, np. gdy zaklęcie rzuca sojusznik. Rzut zastępuje podręcznikowe obniżenie PS czaru o 2 za każde wykupienie. Co więcej, nie możesz wykupić Talentów: Magia Tajemna, Błogosławieństwo, Inwokacja, Magia Prosta i Czarownica!"
+      }
+    }
   },
   "Odporność Psychiczna": {
     "max": {
@@ -893,7 +945,12 @@
     "max_raw": "Bonus z Siły Woli",
     "tests": null,
     "description": "Jesteś uosobieniem determinacji i niezłomności. Dodaj tyle Punktów Determinacji do ich maksymalnej puli, ile razy wykupiłeś ten Talent.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Jesteś uosobieniem determinacji i niezłomności. Twój próg Punktów Stresu rośnie o 1 za każde wykupienie tego Talentu. Dodatkowo raz na sesję za każde wykupienie tego Talentu możesz, bez wydawania Punktu Szczęścia, wybrać jedno: • usunąć z siebie jeden Stan (przy Powaleniu wstajesz i odzyskujesz 1 Punkt Żywotności; Utrata Przytomności ustępuje tylko do końca Rundy, jeśli nie zniknęła jej przyczyna); • do końca następnej Rundy być niewrażliwym na efekty Psychologii (np. Strach i Grozę); • nie otrzymać Punktów Stresu z jednego źródła. Talent nie zwiększa puli Punktów Szczęścia."
+      }
+    }
   },
   "Odporny na (Zagrożenie)": {
     "max": {
@@ -1121,10 +1178,10 @@
   "Rodowa Uraza": {
     "max": {
       "type": "characteristic",
-      "attr": "Wt",
-      "attr_name": "Wytrzymałości"
+      "attr": "SW",
+      "attr_name": "Siły Woli"
     },
-    "max_raw": "Bonus z Wytrzymałości",
+    "max_raw": "Bonus z Siły Woli",
     "tests": null,
     "description": "Są takie pozycje w Wielkiej Księdze Uraz, które są na tyle poważne, że mogą być pomszczone jedynie przez eksterminacje wszystkich osobników danej grupy. Wybierz grupę lub frakcję twojej Rodowej Urazy (Orkowie, Gobliny, Skaveny, Deamony Khorna itp.). Za każdym razem gdy wygrasz istotną potyczkę (odebrać skradzioną rzecz, zniszczyć ich wytwory, zabicie wielu osobników itp.) przeciwko danej grupie dostajesz 50 PD. Im konkretniejszą grupę wybierzesz tym więcej PD zapewni Ci wygrana przeciw niej.",
     "source": "Podręcznik Gracza: Krasnoludy"
@@ -1307,7 +1364,12 @@
     "tests": null,
     "adds_characteristic": "US",
     "description": "Otrzymujesz stałą premię +5 do początkowych Umiejętności Strzeleckich, która nie liczy się do sumy Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Otrzymujesz stałą premię +5 albo +1k10 do początkowych Umiejętności Strzeleckich, która nie liczy się do sumy Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Szał Bojowy": {
     "max": {
@@ -1330,7 +1392,7 @@
     "description": "Powiadają, że kiedy się rodziłeś, Ranald się uśmiechnął. Maksymalna liczba twoich Punktów Szczęścia jest równa sumie liczby Punktów Przeznaczenia i liczby wykupień tego Talentu.",
     "source": "Podręcznik podstawowy"
   },
-  "Szczur Kanałowy": {
+  "Szczur Tunelowy": {
     "max": {
       "type": "characteristic",
       "attr": "Zw",
@@ -1383,7 +1445,12 @@
     "tests": null,
     "adds_characteristic": "Zw",
     "description": "Zyskujesz premię +5 do początkowej wartości Zwinności. Nie liczy się ona do sumy Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Zyskujesz premię +5 albo +1k10 do początkowej wartości Zwinności. Nie liczy się ona do sumy Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Szybkie Czytanie": {
     "max": {
@@ -1556,7 +1623,12 @@
     "tests": null,
     "adds_characteristic": "WW",
     "description": "Twoja początkowa Walka Wręcz zostaje na stałe podniesiona o +5, co nie liczy się do sumy twoich Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Twoja początkowa Walka Wręcz zostaje na stałe podniesiona o +5 albo +1k10, co nie liczy się do sumy twoich Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Urodzony Żeglarz": {
     "max": {
@@ -1844,8 +1916,14 @@
     },
     "max_raw": "1",
     "tests": null,
+    "adds_characteristic": "SW",
     "description": "Zyskujesz premię +5 do początkowej wartości Siły Woli, co nie wlicza się do sumy Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Zyskujesz premię +5 albo +1k10 do początkowej wartości Siły Woli, co nie wlicza się do sumy Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Złota Rączka": {
     "max": {
@@ -1900,7 +1978,12 @@
     "tests": null,
     "adds_characteristic": "Zr",
     "description": "Zyskujesz premię +5 do początkowej wartości Zręczności. Nie liczy się ona do sumy Rozwinięć.",
-    "source": "Podręcznik podstawowy"
+    "source": "Podręcznik podstawowy",
+    "variants": {
+      "domowe": {
+        "description": "[dom] Zyskujesz premię +5 albo +1k10 do początkowej wartości Zręczności. Nie liczy się ona do sumy Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Żar Kuźni": {
     "max": {
@@ -1989,7 +2072,12 @@
     "tests": null,
     "description": "W opisach profesji jako „Zręczne Palce” – to Talent Zręczny. Zyskujesz premię +5 do początkowej wartości Zręczności. Nie liczy się ona do sumy Rozwinięć.",
     "source": "Podręcznik podstawowy",
-    "adds_characteristic": "Zr"
+    "adds_characteristic": "Zr",
+    "variants": {
+      "domowe": {
+        "description": "[dom] W opisach profesji jako „Zręczne Palce” – to Talent Zręczny. Zyskujesz premię +5 albo +1k10 do początkowej wartości Zręczności. Nie liczy się ona do sumy Rozwinięć. Wybierz jedno przed rzutem."
+      }
+    }
   },
   "Przemawianie": {
     "max": {
@@ -2101,7 +2189,12 @@
     "tests": "Modlitwa",
     "description": "Ta technika medytacyjna pozwala elfiemu rzucającemu znosić cierpienie fizyczne, a nawet widzieć po trwałym oślepieniu. By skorzystać z tego Talentu, musisz spędzić co najmniej dwadzieścia minut w cichej kontemplacji, po czym zdać Wymagający (+0) Test Modlitwy. Jeśli go zdasz, zyskujesz następujące korzyści na 1k10 + PS k10 godzin. 1 poziom: Zyskujesz Cechę Stworzenia Bezbolesny i nie otrzymujesz Stanów wywołanych bólem. 2 poziomy: Zyskujesz boski wzrok. Możesz dostrzegać kształty przedmiotów lub stworzeń oczyma umysłu, lecz nie kolory, wyrazy twarzy ani drobne detale — z wyjątkiem przedmiotów wykutych. Testy Rzemiosła (Kowalstwo) wykonujesz bez kary za ślepotę i jesteś odporny na Stan Oślepienie, nawet z magicznych lub boskich źródeł. 3 poziomy: Możesz użyć Determinacji, by zignorować kary z Ran Krytycznych podczas Testów Rozszerzonych (takich jak Przedsięwzięcia Rzemieślnicze ).",
     "source": "Podręcznik Gracza: Wysokie Elfy",
-    "page": 101
+    "page": 101,
+    "variants": {
+      "domowe": {
+        "description": "[dom] Ta technika medytacyjna pozwala elfiemu rzucającemu znosić cierpienie fizyczne, a nawet widzieć po trwałym oślepieniu. By skorzystać z tego Talentu, musisz spędzić co najmniej dwadzieścia minut w cichej kontemplacji, po czym zdać Wymagający (+0) Test Modlitwy. Jeśli go zdasz, zyskujesz następujące korzyści na 1k10 + PS k10 godzin. 1 poziom: Zyskujesz Cechę Stworzenia Bezbolesny i nie otrzymujesz Stanów wywołanych bólem. 2 poziomy: Zyskujesz boski wzrok. Możesz dostrzegać kształty przedmiotów lub stworzeń oczyma umysłu, lecz nie kolory, wyrazy twarzy ani drobne detale — z wyjątkiem przedmiotów wykutych. Testy Rzemiosła (Kowalstwo) wykonujesz bez kary za ślepotę i jesteś odporny na Stan Oślepienie, nawet z magicznych lub boskich źródeł. 3 poziomy: Możesz wydać Punkt Szczęścia, by zignorować kary z Ran Krytycznych podczas Testów Rozszerzonych (takich jak Przedsięwzięcia Rzemieślnicze )."
+      }
+    }
   },
   "Oko Sztormu": {
     "max": {
@@ -2358,5 +2451,242 @@
     "tests": "Testy, w których Splatanie Magii (Ulgu) zastępuje Skradanie",
     "description": "Możesz używać Splatania Magii (Ulgu) zamiast Skradania we wszystkich stosownych testach. Każde udane rzucenie zaklęcia z Tradycji Cienia w promieniu 8 metrów od ciebie zyskuje +1 PS (premia tylko raz).",
     "source": "Bestiariusz 2.0"
+  },
+  "Nieokrzesany Uranai": {
+    "max": {
+      "type": "none"
+    },
+    "max_raw": "brak",
+    "tests": null,
+    "description": "Talent negatywny, rasowy talent Elfów Morskich. Wysokie Elfy z Królestw Wewnętrznych patrzą na ciebie z dezaprobatą: w kontaktach z Wysokimi Elfami z Caledoru, Ellyrionu, Avelornu lub Saphery twój Status (Pozycja) jest niższy o 1. Asurowie z Królestw Zewnętrznych i z Eataine nie mają tych uprzedzeń.",
+    "source": "Podręcznik Gracza: Wysokie Elfy",
+    "page": 57
+  },
+  "Cnota Rycerska (Cnota)": {
+    "max": {
+      "type": "fixed",
+      "value": 1
+    },
+    "max_raw": "1",
+    "tests": null,
+    "description": "Wybierz jedną Cnotę na stałe. Obowiązuje Cię odtąd bretoński kodeks rycerski (Siedem Przykazań i Zasady Honoru); złamanie go daje Punkty Grzechu. Śmiałości: jeśli Bonus z Siły przeciwnika jest wyższy od Twojego, liczysz Obrażenia według jego BS; jeśli Twój jest wyższy, ignorujesz wręcz 1 punkt jego BWt za każde 2 punkty przewagi BS. Pewności Siebie: Akcją rzucasz wyzwanie jednemu przeciwnikowi (rycerz z dowolną Cnotą musi je przyjąć, inni nie muszą); przez czas wyzwania zadajesz +1 Obrażeń bronią białą, atakujesz tylko wyzwanego i nie wyzwiesz nikogo innego, póki on nie zostanie pokonany lub nie ucieknie. Dyscypliny: przeciwnicy nie mają premii za przewagę liczebną nad Tobą (inne premie działają). Obowiązku: przysięgasz wierność najwyżej 3 postaciom; walcząc u Twojego boku, każda ma +5 do WW, ale jeśli brakuje choć jednej, Ty masz −10 do WW (nie sumuje się z innymi Cnotami Obowiązku). Empatii: Talent Etykieta (Pospólstwo) w każdej profesji i podwojone premie przy wpływaniu na osoby o niższym Statusie. Bohaterstwa: przy udanym Teście Broni Białej z +6 PS lub więcej możesz zrezygnować z dodatkowych Obrażeń i zadać Trafienie Krytyczne; Zalety Druzgocząca i Przebijająca wtedy nie działają. Ideału: 3 dodatkowe umiejętności rasowe bretońskiej szlachty po +3 Rozwinięcia za darmo i jeden rzut na losowy Talent. Porywczego Rycerza: Szarża na dwukrotną odległość Ruchu i +1 Obrażeń tego ataku (oprócz zwykłej +1 Przewagi). Turnieju: +20 do WW kopią. Rycerskiego Temperamentu: gdy na końcu Szarży zranisz przeciwnika, możesz od razu wykonać przeciw niemu drugi, darmowy atak. Szlachetnej Pogardy: +20 do WW przeciw tym, którzy użyli broni strzeleckiej przeciw Tobie lub sojusznikom; na stałe −20 do US i Wrogość (Broń Zasięgowa), nawet wobec sojuszników. Pokutnika: nie używasz magicznych przedmiotów ani wierzchowców innych niż koń; każda Twoja broń jest magiczna, a Trafienia Krytyczne przeciw Tobie mają −10 do wyniku (wynik 0 nie ma skutku). Czystości: w udanym Teście Modlitwy możesz użyć PS albo wyniku z kości jedności. Stoicyzmu: przerzucasz nieudane Testy Strachu, Grozy i opierania się Zastraszaniu; udany przerzut kasuje porażkę.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 8,
+    "optional": "nacje"
+  },
+  "Cnota Wyprawy": {
+    "max": {
+      "type": "fixed",
+      "value": 1
+    },
+    "max_raw": "1",
+    "tests": null,
+    "description": "Zyskujesz ją jako Rycerz Wyprawy, a tracisz, gdy zostajesz Rycerzem Graala. Działa tylko w poziomie Rycerza Wyprawy; po porzuceniu Wyprawy zostają same wizje, a skutki wracają razem z Wyprawą. Masz −50 do WW, jeśli masz przy sobie kopię. Wyrzekasz się dóbr doczesnych poza ekwipunkiem podróżnym, wierzchowcem, bronią i zbroją, a także kontrolowanych ziem, do końca Wyprawy. Wizje prowadzą Cię tam, gdzie powinieneś być, zwykle w niebezpieczeństwo. Akcją możesz wydać Punkt Szczęścia, by odzyskać 1k10 + BSW Żywotności.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 9,
+    "optional": "nacje"
+  },
+  "Cnota Graala (Cnota)": {
+    "max": {
+      "type": "fixed",
+      "value": 1
+    },
+    "max_raw": "1",
+    "tests": null,
+    "description": "Dla Rycerza Graala. Wybierasz na stałe Cnotę Graala o tej samej nazwie co posiadana Cnota Rycerska. Zawsze zyskujesz: +5 do Siły i Wytrzymałości (poza Rozwinięciami) oraz Cechy Stworzenia Regeneracja i Niewrażliwość (Zepsucie, Choroby, Zmęczenie, Trucizny). Śmiałości: walcząc wręcz, masz +4 do Bonusu z Wytrzymałości przeciw tylu trafieniom, ile wynosi Twój BWt (raz na starcie); broń większych stworzeń nie zyskuje przeciw Tobie Zalet Przebijająca i Druzgocząca z racji Rozmiaru. Pewności Siebie: w czasie wyzwania pozostali wrogowie trafiają Cię tylko udanym Testem WW (−30); masz +2 do BWt przeciw wyzwanemu, nie działa na Ciebie jego Strach ani Zastraszanie, a trafienia innych nie odbierają Ci Przewag. Dyscypliny: walcząc w mniejszości, masz takie same premie do trafienia, jakie mieliby liczniejsi wrogowie. Obowiązku: ci, którym przysięgałeś, mają +1 do Obrażeń wręcz i +10 do Siły; jeśli kogoś brakuje, masz −10 do Siły i Wytrzymałości (nie sumuje się). Empatii: Talenty Porywająca Gorliwość i Mówca w każdej profesji; Przeciwstawnym Testem Dowodzenie / Siła Woli werbujesz Zbrojnych spośród osób o Statusie Brązu lub z Pospólstwa, w liczbie zależnej od poziomu Talentu Mówca + PS (z Talentem Władcza Postura Test bez przeciwstawienia wobec uznających Twoją władzę); z Błogosławieństwem (Pani Jeziora) obejmujesz jednym Błogosławieństwem wszystkich Zbrojnych; ich profile ustala MG. Bohaterstwa: gdy zadasz Obrażenia, zadajesz dodatkowo tyle Ran, ile cel ma PP w trafionej lokacji; pancerz niemetalowy nie chroni przed Twoimi atakami wręcz. Ideału: +10 do WW i +10 do Siły na stałe (poza Rozwinięciami) i 3 umiejętności rasowe bretońskiej szlachty po +5 Rozwinięć za darmo. Porywczego Rycerza: po udanym ataku wręcz możesz zadawać Śmiertelne Ciosy przyległym wrogom, najwyżej tyle razy, ile wynosi Bonus z WW. Turnieju: Twoje kopie są magiczne i zadają +2 Obrażeń, gdy szarżujesz konno; używane konno bez Szarży nie są bronią improwizowaną; kopia już magiczna ma +1 Obrażeń. Rycerskiego Temperamentu: po udanej Szarży darmowy atak przeciw dowolnemu wrogowi; jeśli szarżowany przeżyje, co Turę jeden darmowy atak przeciw niemu aż do jego śmierci; najwyżej tyle Szarż na starcie, ile wynosi Bonus z WW. Szlachetnej Pogardy: podwajasz wynik Trafienia Krytycznego przeciw temu, kto użył broni strzeleckiej przeciw Tobie lub sojusznikom; ponad 100 = wynik 100 z tabeli. Pokutnika: Rany Krytyczne dają Ci każdy Stan o 1 poziom słabszy (nie dotyczy Stanów z nieudanych Testów); możesz odwrócić kości Trafienia Krytycznego przeciw sobie, jeśli to obniży wynik, zamiast −10 z Cnoty Pokutnika. Czystości: możesz wykupić Talent Szczęście w swojej profesji; w walce wydajesz 1 Punkt Szczęścia, by objąć się wszystkimi Błogosławieństwami Pani Jeziora na 6 Rund. Stoicyzmu: niewrażliwość na Strach, Grozę i Zastraszanie; Nieustraszony (Wszystko) daje +20 do Testów Psychologii sojusznikom walczącym obok, w promieniu tylu metrów, ile wynosi BSW.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 10,
+    "optional": "nacje"
+  },
+  "Sztuka Wojny": {
+    "max": {
+      "type": "fixed",
+      "value": 1
+    },
+    "max_raw": "1",
+    "tests": null,
+    "description": "Gdy walczysz mieczem, Twoje ataki są magiczne, a wynik każdego zadanego Trafienia Krytycznego w głowę podwajasz na Tabeli Ran Krytycznych.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 37,
+    "optional": "nacje"
+  },
+  "Wezwanie Myrmidii": {
+    "max": {
+      "type": "fixed",
+      "value": 1
+    },
+    "max_raw": "1",
+    "tests": null,
+    "description": "Pobożny wyznawca Myrmidii może w walce przywołać Cud Włócznia Myrmidii po udanym Teście Modlitwy (+0), choć nie ma Talentu Inwokacja (Myrmidia). Wykupienie Inwokacji (Myrmidia) zastępuje ten Talent i dopisuje Włócznię Myrmidii do znanych Cudów.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 37,
+    "optional": "nacje"
+  },
+  "Bojowa Moc": {
+    "max": {
+      "type": "fixed",
+      "value": 3
+    },
+    "max_raw": "3",
+    "tests": null,
+    "description": "Możesz używać dowolnej dwuręcznej broni białej jedną ręką z karą −20 do WW; Testy wykonujesz wtedy Umiejętnością Broń Biała (Podstawowa). Każdy kolejny poziom zmniejsza karę o 10 (2. poziom: −10, 3. poziom: brak kary). Na 3. poziomie ignorujesz Wady Powolna i Ciężka, gdy trzymasz broń białą w obu rękach.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 37,
+    "optional": "nacje"
+  },
+  "Martwi Nie Gadają": {
+    "max": {
+      "type": "characteristic",
+      "attr": "S",
+      "attr_name": "Siły"
+    },
+    "max_raw": "Bonus z Siły",
+    "tests": "Ogłada i Zastraszanie wobec przedstawicieli prawa",
+    "description": "Gdy przedstawiciele prawa ścigają Cię za przestępstwa, w Testach społecznych używasz Bonusu z Siły jako PS. Budzisz też Strach (1) u stróżów prawa i wynajętych przez nich ludzi; każdy poziom tego Talentu dodaje +1 do tej wartości.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 37,
+    "optional": "nacje"
+  },
+  "¡¡Despierta, Fierro!!": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Ogd",
+      "attr_name": "Ogłady"
+    },
+    "max_raw": "Bonus z Ogłady",
+    "tests": "Język (Bitewny) przy użyciu tego Talentu",
+    "description": "Okrzyk bojowy Almogawarów. Raz na starcie, Akcją Darmową, wykonujesz Test Języka (Bitewny) (+0): zyskujesz 1 Przewagę za każdy PS, najwyżej tyle, ile wynosi Bonus z Inicjatywy. Po porażce możesz próbować w każdej następnej Rundzie, aż do pierwszego sukcesu.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Pies Wojny": {
+    "max": {
+      "type": "none"
+    },
+    "max_raw": "Brak",
+    "tests": null,
+    "description": "Jesteś znanym najemnikiem. Gdy zarabiasz (w grze lub w Przedsięwzięciu Dochód), za każde wykupienie Talentu dostajesz dodatkowo, zależnie od poziomu profesji: 1 – 1k10 s, 2 – 2k10 s, 3 – 1 zk, 4 – 2 zk. Wrogowie Twoich zleceniodawców uważają Cię za osobę o niższym Statusie i mogą żywić Uprzedzenie lub Nienawiść (ustala MG, tym mocniej, im więcej razy masz Talent). Nie dotyczy to służby przeciw powszechnym wrogom ludzkości: zwierzoludziom, zielonoskórym, mrocznym elfom, skavenom i potworom.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Błyskawiczne Cięcie": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Zw",
+      "attr_name": "Zwinności"
+    },
+    "max_raw": "Bonus ze Zwinności",
+    "tests": "Broń Biała przy użyciu tego Talentu",
+    "description": "Akcją możesz wydać wszystkie Przewagi (najmniej 1), by wykonać jeden Test Broni Białej bez przeciwstawienia. Potrzebna jest broń z Zaletą Szybka; tracisz Akcję Darmową i resztę Ruchu w tej Turze.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Chirurgiczna Precyzja": {
+    "max": {
+      "type": "characteristic",
+      "attr": "S",
+      "attr_name": "Siły"
+    },
+    "max_raw": "Bonus z Siły",
+    "tests": "Inteligencja przy użyciu tego Talentu",
+    "description": "Gdy zadasz Trafienie Krytyczne, możesz zamiast tego wykonać Test Inteligencji (+0): sukces daje celowi 1 poziom Zmęczenia za każdy PS. Masz też +40 do Testów Leczenia przy opatrywaniu ran obezwładnionego w ten sposób celu.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Taniec Wojenny": {
+    "max": {
+      "type": "characteristic",
+      "attr": "Zw",
+      "attr_name": "Zwinności"
+    },
+    "max_raw": "Bonus ze Zwinności",
+    "tests": "Występy (Taniec) przy użyciu tego Talentu",
+    "description": "W walce możesz Akcją wykonać Test Występów (Taniec) (+0) i dodać uzyskane PS do swojego następnego ataku.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Barwy Wojenne": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": null,
+    "description": "Walcząc bez pancerza, w samych barwach wojennych, masz +1 PP na wszystkich częściach ciała za każdy poziom Talentu. Te PP nie mają Zalet ani Wad i nie można ich uszkodzić. Założenie jakiegokolwiek pancerza wyłącza Talent.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Wendeta": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": "Ogłada, Zastraszanie i walka dotyczące wybranej osoby",
+    "description": "Wybierz jedną osobę, którą głęboko gardzisz. Masz +1 PS do wszystkich Testów społecznych i bojowych przeciw niej i nie działa na Ciebie jej Strach ani Zastraszanie. Nowy cel wybierasz dopiero, gdy sprawa z poprzednim jest załatwiona na dobre.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje"
+  },
+  "Kenjutsu (Droga)": {
+    "max": {
+      "type": "fixed",
+      "value": 4
+    },
+    "max_raw": "4",
+    "tests": null,
+    "description": "Szermierka mieczem samurajskim. Wybierz jedną Drogę na stałe; nie możesz jej zmienić ani dobrać drugiej. Talent rozwijasz raz na poziom profesji Samuraja lub Ronina, najwyżej 4 razy; każde wykupienie daje kolejny stopień Drogi. Talenty z Drogi dopisujesz do tej i każdej następnej profesji i kupujesz na zwykłych zasadach. Zawsze: możesz wykonać Test Przeciwstawny Broń Biała (Podstawowa albo Dwuręczna) / Umiejętności Strzeleckie, by strącić w locie strzałę lub broń miotaną wymierzoną w Ciebie (nie działa na broń prochową; Twoja broń nie może mieć Wady Nieprecyzyjna, Powolna ani Ciężka). Żółw: 1. Obciążenie noszonych elementów pancerza mniejsze o 2 zamiast o 1; 2. −10 do wyniku na Tabeli Ran Krytycznych, gdy sam otrzymujesz Trafienie Krytyczne; 3. +1 PP na wszystkich częściach ciała; 4. Cechy Stworzenia Nie do Zdarcia i Nie Czuje Bólu. Żuraw: 1. możesz wyzwać przeciwnika na pojedynek (zasady jak Cnota Pewności Siebie); 2. niewrażliwość na Strach i Zastraszanie ze strony przeciwnika w pojedynku; 3. +10 do WW w pojedynku, jeśli nie używasz tarczy; 4. w pojedynku 2 Przewagi zamiast 1 za wygrany Test Przeciwstawny WW. Smok: 1. walcząc dwiema brońmi, nie masz kary −10 do WW przy obronie po ataku obiema; 2. +10 do wyniku na Tabeli Ran Krytycznych, gdy zadajesz Trafienie Krytyczne, uderzając obiema brońmi; 3. +1 PS przy obronie obiema brońmi; 4. Błyskawiczne Cięcie dowolną jednoręczną bronią białą, bez Zalety Szybka. Tygrys: 1. broniąc się dwuręczną bronią białą, nie masz kary −2 PS przeciw stworzeniom o Rozmiarze Duży (większych to nie dotyczy); 2. +1 Obrażeń dwuręczną bronią białą; 3. dwuręczną bronią białą każdy wynik podzielny przez 10 (10, 20, 30…) to Trafienie Krytyczne; 4. Błyskawiczne Cięcie dowolną dwuręczną bronią białą, bez Zalety Szybka. Naga: 1. Talent Widzenie w Ciemności; 2. Talent Chirurgiczna Precyzja; 3. Cecha Stworzenia Przebiegły na czas starcia; 4. Akcją Darmową wydajesz wszystkie Przewagi (najmniej 1) i resztę Ruchu, by dodać Bonus z Inteligencji do Obrażeń następnego ataku wręcz lub strzeleckiego. Wąż: 1. trucizny na Twoich ostrzach działają dwa razy dłużej; 2. Talent Odporny na (Trucizny); 3. broń pokryta trucizną zadaje dodatkowe Obrażenia równe Bonusowi z Inteligencji przy każdym udanym ataku wręcz; 4. gdy zadasz Trafienie Krytyczne, +5 do wyniku na Tabeli Ran Krytycznych za każdy poziom Zatrucia wroga. Jeleń: 1. Talenty Bardzo Szybki i Szybkobiegacz; 2. Talenty Oko Łowcy i Włóczykij; 3. niewrażliwość na Zmęczenie z podróży oraz na Stany Zatrucie i Oszołomienie; 4. gdy leżysz Powalony przy 0 Żywotności, wrogowie nie mają +20 do WW przeciw Tobie, a Ty masz +20 do WW przeciw nim. Nio: 1. +1 Obrażeń przeciw istotom skażonym Chaosem i demonom; 2. Talent Błogosławieństwo (Pomarańczowa Simca) i Modlitwa jako umiejętność profesji; 3. możesz wydać 1 Punkt Determinacji, by objąć się wszystkimi Błogosławieństwami Pomarańczowej Simcy na 6 Rund; 4. Twoje ataki wręcz mają Zaletę Druzgocząca przeciw sługom Chaosu (mutantom, zwierzoludziom, demonom, kultystom, Wojownikom Chaosu i skażonym bestiom).",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 38,
+    "optional": "nacje",
+    "variants": {
+      "domowe": {
+        "description": "Szermierka mieczem samurajskim. Wybierz jedną Drogę na stałe; nie możesz jej zmienić ani dobrać drugiej. Talent rozwijasz raz na poziom profesji Samuraja lub Ronina, najwyżej 4 razy; każde wykupienie daje kolejny stopień Drogi. Talenty z Drogi dopisujesz do tej i każdej następnej profesji i kupujesz na zwykłych zasadach. Zawsze: możesz wykonać Test Przeciwstawny Broń Biała (Podstawowa albo Dwuręczna) / Umiejętności Strzeleckie, by strącić w locie strzałę lub broń miotaną wymierzoną w Ciebie (nie działa na broń prochową; Twoja broń nie może mieć Wady Nieprecyzyjna, Powolna ani Ciężka). Żółw: 1. Obciążenie noszonych elementów pancerza mniejsze o 2 zamiast o 1; 2. −10 do wyniku na Tabeli Ran Krytycznych, gdy sam otrzymujesz Trafienie Krytyczne; 3. +1 PP na wszystkich częściach ciała; 4. Cechy Stworzenia Nie do Zdarcia i Nie Czuje Bólu. Żuraw: 1. możesz wyzwać przeciwnika na pojedynek (zasady jak Cnota Pewności Siebie); 2. niewrażliwość na Strach i Zastraszanie ze strony przeciwnika w pojedynku; 3. +10 do WW w pojedynku, jeśli nie używasz tarczy; 4. w pojedynku 2 Przewagi zamiast 1 za wygrany Test Przeciwstawny WW. Smok: 1. walcząc dwiema brońmi, nie masz kary −10 do WW przy obronie po ataku obiema; 2. +10 do wyniku na Tabeli Ran Krytycznych, gdy zadajesz Trafienie Krytyczne, uderzając obiema brońmi; 3. +1 PS przy obronie obiema brońmi; 4. Błyskawiczne Cięcie dowolną jednoręczną bronią białą, bez Zalety Szybka. Tygrys: 1. broniąc się dwuręczną bronią białą, nie masz kary −2 PS przeciw stworzeniom o Rozmiarze Duży (większych to nie dotyczy); 2. +1 Obrażeń dwuręczną bronią białą; 3. dwuręczną bronią białą każdy wynik podzielny przez 10 (10, 20, 30…) to Trafienie Krytyczne; 4. Błyskawiczne Cięcie dowolną dwuręczną bronią białą, bez Zalety Szybka. Naga: 1. Talent Widzenie w Ciemności; 2. Talent Chirurgiczna Precyzja; 3. Cecha Stworzenia Przebiegły na czas starcia; 4. Akcją Darmową wydajesz wszystkie Przewagi (najmniej 1) i resztę Ruchu, by dodać Bonus z Inteligencji do Obrażeń następnego ataku wręcz lub strzeleckiego. Wąż: 1. trucizny na Twoich ostrzach działają dwa razy dłużej; 2. Talent Odporny na (Trucizny); 3. broń pokryta trucizną zadaje dodatkowe Obrażenia równe Bonusowi z Inteligencji przy każdym udanym ataku wręcz; 4. gdy zadasz Trafienie Krytyczne, +5 do wyniku na Tabeli Ran Krytycznych za każdy poziom Zatrucia wroga. Jeleń: 1. Talenty Bardzo Szybki i Szybkobiegacz; 2. Talenty Oko Łowcy i Włóczykij; 3. niewrażliwość na Zmęczenie z podróży oraz na Stany Zatrucie i Oszołomienie; 4. gdy leżysz Powalony przy 0 Żywotności, wrogowie nie mają +20 do WW przeciw Tobie, a Ty masz +20 do WW przeciw nim. Nio: 1. +1 Obrażeń przeciw istotom skażonym Chaosem i demonom; 2. Talent Błogosławieństwo (Pomarańczowa Simca) i Modlitwa jako umiejętność profesji; 3. [dom] możesz wydać 1 Punkt Szczęścia (zamiast Determinacji), by objąć się wszystkimi Błogosławieństwami Pomarańczowej Simcy na 6 Rund; 4. Twoje ataki wręcz mają Zaletę Druzgocząca przeciw sługom Chaosu (mutantom, zwierzoludziom, demonom, kultystom, Wojownikom Chaosu i skażonym bestiom)."
+      }
+    }
+  },
+  "Mistrz Sztuk Walki (Ścieżka)": {
+    "max": {
+      "type": "fixed",
+      "value": 4
+    },
+    "max_raw": "4",
+    "tests": null,
+    "description": "Walka bez broni mnichów Kataju. Twoje ataki bez broni nie mają Wady Tępa i zadają BS+2 Obrażeń; każde kolejne wykupienie dodaje +1, najwyżej do BS+5 (nie sumuje się z bronią do bijatyki). Wybierz jedną Ścieżkę na stałe. Talent rozwijasz raz na poziom profesji Mnicha, najwyżej 4 razy; każde wykupienie daje kolejny stopień Ścieżki. Talenty ze Ścieżki dopisujesz do tej i każdej następnej profesji i kupujesz na zwykłych zasadach. Zawsze: Testem Przeciwstawnym Broń Biała (Bijatyka) / Umiejętności Strzeleckie chwytasz w locie strzałę lub broń miotaną wymierzoną w Ciebie (nie broń prochową). Płomień: 1. trafienie bez broni w korpus: Test Przeciwstawny Siła / Odporność, wygrana daje celowi poziom Krwawienia; 2. wygrana o +6 PS lub więcej daje tyle poziomów Krwawienia, ile wynosi Twój BS; 3. Talent Nieubłagany; 4. Akcją wydajesz wszystkie Przewagi (najmniej 1): Test Przeciwstawny Broń Biała (Bijatyka) / Odporność, wygrana zadaje (poziomy Krwawienia celu + PS) × 2 Obrażeń, których nie zmniejsza pancerz ani BWt. Żelazo: 1. ataki bez broni mają Zaletę Ogłuszająca; 2. kolejne +1 Obrażeń bez broni (maksimum rośnie do BS+6); 3. +1 PP na wszystkich częściach ciała; 4. udany atak bez broni z +6 PS lub więcej powoduje Złamaną Kość (Drobną), a w locie chwytasz też pociski z broni prochowej. Cienie: 1. Talent Widzenie w Ciemności; 2. dodatkowe +10 do WW przy ataku od tyłu lub z boku (razem +30, nie licząc Przewag); 3. Talenty Ulicznik i Włóczykij; 4. Cecha Stworzenia Szybki na czas starcia. Bestia: 1. +10 do Testów Broń Biała (Bijatyka) i Siły przy Zapasach; 2. po wygranym Teście Zapasów możesz nałożyć Powalenie zamiast Pochwycenia; 3. podwójny Bonus z Siły do Obrażeń przeciw schwytanym lub powalonym przez Ciebie; 4. w Zapasach ze stworzeniem o Rozmiarze Duży nie potrzebujesz Krytycznego Sukcesu, porównujesz PS normalnie. Niebiosa: 1. ataki bez broni mają Zaletę Szybka; 2. trafienie bez broni w głowę: Test Przeciwstawny Siła / Inicjatywa, wygrana daje celowi Oślepienie; 3. Talent Riposta; 4. odzyskujesz 1 Punkt Szczęścia, gdy jednym ciosem pokonasz wroga o Rozmiarze Średni lub większym, który miał pełną Żywotność. Światło: 1. ataki bez broni mają Zaletę Przebijająca przeciw sługom Chaosu (mutantom, zwierzoludziom, demonom, kultystom, Wojownikom Chaosu i skażonym bestiom); 2. wydajesz wszystkie Punkty Szczęścia (najmniej 1), by ciosem odesłać jednego demona do Osnowy (MG rozstrzyga, kogo można wygnać); 3. Talent Nieustraszony (Demony); 4. Zaleta Druzgocząca przeciw tym samym wrogom. Życie: 1. wydajesz 1 Punkt Szczęścia, by dodać +40 do następnego Testu Leczenia sojusznika poza walką; 2. wydajesz 1 Punkt Szczęścia, by skrócić gojenie złamanej kości lub zerwanego mięśnia sojusznika o 3k10 + BSW dni (w ciągu godziny od urazu); 3. Talent Odporny na (Choroby); 4. raz dziennie poza walką Test Występów (Medytacja) (+20): odzyskujesz 1k10 + BSW + PS Żywotności, bez usuwania Stanów; medytacja trwa 10 − BSW godzin i jesteś w tym czasie bezbronny. Śmierć: 1. ataki bez broni mają Zaletę Przebijająca przeciw nieumarłym (zombi, szkieletom, duchom, banshee, nekromantom, wampirom i ożywionym bestiom); 2. ataki bez broni są magiczne; 3. Talent Nieustraszony (Nieumarli); 4. Zaleta Druzgocząca przeciw tym samym wrogom.",
+    "source": "Nacje Ludzkości (nieoficjalny)",
+    "page": 41,
+    "optional": "nacje"
+  },
+  "Mistrz Splatania (Wiatr Magii)": {
+    "max": {
+      "type": "characteristic",
+      "attr": "I",
+      "attr_name": "Inicjatywy"
+    },
+    "max_raw": "Bonus z Inicjatywy",
+    "tests": "Splatanie Magii (wybrany Wiatr Magii)",
+    "description": "[dom] Umiejętnie kierujesz jednym z Wiatrów Magii i szybko zasilasz nim zaklęcia. Jeśli w Akcji Splatania Magii zbierzesz dość mocy, by rzucić jedno ze swoich zaklęć, możesz od razu, jako Darmową Akcję, spróbować je rzucić. Maksimum liczysz osobno dla każdego Wiatru Magii.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 15
+  },
+  "Przebłagujący": {
+    "max": {
+      "type": "characteristic",
+      "attr": "SW",
+      "attr_name": "Siły Woli"
+    },
+    "max_raw": "Bonus z Siły Woli",
+    "tests": "Modlitwa",
+    "description": "[dom] Wiesz, jak przebłagać bogów. MG musi cię ostrzec, gdy zamierzasz zrobić coś, co ściągnie na ciebie niełaskę któregoś z bogów. Na odpowiedniej świętej ziemi możesz też wykonać Test Modlitwy, by zrozumieć, dlaczego związane z nią bóstwo jest niezadowolone.",
+    "source": "Zasady domowe (LAWhammer Talents 4.3)",
+    "page": 2
   }
 }

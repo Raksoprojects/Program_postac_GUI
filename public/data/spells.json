@@ -1,5 +1,5 @@
 {
-  "note": "Zaklęcia (Magia Prosta, Tajemna, Tradycje kolorów i pozostałe). Źródło: baza Generatora BN (podręcznik podstawowy, Wiatry Magii, Grimuar, Wysokie Elfy i in.) + Necromancer Career (nieoficjalny, przekład). lores[*].group: petty = Magia Prosta (koszt 50 PD × krotność BSW), arcane = Magia Tajemna (100 PD × krotność BInt), chaos = Magia Chaosu (100 PD za zaklęcie). aliases = nazwy tradycji w talentach (np. Magia Tajemna (Ogień)).",
+  "note": "Zaklęcia (Magia Prosta, Tajemna, Tradycje kolorów i pozostałe). Źródło: baza Generatora BN (podręcznik podstawowy, Wiatry Magii, Grimuar, Wysokie Elfy i in.) + Necromancer Career (nieoficjalny, przekład). lores[*].group: petty = Magia Prosta (koszt 50 PD × krotność BSW), arcane = Magia Tajemna (100 PD × krotność BInt), chaos = Magia Chaosu (100 PD za zaklęcie). aliases = nazwy tradycji w talentach (np. Magia Tajemna (Ogień)). Hashut: Warriors of Chaos (nieoficjalny) s. 46–48.",
   "lores": {
     "Prosta": {
       "label": "Magia Prosta",
@@ -275,6 +275,45 @@
       "aliases": [
         "Hoeth"
       ]
+    },
+    "Hashuta": {
+      "label": "Magia Chaosu (Hashuta)",
+      "wind": "Dhar",
+      "rule": "Możesz zadać +1 Stan Podpalenie każdemu celowi zaklęć Tradycji Hashuta. Zaklęcia zadające Obrażenia (także Stany Podpalenie) ignorują Punkty Pancerza metalowych pancerzy. Nie otrzymujesz kar do Rzucania Zaklęć i Splatania Magii za metalowy pancerz. Klątwa Kamienia: każde zapamiętane zaklęcie tej Tradycji daje trwałą karę -5 do Zwinności (zaklęcie proste Hashuta: -1). Gdy Zwinność spadnie do 0 lub niżej, każde kolejne zaklęcie obniża Szybkość o 1; Szybkość poniżej 0 oznacza całkowitą przemianę w kamień (koniec postaci). Kamienna skóra daje PP: Zwinność 0 – Nogi 1; Szybkość -1 – Nogi 2, Korpus 1; Szybkość -2 – Nogi 3, Korpus 2, Ręce 1; Szybkość -3 – Nogi 4, Korpus 3, Ręce 2, Głowa 1.",
+      "group": "chaos",
+      "aliases": [
+        "Hashut"
+      ]
+    },
+    "Prosta (Hashut)": {
+      "label": "Magia Prosta (Hashut, krasnoludy Chaosu)",
+      "wind": "Dhar",
+      "group": "petty",
+      "aliases": [
+        "Hashut"
+      ]
+    },
+    "Lodu": {
+      "label": "Domena Lodu (Kislev)",
+      "wind": null,
+      "rule": "Siła Tradycji zależy od klimatu. W kislevskich miejscach mocy, na liniach geomantycznych, w mroźnym klimacie i w środku zimy masz +10 do Testów Splatania Magii i Języka (Magiczny). W cieplejszym klimacie (np. w większości Imperium) rzucasz jak przy źródle Zepsucia: 8 na kości jedności to Mniejsza Manifestacja, a jeśli i tak miałaś Mniejszą Manifestację, staje się ona Większą. Na pustyni i w dżungli masz stały poziom Zmęczenia, póki nie wrócisz w chłodniejsze strony; 1 Punkt Determinacji (w zasadach domowych [dom]: 1 Punkt Szczęścia) łagodzi go na 1 Rundę. Używają jej tylko kobiety z Kislevu. Składniki: lód, śnieg, sople oraz części kislevskich zwierząt.",
+      "group": "arcane",
+      "aliases": [
+        "Lód",
+        "Lodu"
+      ],
+      "optional": "nacje"
+    },
+    "Pustyni": {
+      "label": "Domena Pustyni (Arabia)",
+      "wind": null,
+      "rule": "Każdy cel zaklęcia tej Tradycji ma Ruch mniejszy o 1 i nie może Szarżować do końca Rundy. Składniki: kryształy, szkło, dzbany, klejnoty, lampy, posążki dżinów, białe świece, srebrne rzeźby, bielony papier.",
+      "group": "arcane",
+      "aliases": [
+        "Pustynia",
+        "Pustyni"
+      ],
+      "optional": "nacje"
     }
   },
   "spells": [
@@ -3620,7 +3659,12 @@
       "duration": "Liczba Rund równa Bonusowi z Siły Woli",
       "description": "Jeśli widoczny jest choćby skrawek Mannslieba, sprowadzasz na wszystkie stworzenia w Obszarze rodzaj księżycowego szaleństwa. Zaklęcie nie odnosi żadnego skutku, gdy na niebie stoi Morrslieb. Skąpujesz swoje cele w jarzącym się blasku księżyca, osłabiając ich wolę i przyprawiając je o omamy: wszystkie zyskują stan Oszołomienie i nie mogą korzystać z Przeznaczenia, Szczęścia, Odporności Psychicznej ani Determinacji. Cele zostają całkowicie oczyszczone z punktów Zepsucia Fizycznego. Ponadto dotknięte stworzenia muszą spróbować wygrać z Tobą Test Przeciwstawny Opanowania/ Splatania Magii, w przeciwnym razie zyskują PS stanów Oszołomienie. W tym stanie Twoje cele poruszają się losowo, zgodnie z tabelą Rozrzutu (WFRP4 s. 163). Stworzenia, którym nie uda się usunąć wszystkich stanów Oszołomienie przed końcem zaklęcia, muszą następnie zdać Test Zepsucia Psychicznego (Umiarkowanego). Zaklęcie nie wywiera wpływu umysłowego na stworzenia Niewrażliwe na Psychologię. Stworzenia posiadające cechy Demoniczny, Mutacja, Zmiennokształtny lub Ożywieniec są jednak dotknięte inaczej — zamiast tego otrzymują magiczny pocisk o Obrażeniach +6.",
       "source": "Grimuar (nieoficjalny)",
-      "page": 24
+      "page": 24,
+      "variants": {
+        "domowe": {
+          "description": "[dom] Jeśli widoczny jest choćby skrawek Mannslieba, sprowadzasz na wszystkie stworzenia w Obszarze rodzaj księżycowego szaleństwa. Zaklęcie nie odnosi żadnego skutku, gdy na niebie stoi Morrslieb. Skąpujesz swoje cele w jarzącym się blasku księżyca, osłabiając ich wolę i przyprawiając je o omamy: wszystkie zyskują stan Oszołomienie i nie mogą korzystać z Punktów Przeznaczenia i Szczęścia ani z Talentu Odporność Psychiczna. Cele zostają całkowicie oczyszczone z punktów Zepsucia Fizycznego. Ponadto dotknięte stworzenia muszą spróbować wygrać z Tobą Test Przeciwstawny Opanowania/ Splatania Magii, w przeciwnym razie zyskują PS stanów Oszołomienie. W tym stanie Twoje cele poruszają się losowo, zgodnie z tabelą Rozrzutu (WFRP4 s. 163). Stworzenia, którym nie uda się usunąć wszystkich stanów Oszołomienie przed końcem zaklęcia, muszą następnie zdać Test Zepsucia Psychicznego (Umiarkowanego). Zaklęcie nie wywiera wpływu umysłowego na stworzenia Niewrażliwe na Psychologię. Stworzenia posiadające cechy Demoniczny, Mutacja, Zmiennokształtny lub Ożywieniec są jednak dotknięte inaczej — zamiast tego otrzymują magiczny pocisk o Obrażeniach +6."
+        }
+      }
     },
     {
       "name": "Aura czystości",
@@ -6864,6 +6908,561 @@
       "duration": "Natychmiast",
       "description": "Pożerasz świeże zwłoki (zmarłe w ciągu godziny, Rozmiar Mały lub większy): za każde 2 Punkty Żywotności zwłok odzyskujesz 1 Żywotność i usuwasz wszystkie Stany Zmęczenie. Jeśli ofiara miała Cechę Spaczenie, ulegasz Zepsuciu zależnie od siły ekspozycji.",
       "source": "Necromancer Career (nieoficjalny)"
+    },
+    {
+      "name": "Błogosławieństwo Hashuta",
+      "lore": "Prosta (Hashut)",
+      "cn": 0,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Zwiększasz swoją Siłę albo Zręczność o +10.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 46
+    },
+    {
+      "name": "Oparzenie",
+      "lore": "Prosta (Hashut)",
+      "cn": 0,
+      "range": "Dotyk",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Cel otrzymuje 1 Stan Podpalenie.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 46
+    },
+    {
+      "name": "Język demonów",
+      "lore": "Prosta (Hashut)",
+      "cn": 0,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba minut równa Sile Woli",
+      "description": "Mówisz chaotycznym językiem demonów i rozumiesz go, nawet jeśli nie masz odpowiedniej Umiejętności.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 46
+    },
+    {
+      "name": "Żelazne dłonie",
+      "lore": "Prosta (Hashut)",
+      "cn": 0,
+      "range": "Dotyk",
+      "target": "Specjalny",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Dotykasz dłoni celu i pokrywasz je cienką warstwą metalu. Lokacja Ręce celu zyskuje +1 PP, a jego pięści tracą Wadę Tępa przy atakach bez broni.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 46
+    },
+    {
+      "name": "Magiczny zamek (Hashut)",
+      "lore": "Prosta (Hashut)",
+      "cn": 0,
+      "range": "Dotyk",
+      "target": "Specjalny",
+      "duration": "Liczba godzin równa Bonusowi z Siły Woli",
+      "description": "Jeden niemagiczny zamek, którego dotkniesz, liczy się jako Magiczny. Każdy, kto próbuje otworzyć go wytrychem, otrzymuje karę -10. Natychmiast wiesz, jeśli zamek zostanie otwarty.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 46
+    },
+    {
+      "name": "Chmura popiołu",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Przywołujesz chmurę gorącego wulkanicznego popiołu. Każdy w Obszarze otrzymuje po 1 Stanie Podpalenie, Oślepienie i Zmęczenie, które utrzymują się przez cały czas trwania zaklęcia. Objęty nim cel, który próbuje się poruszyć, musi zdać Wymagający (+0) Test Percepcji, inaczej otrzymuje Stan Powalenie. Kto znajduje się w Obszarze na początku Rundy, otrzymuje +1 Stan Podpalenie i podlega zasadom duszenia się.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 46
+    },
+    {
+      "name": "Burza popiołu",
+      "lore": "Hashuta",
+      "cn": 16,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Sile Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Ściągasz piekielną burzę duszącego, gorącego popiołu. Każdy w Obszarze otrzymuje po 1 Stanie Podpalenie, Oślepienie i Zmęczenie, które utrzymują się przez cały czas trwania zaklęcia. Objęty nim cel, który próbuje się poruszyć, musi zdać Wymagający (+0) Test Percepcji, inaczej otrzymuje Stan Powalenie. Kto znajduje się w Obszarze na początku Rundy, otrzymuje +1 Stan Podpalenie i podlega zasadom duszenia się.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Oddech nienawiści",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Zarażasz wybranych sojuszników swoją złośliwością. Objęci zaklęciem sojusznicy tracą wszystkie Stany Panika i Zmęczenie, a na czas jego trwania zyskują po +1 poziomie Talentów Nieustraszony, Nienawiść i Silny Cios.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Płonący gniew",
+      "lore": "Hashuta",
+      "cn": 10,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Przywołujesz z głębi ziemi potok płonącej lawy. Zaklęcie jest magicznym pociskiem o Obrażeniach +10, który zadaje celowi 2 Stany Podpalenie i Stan Powalenie. Każdy w Obszarze wokół celu otrzymuje trafienie o Obrażeniach +5 i musi zdać Test Uniku, inaczej także otrzymuje 1 Stan Podpalenie. Potem lawa dalej wypływa przez cały czas trwania zaklęcia (nie działa już jak magiczny pocisk): kto znajduje się w Obszarze na początku Rundy, otrzymuje 1k10+6 Obrażeń i +1 Stan Podpalenie. Wszystkie pancerze i bronie noszone przez trafione cele otrzymują 1 Uszkodzenie.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Klątwa Hashuta",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Specjalny",
+      "duration": "Natychmiast",
+      "description": "Obracasz Klątwę Kamienia przeciw wrogowi. Wykonaj Przeciwstawny Test Siły Woli i dodaj do wyniku PS z rzucenia zaklęcia. Za każde +2 PS, o które wygrasz, cel otrzymuje 1 Stan Oszołomienie i traci 1 punkt Szybkości. Jeśli Szybkość celu spadnie do 0, zamienia się on na zawsze w kamień. Cel odzyskuje 1 punkt Szybkości za każdy Stan Oszołomienie, którego się pozbędzie.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Mroczne zniewolenie",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Mocą Hashuta, pana tyranii, miażdżysz wolę przeciwnika. Siła Woli celu spada do 10, jeśli nie była niższa. W swojej Turze cel musi zdać Wymagający (+0) Test Opanowania. Porażka oznacza, że podlega Strachowi, otrzymuje Stan Powalenie i traci swoją następną Akcję: kłania ci się, błaga o litość i nawołuje sojuszników, by się poddali.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Ryk zagłady",
+      "lore": "Hashuta",
+      "cn": 12,
+      "range": "Ty",
+      "target": "Specjalny",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Twoja głowa przybiera postać łba Boga-Byka Hashuta. Tymczasowo zyskujesz Mutację fizyczną Głowa Byka: +1 PP na Głowie i Cechę Stworzenia Rogi +4. Wydajesz ryk słyszalny w promieniu tylu metrów, ile wynosi twoja Siła. Sojusznicy w Obszarze, którzy go słyszą, natychmiast tracą wszystkie Stany Panika i mają Talent Nieustraszony, dopóki zaklęcie trwa, a oni pozostają w promieniu. Wrogowie w Obszarze, którzy słyszą ryk, otrzymują Stan Ogłuszenie i podlegają Strachowi (1).",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Erupcja",
+      "lore": "Hashuta",
+      "cn": 12,
+      "range": "Ty",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły)",
+      "duration": "Natychmiast",
+      "description": "Uderzasz kosturem o ziemię, a ta wybucha roztopioną lawą i popiołem. Wszystkie stworzenia w Obszarze (oprócz ciebie) otrzymują 1k10+15 Obrażeń i 2 Stany Podpalenie oraz muszą zdać Test Zwinności, inaczej otrzymują Stan Powalenie. Wszystkie pancerze i bronie noszone przez objęte cele otrzymują 1 Uszkodzenie. Za każde +2 PS możesz zadać dodatkowe +2 Obrażenia albo nałożyć +1 Stan Podpalenie na wszystkie stworzenia w Obszarze.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Ogniste pięści",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Twoje dłonie oplatają wstęgi magicznego ognia. Przez czas trwania zaklęcia twoje ataki pięściami tracą Wadę Tępa, liczą się jako Magiczne, zyskują premię do Obrażeń równą Bonusowi z Siły Woli oraz Zaletę Druzgocząca. Każdy trafiony otrzymuje +1 Stan Podpalenie. Możesz też wykonać Przeciwstawny Test Broni Białej (Bijatyka), jak przy zaklęciu dotykowym, by samym dotknięciem zadać celowi 1 Stan Podpalenie.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 47
+    },
+    {
+      "name": "Płomienie Azgorh",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Specjalny",
+      "target": "Specjalny",
+      "duration": "Natychmiast",
+      "description": "Ogień tryska z twoich oczu i ust, a ziemia wybucha magmą. Natychmiast wykonujesz atak Zionięciem, jak przy wydaniu 2 Przewag na aktywację tej Cechy Stworzenia. Wybierz 1 widoczny cel w odległości do 20 + Bonus z Siły metrów. Trafione zostają wszystkie postacie w promieniu tylu metrów od celu, ile wynosi twój Bonus z Siły, oraz wszystkie między tobą a celem. Jest to magiczny pocisk o Obrażeniach równych twojemu Bonusowi z Siły. Wszystko, co łatwopalne, staje w ogniu, a każde trafione stworzenie otrzymuje tyle Stanów Podpalenie, ile wynosi PS.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Płonąca skóra",
+      "lore": "Hashuta",
+      "cn": 9,
+      "range": "Dotyk",
+      "target": "Specjalny",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Piekielne płomienie wnikają w ciało jednego celu, a jego skóra żarzy się do czerwoności. Cel zyskuje tyle PP we wszystkich lokacjach, ile wynosi Bonus z Siły Woli, Cechę Stworzenia Ochrona (8+) przeciw metalowym pociskom oraz Cechę Stworzenia Nie Czuje Bólu. Metalowa broń, którą zaatakowano cel, otrzymuje 1 Uszkodzenie. Broń wykonana głównie z drewna (pałki, kije, improwizowana) otrzymuje 2 Uszkodzenia.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Piekielny młot",
+      "lore": "Hashuta",
+      "cn": 12,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły)",
+      "duration": "Natychmiast",
+      "description": "Objawiasz moc Hashuta jako ogromny, płonący czarny młot z głową byka. Jest to magiczny pocisk. Trafieni otrzymują Obrażenia +10, 1 Stan Oszołomienie, Stan Powalenie i tyle Stanów Podpalenie, ile wynosi twój Bonus z Siły.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Burza lawy",
+      "lore": "Hashuta",
+      "cn": 7,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Sile)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Wypełniasz powietrze kulami roztopionej lawy w liczbie równej Bonusowi z Siły. Kule powstają co 2 metry, mają 1 metr szerokości i wysokości i unoszą się 1 metr nad ziemią. Każdy trafiony kulą otrzymuje 1 Stan Podpalenie i trafienie o Obrażeniach równych Bonusowi z Siły Woli (jak magiczny pocisk), a trzymana przez niego broń i noszony pancerz otrzymują 1 Uszkodzenie. Na początku swojej następnej Tury możesz Akcją zdetonować wszystkie kule: każda wybucha w Obszarze 2 metrów i zadaje każdemu stworzeniu Obrażenia +3 (jak magiczny pocisk), 1 Stan Podpalenie oraz 1 Uszkodzenie broni i pancerza. Za każde +2 PS możesz zwiększyć liczbę kul o Bonus z Siły.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Sadzawka magmy",
+      "lore": "Hashuta",
+      "cn": 8,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Natychmiast",
+      "description": "Roztapiasz się w płynną lawę i spływasz w głąb ziemi. Pojawiasz się na początku następnej Rundy w dowolnym miejscu w odległości do tylu metrów, ile wynosi twoja Siła Woli. Wrogowie, z którymi jesteś Związany Walką w chwili zniknięcia lub pojawienia się, otrzymują Stan Podpalenie, a ich broń i pancerz otrzymują 1 Uszkodzenie. Zaklęcie nie pozwala przejść przez wodę, ale pozwala przejść przez kamień. Za każde +2 PS możesz zwiększyć odległość o tyle metrów, ile wynosi twoja Siła Woli.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Cień Hashuta",
+      "lore": "Hashuta",
+      "cn": 10,
+      "range": "Liczba metrów równa Sile",
+      "target": "Specjalny",
+      "duration": "Natychmiast",
+      "description": "Obok ciebie gęstnieje cienista postać Hashuta, która szarżuje na jeden cel. Cienisty byk ma Rozmiar (Wielki), Cechę Rogi, Siłę równą twojej Sile +30 oraz Walkę Wręcz i Broń Białą (Bijatyka) równe twoim. Atakuje wręcz wszystkie postacie między sobą a celem oraz sam cel. Udane trafienie zadaje Obrażenia równe jego Bonusowi z Siły +4, z uwzględnieniem modyfikatorów Rozmiaru. Po ataku na główny cel byk znika.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Klątwa czarnoksiężnika",
+      "lore": "Hashuta",
+      "cn": 16,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Specjalny",
+      "duration": "Liczba dni równa Bonusowi z Siły",
+      "description": "Wróg zaczyna powoli zamieniać się w kamień, od stóp ku górze. W każdej godzinie trwania zaklęcia cel musi zdać Przeciętny (+20) Test Wytrzymałości, inaczej otrzymuje trwałą karę -5 do Zwinności. Gdy jego Zwinność spadnie do 0 lub niżej, każdy kolejny nieudany Test obniża Szybkość o 1. Gdy Szybkość spadnie do 0, cel na zawsze zamienia się w kamienny posąg. Jeśli przetrwa klątwę, a nie została ona rozproszona, trwale zachowuje otrzymane kary.",
+      "source": "Warriors of Chaos (nieoficjalny)",
+      "page": 48
+    },
+    {
+      "name": "Kąsający Wiatr",
+      "lore": "Lodu",
+      "cn": 10,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Magiczny pocisk. Każdy między Tobą a celem, w promieniu 2 metrów od toru pocisku, otrzymuje Obrażenia +6 od odłamków lodu. Kto straci od zaklęcia 5 lub więcej Żywotności, zyskuje Oszołomienie i musi zdać Test Odporności (+0), inaczej otrzymuje Powalenie.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Zamieć",
+      "lore": "Lodu",
+      "cn": 12,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Sile Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Wytrzymałości",
+      "description": "Wir śniegu i lodu. Wszyscy w obszarze (także sojusznicy) otrzymują co Rundę BSW + BWt Obrażeń ignorujących pancerz, widzą najwyżej na 6 metrów, mają −20 do Testów Umiejętności Strzeleckich i Zwinności, a ich Ruch spada o połowę. Dostrzeżenie dalekich celów może wymagać Testu Percepcji (ustala MG).",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Chłód",
+      "lore": "Lodu",
+      "cn": 4,
+      "range": "Dotyk",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "1 dzień",
+      "description": "Temperatura w obszarze spada do mrozu: widać oddech, a woda od razu zamarza.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Lodowaty Głos",
+      "lore": "Lodu",
+      "cn": 4,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba minut równa wartości Ogłady",
+      "description": "Masz +20 do Testów Targowania, Zastraszania i Dowodzenia, ale −20 do Testów Charyzmy, Występów i Plotkowania.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Kryształowy Płaszcz",
+      "lore": "Lodu",
+      "cn": 7,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Okrywa Cię lodowa mgła. Każdy w promieniu tylu metrów, ile wynosi Twój BWt, ma −10 do Testów Walki Wręcz, Umiejętności Strzeleckich i Zwinności. Żywa istota, która chce zaatakować Cię wręcz, musi zdać Test Odporności (+20), inaczej traci Akcję w następnej Rundzie; nie dotyczy to stworzeń z Cechą Stworzenia Ożywieniec lub Demoniczny. Za każde +2 PS Test Odporności jest trudniejszy o kolejne −10, najwyżej do −50.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Śmiertelny Szron",
+      "lore": "Lodu",
+      "cn": 13,
+      "range": "Dotyk",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Dotknięty cel musi zdać Test Odporności (−20). Porażka: otrzymuje 1k10 + BSW Obrażeń tyle razy, ile wynosi Twój BWt, z pominięciem pancerza i BWt celu. Sukces: tylko połowa tych Obrażeń. Jeśli Żywotność celu spadnie do 0, zamienia się on w posąg z lodu.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Mroźna Klinga",
+      "lore": "Lodu",
+      "cn": 5,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "W Twojej dłoni powstaje ostrze z lodu o dowolnym kształcie: magiczna broń o Obrażeniach BS + BSW. Kto straci od jednego ciosu 5 lub więcej Żywotności, otrzymuje Oszołomienie. Klinga znika, gdy ją puścisz. Za każde +3 PS możesz dodać jej 1 Zaletę na czas zaklęcia.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Postać Frostfienda",
+      "lore": "Lodu",
+      "cn": 16,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Specjalny",
+      "description": "Zmieniasz się wraz z ekwipunkiem we frostfienda, wielkiego, białofutrego stwora o skrzydłach nietoperza. Zachowujesz własną Inteligencję i Siłę Woli, resztę cech i Cechy Stworzenia bierzesz od niego. Pazury mają Zalety Rąbiąca i Druzgocząca. Nie możesz mówić, rzucać zaklęć ani używać broni. Kończy się, gdy otrzymasz Ranę Krytyczną, zaśniesz lub sam je przerwiesz. Za każde +3 PS: jedna dodatkowa Cecha Stworzenia. Frostfiend: Sz 6, WW 60, US 0, S 55, Wt 45, I 30, Zw 65, Zr 35, Int 30, SW 85, Ogd 15, Żyw 42; Broń +9, Doświadczony Wędrowiec (Śniegi), Latanie (60), Niewrażliwość (Zimno), Pancerz 3, Rozmiar (Duży), Strach (2), Ugryzienie +8, Widzenie w Mroku. Opcjonalnie: Dekoncentrujący, Duży, Elita, Furia, Szał Bojowy, Twardy, Twardziel.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Gradobicie",
+      "lore": "Lodu",
+      "cn": 7,
+      "range": "Liczba metrów równa Wytrzymałości",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Wytrzymałości",
+      "description": "Z nieba spadają bryły lodu. Wszyscy w obszarze otrzymują BSW + BWt Obrażeń za każdą spędzoną tam Rundę, mają −20 do Testów Umiejętności Strzeleckich i Zwinności, a ich Ruch spada o połowę. W czasie trwania możesz wykonać Test Języka (Magiczny), by przesunąć Gradobicie o 2 metry za każdy PS.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 45,
+      "optional": "nacje"
+    },
+    {
+      "name": "Jastrzębie Miski",
+      "lore": "Lodu",
+      "cn": 9,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Lodowe duchy krążą nad obszarem z przeraźliwym krzykiem. Wszystkie stworzenia w obszarze wykonują co Rundę Test przeciw Strachowi (1), póki zaklęcie działa albo póki go nie obleją. Pech daje tyle poziomów Paniki, ile wynosi ujemny PS. Za każde +3 PS wartość Strachu rośnie o 1.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Pocałunek Lodowej Panny",
+      "lore": "Lodu",
+      "cn": 6,
+      "range": "Liczba metrów równa Bonusowi z Wytrzymałości",
+      "target": "Specjalny",
+      "duration": "Natychmiast",
+      "description": "Wykonujesz od razu atak mroźnym oddechem, jak przy wydaniu 2 Punktów Przewagi na Cechę Stworzenia Zionięcie. To magiczny pocisk o Obrażeniach równych Twojemu BWt, ignorujących pancerz. Jeśli Żywotność celu spadnie do 0, zamienia się on w posąg z lodu.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Tafla Lodu",
+      "lore": "Lodu",
+      "cn": 6,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Specjalny",
+      "description": "Cienka warstwa lodu pokrywa ziemię przed Tobą. Kto chce się po niej poruszyć, musi za każdym razem zdać Test Zwinności (−10): porażka to Powalenie i utrata reszty Tury, sukces pozwala działać normalnie, ale z połową Ruchu.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Wieczna Zmarzlina",
+      "lore": "Lodu",
+      "cn": 10,
+      "range": "Ty",
+      "target": "Obszarowy (liczba metrów równa Wytrzymałości)",
+      "duration": "Liczba dni równa Bonusowi z Wytrzymałości",
+      "description": "Ciężki szron zmienia obszar w teren śnieżny, na którym nie da się poruszać szybciej niż marszem. Tylko w Rundzie rzucenia wszyscy w obszarze (także sojusznicy) otrzymują 1k10 + BSW Obrażeń ignorujących pancerz i muszą zdać Test Odporności (+0), inaczej tracą następną Akcję. Po minucie zamarza cała woda w obszarze.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Burza Odłamków",
+      "lore": "Lodu",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Natychmiast",
+      "description": "Ciskasz w cel tyle odłamków lodu, ile wynosi Twój BSW. Każdy to magiczny pocisk o Obrażeniach +2. Za każde +2 PS: jeszcze jeden pocisk w ten sam cel.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Wezwanie Shoiki",
+      "lore": "Lodu",
+      "cn": 16,
+      "range": "Liczba metrów równa Wytrzymałości",
+      "target": "Obszarowy (liczba metrów równa Wytrzymałości)",
+      "duration": "Liczba Rund równa Bonusowi z Inteligencji",
+      "description": "Z ziemi wyrastają sześciometrowe lodowe macki (w oryginale 20 stóp). Stworzenia o Rozmiarze Duży lub mniejszym mają w obszarze połowę Ruchu i co Rundę muszą zdać Test Zwinności (+0), inaczej macki oplatają je, zadając BS+4 Obrażeń ignorujących pancerz i Pochwycenie (uwolnienie: Przeciwstawny Test Siły). Większe stworzenia macki tylko atakują. Macka ma Walkę Wręcz równą Twojej Sile Woli i Siłę równą Twojej Inteligencji.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Marsz przez Bezkresny Step",
+      "lore": "Lodu",
+      "cn": 7,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "Liczba godzin równa Bonusowi z Wytrzymałości",
+      "description": "Jesteś całkowicie odporny na skutki mrozu i na Obrażenia od ataków zimnem.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Ściana Lodu",
+      "lore": "Lodu",
+      "cn": 6,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (specjalny)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Tworzysz ścianę lodu szeroką na BSW metrów, wysoką na BInt metrów i grubą na 2 metry. Zasłania widok, ma BWt 5 i Żywotność 10 × Twój BWt; ogień zadaje jej podwójne Obrażenia. Nie może przechodzić przez miejsca wydzielające ciepło, np. żywe ciała lub ogień (ustala MG). Za każde +2 PS ściana jest dłuższa o BSW metrów.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Zimowy Marsz",
+      "lore": "Lodu",
+      "cn": 3,
+      "range": "Ty",
+      "target": "Ty",
+      "duration": "1 dzień",
+      "description": "Śnieg i lód nie zmniejszają Twojego Ruchu, a zimna pogoda, w tym zamiecie w podróży, nie daje Ci kar ani innych złych skutków.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 46,
+      "optional": "nacje"
+    },
+    {
+      "name": "Klątwa Dżina",
+      "lore": "Pustyni",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Liczba dni równa Bonusowi z Inteligencji",
+      "description": "Cel ma −10 do wszystkich Testów, oprócz innych modyfikatorów, i nie może wydawać Punktów Szczęścia. Jego niemagiczne pancerz i broń rozsypują się w proch przy następnym uderzeniu, które przyjmą.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Tańczący Bułat",
+      "lore": "Pustyni",
+      "cn": 6,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "1",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Płonący bułat, magiczny pocisk o Obrażeniach +8. Trafiony otrzymuje 1 poziom Podpalenia, a nieumarły dodatkowo BInt Obrażeń i Powalenie. Za każde +2 PS: kolejny 1 poziom Podpalenia.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Latający Sługa",
+      "lore": "Pustyni",
+      "cn": 6,
+      "range": "Liczba metrów równa Bonusowi z Siły Woli",
+      "target": "1",
+      "duration": "Liczba godzin równa Bonusowi z Ogłady",
+      "description": "Ożywiasz dywan, kilim, linę lub miotłę i latasz na nich, mając Cechę Stworzenia Latanie (60). Przedmiot ma Żywotność i Obciążenie równe BSW + BInt; przy 0 Żywotności znów jest martwy. Za każde +2 PS: Żywotność i Obciążenie większe o BSW.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Fatamorgana",
+      "lore": "Pustyni",
+      "cn": 5,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Specjalny",
+      "duration": "Liczba Rund równa Bonusowi z Inteligencji",
+      "description": "Tworzysz iluzję, np. góry złota albo kopii siebie i towarzyszy. Zwodzi ona każdego bez Talentu Percepcja Magiczna; mający ten Talent zauważa złudzenie po udanym Teście Percepcji (−10), ale przejrzeć je można tylko przez rozproszenie zaklęcia. Iluzoryczne kopie walczą jak prawdziwe, lecz nie zadają ani nie otrzymują Obrażeń; liczą się do przewagi liczebnej. Kto z nimi walczy, musi zdać Test Siły Woli (−20), inaczej traktuje je jak prawdziwe.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Podmuch Piasku",
+      "lore": "Pustyni",
+      "cn": 9,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Natychmiast",
+      "description": "Z Twoich ust wyrywa się burza piasku, magiczny pocisk o Obrażeniach +6 ignorujących pancerz. Każdy trafiony otrzymuje Oślepienie i musi zdać Test Odporności (+0), inaczej otrzymuje też Powalenie.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Burza Piaskowa",
+      "lore": "Pustyni",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Sile Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Inteligencji",
+      "description": "Wszyscy w obszarze oprócz Ciebie mają −30 do Testów Percepcji, widzą najwyżej na 4 metry i nie mogą używać broni miotanej ani strzeleckiej. Za każde +2 PS jeden sojusznik jest odporny na skutki burzy.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Przywołanie Dżina",
+      "lore": "Pustyni",
+      "cn": 12,
+      "range": "Liczba metrów równa Bonusowi z Siły Woli",
+      "target": "Specjalny",
+      "duration": "Liczba minut równa Bonusowi z Siły Woli",
+      "description": "Pojawia się dżin. Wykonaj z nim Test Przeciwstawny Splatanie Magii / Siła Woli. Wygrana: słucha Twoich rozkazów i znika po upływie czasu. Przegrana: atakuje Ciebie i trzeba go zniszczyć. Za każde +2 PS dodajesz mu jedną Cechę opcjonalną, którą zachowa także jako wróg. Żywioł (1k10): 1 Światło – ataki fizyczne z Zaletami Przebijająca i Druzgocząca przeciw demonom; 2 Metal – +5 Punktów Pancerza; 3 Życie – Regeneracja; 4 Niebiosa – Zionięcie +5 (Błyskawica); 5 Cień – Zionięcie +5 (Dym); 6 Śmierć – ataki fizyczne z Zaletami Przebijająca i Druzgocząca przeciw nieumarłym; 7 Ogień – Zionięcie +5 (Ogień); 8 Zwierzęta – Szał Bojowy; 9 Lód – Zionięcie +5 (Mróz); 10 Dhar – Groza (3). Przy rzucaniu zaklęć dżina działają zasady danej Tradycji. Dżin: Sz 6, WW 60, US 60, S 40, Wt 55, I 60, Zw 40, Zr 40, Int 65, SW 70, Ogd 60, Żyw 25; Broń +9, Latanie (60), Magiczny, Nie Czuje Bólu, Przebiegły, Rzucanie Czarów (Żywioł), Sprytny, Widzenie w Mroku, Zionięcie (Żywioł). Opcjonalnie: Czempion, Duży, Elita, Eteryczny, Furia, Rozmiar (Duży), Strzelanie +8 (150), Szybki, Twardy, Twardziel.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 48,
+      "optional": "nacje"
+    },
+    {
+      "name": "Słoneczna Włócznia",
+      "lore": "Pustyni",
+      "cn": 8,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Specjalny",
+      "duration": "Natychmiast",
+      "description": "Z Twoich oczu strzela promień, magiczny pocisk o Obrażeniach +12. Trafia pierwsze stworzenie na drodze; jeśli straci ono choć 1 punkt Żywotności, otrzymuje 1 poziom Podpalenia, a promień leci dalej i tak samo trafia kolejne cele, za każdym razem z Obrażeniami o 1 mniejszymi. Gdy nie zada Ran, zaklęcie się kończy. Minimum 1 Rany obowiązuje tylko dla pierwszego celu.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 49,
+      "optional": "nacje"
+    },
+    {
+      "name": "Ruchome Piaski",
+      "lore": "Pustyni",
+      "cn": 10,
+      "range": "Liczba metrów równa Sile Woli",
+      "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
+      "duration": "Liczba Rund równa Bonusowi z Siły Woli",
+      "description": "Ziemia pod celami zamienia się w ruchome piaski. Każdy w obszarze musi zdać Test Zwinności (−30), inaczej ma Powalenie, póki tam pozostaje; Test można powtarzać na koniec każdej Rundy. Gdy zaklęcie się kończy, wciąż uwięzieni zdają Test Zwinności (−20), inaczej toną i giną. Działa na cele o Rozmiarze Duży lub mniejszym i tylko na odpowiednim gruncie, np. piasku lub ziemi. Za każde +2 PS możesz skrócić czas trwania o 1 Rundę.",
+      "source": "Nacje Ludzkości (nieoficjalny)",
+      "page": 49,
+      "optional": "nacje"
     }
   ]
 }

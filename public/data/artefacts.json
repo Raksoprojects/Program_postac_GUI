@@ -745,7 +745,12 @@
      "min": 65,
      "max": 69,
      "name": "Moc miejsca",
-     "text": "Ramiona — strącasz rękami zwykłe pociski; korpus — Cecha Regeneracja; głowa — Punktem Bohatera odbijasz Trafienie Krytyczne w głowę; nogi — nie działają na ciebie zaklęcia i efekty ograniczające ruch; tarcza — Zaleta Łamacz mieczy."
+     "text": "Ramiona — strącasz rękami zwykłe pociski; korpus — Cecha Regeneracja; głowa — Punktem Determinacji odbijasz Trafienie Krytyczne w głowę; nogi — nie działają na ciebie zaklęcia i efekty ograniczające ruch; tarcza — Zaleta Łamacz mieczy.",
+     "variants": {
+      "domowe": {
+       "text": "[dom] Ramiona — strącasz rękami zwykłe pociski; korpus — Cecha Regeneracja; głowa — Punktem Szczęścia odbijasz Trafienie Krytyczne w głowę; nogi — nie działają na ciebie zaklęcia i efekty ograniczające ruch; tarcza — Zaleta Łamacz mieczy."
+      }
+     }
     },
     {
      "min": 70,
@@ -1656,10 +1661,15 @@
      "min": 51,
      "max": 55,
      "name": "Pierścień Hartu",
-     "text": "+10 do Siły Woli i dodatkowy Punkt Bohatera na sesję.",
+     "text": "+10 do Siły Woli i dodatkowy Punkt Determinacji na sesję.",
      "effects": {
       "chars": {
        "SW": 10
+      }
+     },
+     "variants": {
+      "domowe": {
+       "text": "[dom] +10 do Siły Woli i dodatkowy Punkt Szczęścia na sesję."
       }
      }
     },
@@ -1667,8 +1677,13 @@
      "min": 56,
      "max": 60,
      "name": "Pierścień Wahania",
-     "text": "Przeklęty: −1 Punkt Bohatera, −10 do Inicjatywy w walce, tylko jeden atak w Turze; za to +1 Punkt Szczęścia, +10 do Zręczności i +20 do Percepcji; −10 do Zwinności i Opanowania.",
-     "cursed": true
+     "text": "Przeklęty: −1 Punkt Determinacji, −10 do Inicjatywy w walce, tylko jeden atak w Turze; za to +1 Punkt Szczęścia, +10 do Zręczności i +20 do Percepcji; −10 do Zwinności i Opanowania.",
+     "cursed": true,
+     "variants": {
+      "domowe": {
+       "text": "[dom] Przeklęty: −10 do Inicjatywy w walce, tylko jeden atak w Turze; za to +10 do Zręczności i +20 do Percepcji; −10 do Zwinności i Opanowania. Punkty Szczęścia bez zmian: podręcznikowe −1 Determinacji i +1 Szczęścia się znoszą."
+      }
+     }
     },
     {
      "min": 61,
@@ -2200,7 +2215,12 @@
      "min": 81,
      "max": 85,
      "name": "Nasiono Odrodzenia",
-     "text": "Punktem Bohatera włączasz Cechę Regeneracja."
+     "text": "Punktem Determinacji włączasz Cechę Regeneracja.",
+     "variants": {
+      "domowe": {
+       "text": "[dom] Punktem Szczęścia włączasz Cechę Regeneracja."
+      }
+     }
     },
     {
      "min": 86,
@@ -4250,8 +4270,13 @@
     "min": 43,
     "max": 44,
     "name": "Delikatność",
-    "text": "Nie możesz używać Punktów Determinacji.",
-    "duration": "1k10 sesji"
+    "text": "Nie możesz używać Punktów Bohatera.",
+    "duration": "1k10 sesji",
+    "variants": {
+     "domowe": {
+      "text": "[dom] Nie możesz wydawać Punktów Przeznaczenia na „Odrzucam cię!” ani „Nie zawiodę!”."
+     }
+    }
    },
    {
     "min": 45,
@@ -4299,8 +4324,13 @@
     "min": 57,
     "max": 58,
     "name": "Chwiejność",
-    "text": "Tracisz wszystkie Punkty Bohatera do końca klątwy.",
-    "duration": "1k10 sesji"
+    "text": "Tracisz wszystkie Punkty Determinacji do końca klątwy.",
+    "duration": "1k10 sesji",
+    "variants": {
+     "domowe": {
+      "text": "[dom] Do końca klątwy nie możesz wydawać Punktów Szczęścia na efekty przejęte z Determinacji (niewrażliwość na Psychologię, ignorowanie modyfikatorów Ran Krytycznych, usunięcie Stanu)."
+     }
+    }
    },
    {
     "min": 59,

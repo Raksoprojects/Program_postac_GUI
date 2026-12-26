@@ -81,6 +81,7 @@
       "skills": [
         "Broń Biała (Podstawowa)",
         "Język (Khazalid)",
+        "Odporność",
         "Opanowanie",
         "Mocna Głowa",
         "Rzemiosło (Dowolne)",
@@ -142,7 +143,7 @@
       },
       "woundsIncludeStrength": true,
       "fate": 0,
-      "resilience": 1,
+      "resilience": 0,
       "extraPoints": 2,
       "movement": 5,
       "skills": [
@@ -176,7 +177,7 @@
       },
       "woundsIncludeStrength": true,
       "fate": 0,
-      "resilience": 1,
+      "resilience": 0,
       "extraPoints": 2,
       "movement": 5,
       "skills": [

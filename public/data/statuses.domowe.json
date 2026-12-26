@@ -1,0 +1,471 @@
+{
+  "note": "Zasady domowe [dom], HR-024: Status jako Pozycja / Dochód. Tylko poziomy inne niż w podręczniku. status = Pozycja, income = Dochód, gdy inny niż Pozycja, extra = dopisek. Dochód ryzykowny: rzut jak za Status o 2 szczeble wyższy, potem Test Kradzieży, Zastraszania, Hazardu albo Oszustwa; porażka: połowa, porażka z dubletem: nic. Jałmużna: Test Charyzmy albo Plotkowania, 1k10 p za każde 2 PS. Źródło: Skarbiec (data/audyt.json), Kompendium MG s. 11–12.",
+  "levels": {
+    "Aptekarka|1": {
+      "status": "Brąz 3",
+      "income": "Brąz 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Czarodziej|2": {
+      "status": "Srebro 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Inżynier|1": {
+      "status": "Brąz 4",
+      "income": "Brąz 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Inżynier|2": {
+      "status": "Srebro 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Kapłan|1": {
+      "status": "Brąz 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Kapłan|2": {
+      "status": "Srebro 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Kapłan|3": {
+      "status": "Złoto 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Kapłan|4": {
+      "status": "Złoto 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Medyczka|1": {
+      "status": "Brąz 4",
+      "income": "Brąz 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Medyczka|4": {
+      "status": "Złoto 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Mniszka|4": {
+      "status": "Srebro 5",
+      "extra": "dochód zależnie od kultu: Shallya Brąz 2, Verena i Sigmar Złoto 1–2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Prawniczka|1": {
+      "status": "Brąz 4",
+      "income": "Brąz 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Prawniczka|4": {
+      "status": "Złoto 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Uczony|1": {
+      "status": "Brąz 3",
+      "income": "Brąz 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Uczony|4": {
+      "status": "Złoto 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Kupiec|4": {
+      "status": "Złoto 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Mieszczka|1": {
+      "status": "Brąz 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Strażnik|3": {
+      "status": "Srebro 3",
+      "income": "Srebro 2",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Strażnik|4": {
+      "status": "Złoto 1",
+      "income": "Srebro 4",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Śledczy|1": {
+      "status": "Brąz 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Żebrak|1": {
+      "status": "Brąz 0",
+      "extra": "jałmużna",
+      "source": "Skarbiec, pozycja_dochod.json; Kompendium MG s. 11"
+    },
+    "Żebrak|4": {
+      "status": "Srebro 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Artystka|1": {
+      "status": "Brąz 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Doradca|4": {
+      "status": "Złoto 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Poseł|4": {
+      "status": "Złoto 5",
+      "income": "Złoto 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Służąca|1": {
+      "status": "Srebro 1",
+      "income": "Brąz 1",
+      "extra": "+ wikt",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Służąca|2": {
+      "status": "Srebro 3",
+      "income": "Brąz 2",
+      "extra": "+ wikt",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Służąca|3": {
+      "status": "Srebro 5",
+      "income": "Brąz 3",
+      "extra": "+ wikt",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Służąca|4": {
+      "status": "Złoto 1",
+      "income": "Srebro 1",
+      "extra": "+ wikt",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Szlachcic|1": {
+      "status": "Złoto 1",
+      "extra": "dochód od Brąz 3 do Złoto 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Szpieg|3": {
+      "status": "Srebro 5",
+      "income": "Złoto 1",
+      "extra": "fundusz operacyjny, nie majątek",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Zwadźca|4": {
+      "status": "Złoto 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Chłopka|4": {
+      "status": "Brąz 5",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Górnik|2": {
+      "status": "Brąz 5",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Górnik|3": {
+      "status": "Srebro 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Zarządca|1": {
+      "status": "Srebro 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Zwiadowca|4": {
+      "status": "Srebro 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Biczownik|1": {
+      "status": "Brąz 0",
+      "extra": "jałmużna",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Biczownik|2": {
+      "status": "Brąz 0",
+      "extra": "jałmużna",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Biczownik|3": {
+      "status": "Brąz 0",
+      "extra": "jałmużna",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Biczownik|4": {
+      "status": "Brąz 0",
+      "extra": "jałmużna",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Kuglarka|4": {
+      "status": "Srebro 5",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Strażniczka Dróg|3": {
+      "status": "Srebro 4",
+      "income": "Srebro 3",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Strażniczka Dróg|4": {
+      "status": "Złoto 1",
+      "income": "Srebro 5",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Woźnica|1": {
+      "status": "Brąz 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Doker|2": {
+      "status": "Srebro 1",
+      "income": "Brąz 5",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Doker|3": {
+      "status": "Srebro 3",
+      "income": "Srebro 2",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Doker|4": {
+      "status": "Srebro 5",
+      "income": "Srebro 3",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Pirat Rzeczny|1": {
+      "status": "Brąz 2",
+      "extra": "dochód ryzykowny (z łupu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Pirat Rzeczny|2": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny (z łupu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Pirat Rzeczny|3": {
+      "status": "Brąz 5",
+      "extra": "dochód ryzykowny (z łupu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Pirat Rzeczny|4": {
+      "status": "Srebro 2",
+      "extra": "dochód ryzykowny (z łupu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Przemytniczka|1": {
+      "status": "Brąz 2",
+      "extra": "dochód ryzykowny (z przemytu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Przemytniczka|2": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny (z przemytu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Przemytniczka|3": {
+      "status": "Brąz 5",
+      "extra": "dochód ryzykowny (z przemytu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Przemytniczka|4": {
+      "status": "Srebro 2",
+      "extra": "dochód ryzykowny (z przemytu)",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Przewoźnik|1": {
+      "status": "Brąz 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Strażnik Rzeczny|2": {
+      "status": "Srebro 2",
+      "income": "Srebro 1",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Strażnik Rzeczny|3": {
+      "status": "Srebro 4",
+      "income": "Srebro 2",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Strażnik Rzeczny|4": {
+      "status": "Złoto 1",
+      "income": "Srebro 4",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Żeglarz|1": {
+      "status": "Brąz 3",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Żeglarz|2": {
+      "status": "Srebro 2",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Żeglarz|3": {
+      "status": "Srebro 4",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Banita|1": {
+      "status": "Brąz 1",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Banita|2": {
+      "status": "Brąz 2",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Banita|3": {
+      "status": "Brąz 4",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Banita|4": {
+      "status": "Srebro 2",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Czarownica|1": {
+      "status": "Brąz 1",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Czarownica|2": {
+      "status": "Brąz 2",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Czarownica|3": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Czarownica|4": {
+      "status": "Brąz 5",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Hiena Cmentarna|1": {
+      "status": "Brąz 2",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Hiena Cmentarna|2": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Hiena Cmentarna|3": {
+      "status": "Srebro 1",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Hiena Cmentarna|4": {
+      "status": "Srebro 5",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Paser|3": {
+      "status": "Srebro 5",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Paser|4": {
+      "status": "Złoto 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Rajfur|1": {
+      "status": "Brąz 1",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rajfur|2": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rajfur|3": {
+      "status": "Srebro 1",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rajfur|4": {
+      "status": "Srebro 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rekietierka|1": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rekietierka|2": {
+      "status": "Brąz 5",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rekietierka|3": {
+      "status": "Srebro 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Rekietierka|4": {
+      "status": "Srebro 5",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Szarlatan|1": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Szarlatan|2": {
+      "status": "Brąz 5",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Szarlatan|3": {
+      "status": "Srebro 2",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Szarlatan|4": {
+      "status": "Srebro 4",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Złodziej|1": {
+      "status": "Brąz 1",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Złodziej|2": {
+      "status": "Brąz 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Złodziej|3": {
+      "status": "Brąz 5",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Złodziej|4": {
+      "status": "Srebro 3",
+      "extra": "dochód ryzykowny",
+      "source": "Skarbiec, audyt; Kompendium MG s. 11–12"
+    },
+    "Kawalerzysta|3": {
+      "status": "Złoto 1",
+      "income": "Srebro 5",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Kawalerzysta|4": {
+      "status": "Złoto 2",
+      "income": "Złoto 1",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Oprych|4": {
+      "status": "Srebro 3",
+      "income": "Złoto 1",
+      "source": "Skarbiec, audyt; Kompendium MG s. 12"
+    },
+    "Żołnierz|2": {
+      "status": "Srebro 3",
+      "income": "Srebro 2",
+      "source": "Skarbiec, audyt v5.2"
+    },
+    "Żołnierz|3": {
+      "status": "Srebro 5",
+      "income": "Srebro 3",
+      "source": "Skarbiec, audyt v5.2"
+    }
+  }
+}

@@ -46,7 +46,13 @@
       "Magus Kultu Nurgle'a",
       "Magus Kultu Slaanesha",
       "Demonokowal",
-      "Wieszcz Północy"
+      "Wieszcz Północy",
+      "Krasnoludzki Inżynier",
+      "Krasnoludzki Inżynier (Pilot Przestworzy)",
+      "Krasnoludzki Prawnik",
+      "Druid z Albionu",
+      "Znachor",
+      "Lektor (Wampir)"
     ]
   },
   "Mieszczanie": {
@@ -60,7 +66,9 @@
       "Szczurołap",
       "Śledczy",
       "Żebrak",
-      "Piwowar"
+      "Piwowar",
+      "Krasnoludzki Rzemieślnik",
+      "Czarna Czapka"
     ]
   },
   "Dworzanie": {
@@ -75,7 +83,11 @@
       "Szpieg",
       "Zwadźca",
       "Than",
-      "Estetyk"
+      "Estetyk",
+      "Diestro",
+      "Płatnik",
+      "Dworka",
+      "Wampirzy Hrabia"
     ]
   },
   "Pospólstwo": {
@@ -92,7 +104,9 @@
       "Jasnowidząca",
       "Gajowy",
       "Kłusownik",
-      "Kapłan Druidzki"
+      "Kapłan Druidzki",
+      "Krasnoludzki Górnik",
+      "Góral z Albionu"
     ]
   },
   "Wędrowcy": {
@@ -112,7 +126,15 @@
       "Rogaty Łowca Taala",
       "Wojownik Cienia",
       "Skald",
-      "Najeźdźca Ungorów"
+      "Najeźdźca Ungorów",
+      "Krasnoludzki Posłaniec",
+      "Czekista",
+      "Janczar",
+      "Poskramiacz Bestii",
+      "Jinyiwei",
+      "Inquisidor",
+      "Toreador",
+      "Król Ghuli"
     ]
   },
   "Wodniacy": {
@@ -128,7 +150,9 @@
       "Żeglarz",
       "Kupiec Poszukiwacz Przygód",
       "Łupieżca Północy",
-      "Wielorybnik Norski"
+      "Wielorybnik Norski",
+      "Korsarz",
+      "Pirat z Sartosy"
     ]
   },
   "Łotry": {
@@ -149,7 +173,12 @@
       "Kapłan-Hazardzista",
       "Kapłan-Zwodziciel",
       "Kapłan-Opiekun",
-      "Nadzorca Niewolników"
+      "Nadzorca Niewolników",
+      "Jeździec Pustyni",
+      "Ronin",
+      "Ninja",
+      "Skrytobójca",
+      "Nocny Łupieżca"
     ]
   },
   "Wojownicy": {
@@ -201,7 +230,29 @@
       "Rycerz Tzeentcha",
       "Rycerz Zarazy",
       "Miażdżyciel Czaszek",
-      "Wojownik Chaosu"
+      "Wojownik Chaosu",
+      "Krasnoludzki Zabójca",
+      "Krasnoludzki Żołnierz (Toporowiec)",
+      "Krasnoludzki Żołnierz (Kusznik)",
+      "Krasnoludzki Żołnierz (Gromowładny)",
+      "Rycerz Bretonii",
+      "Zbrojny",
+      "Pielgrzym Graala",
+      "Kossar",
+      "Skrzydlaty Lansjer",
+      "Derwisz",
+      "Mameluk",
+      "Wojownik Radźput",
+      "Mnich Niebiańskiego Smoka",
+      "Święty Miecza",
+      "Samuraj",
+      "Mnich Vimto",
+      "Almogawar",
+      "Konkwistador",
+      "Kondotier",
+      "Luchador z Lustrii",
+      "Zunu",
+      "Krwawy Rycerz"
     ]
   }
 }

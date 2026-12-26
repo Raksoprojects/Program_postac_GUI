@@ -1,0 +1,152 @@
+{
+  "note": "Opcje wieku i dziedzictwa z oficjalnych podręczników ras (przekłady fanowskie, sprawdzone z wydaniem angielskim). `effects` to zmiany względem rasy; `extraPoints` to zmiana liczby Dodatkowych Punktów. Pola dodatkowe: `age` (zakres i rzut), `pastCareers` (dawne profesje i Rozwinięcia Umiejętności), `corruption` (początkowe Punkty Zepsucia), `psychology`. Pełna zasada zawsze w `text`.",
+  "options": [
+    {
+      "id": "dlugobrody",
+      "name": "Długobrody",
+      "race": "Krasnolud",
+      "source": "Podręcznik Gracza: Krasnoludy s. 50",
+      "page": 50,
+      "description": "Krasnolud, który przeżył ponad 120 lat i cieszy się wielkim szacunkiem pobratymców.",
+      "requirements": "Krasnolud w wieku co najmniej 120 lat (s. 31, 50), za zgodą MG.",
+      "effects": {
+        "fate": -1
+      },
+      "text": "Obniż Przeznaczenie i Szczęście o 1. Jeśli masz 0 Przeznaczenia, zamiast tego obniż o 1 Punkty Bohatera i Determinację. Wobec innych Krasnoludów Status z Brązu lub Srebra liczy się jako Złoto 1, a przy Złocie Pozycja rośnie o 1. Zmienia to tylko modyfikatory Testów społecznych, nie działa przy Zarabianiu (zob. też s. 133). Masz +10 do wszystkich Testów, które pozwalają uniknąć otrzymania Stanu, i do Testów usuwania Stanów. W trakcie gry: gdy dostajesz Punkt Przeznaczenia za zakończenie długiej przygody lub wątku i masz odpowiedni wiek, możesz z niego zrezygnować i zostać Długobrodym; najlepiej przy dłuższej przerwie między przygodami.",
+      "openQuestions": "Podręcznik nie podaje rzutu na wiek Długobrodego (zwykły rzut 15 + 10k10 daje najwyżej 115 lat). Nie mówi też, czy „0 Przeznaczenia” sprawdza się przed rozdaniem Dodatkowych Punktów, czy po nim (Krasnolud ma bazowo 0). Wariant domowy: kara mogłaby obniżać o 1 wspólną pulę Przeznaczenia – do decyzji MG."
+    },
+    {
+      "id": "starszy-stali",
+      "name": "Starszy Asurów – Czas Stali",
+      "race": "Wysoki elf",
+      "source": "Podręcznik Gracza: Wysokie Elfy s. 52–53",
+      "page": "52–53",
+      "description": "Pamiętasz szturm na Naggarond i najazd Groma; mogłeś też bronić Couronne albo widzieć złupienie Marienburga.",
+      "requirements": "Wysoki elf, wiek 130–210 lat (rzut: 120 + 9k10).",
+      "effects": {
+        "extraPoints": -1
+      },
+      "age": { "min": 130, "max": 210, "roll": "120 + 9k10" },
+      "pastCareers": {
+        "count": 1,
+        "chosen": 10,
+        "rolled": 15,
+        "maxPerSkill": 5
+      },
+      "text": "Za każdy przeżyty Czas (z Czasem narodzin, bez Czasu Schyłku) wyznacz profesję, którą postać wtedy wykonywała. Profesja wybrana daje 10 Rozwinięć, a wylosowana w tabeli ze s. 59 daje 15. Rozdajesz je na Umiejętności z 1. poziomu tej profesji, w jednym Czasie najwyżej 5 na jedną Umiejętność (ta sama Umiejętność z różnych Czasów się sumuje). Liczba dawnych profesji: 1. Brzemiona się kumulują: Czas Stali: Na Przeznaczenie lub Punkty Bohatera masz 1 Dodatkowy Punkt zamiast 2. Na koniec każdego tygodnia zdajesz Łatwy (+40) Test Opanowania; porażka przesuwa cię w stronę Yenlui (Jasne) (brzemię Yenlui się nie kumuluje, obowiązuje tylko to z najwcześniejszego Czasu). Pierwszeństwo skutków: Krew Aenariona, potem Yenlui, na końcu wiek (s. 53).",
+      "openQuestions": "Granice przedziałów wieku się stykają (np. 210 lat pasuje do dwóch Czasów); o Czasie narodzin decyduje gracz."
+    },
+    {
+      "id": "starszy-najazdu",
+      "name": "Starszy Asurów – Czas Najazdu",
+      "race": "Wysoki elf",
+      "source": "Podręcznik Gracza: Wysokie Elfy s. 52–53",
+      "page": "52–53",
+      "description": "Przeżyłeś Wielki Najazd Chaosu: złupienie Cothique, bitwę na Równinie Finuval, walki o Kislev.",
+      "requirements": "Wysoki elf, wiek 210–350 lat (rzut: 200 + 15k10).",
+      "effects": {
+        "extraPoints": -1
+      },
+      "age": { "min": 210, "max": 350, "roll": "200 + 15k10" },
+      "pastCareers": {
+        "count": 2,
+        "chosen": 10,
+        "rolled": 15,
+        "maxPerSkill": 5
+      },
+      "corruption": 5,
+      "text": "Za każdy przeżyty Czas (z Czasem narodzin, bez Czasu Schyłku) wyznacz profesję, którą postać wtedy wykonywała. Profesja wybrana daje 10 Rozwinięć, a wylosowana w tabeli ze s. 59 daje 15. Rozdajesz je na Umiejętności z 1. poziomu tej profesji, w jednym Czasie najwyżej 5 na jedną Umiejętność (ta sama Umiejętność z różnych Czasów się sumuje). Liczba dawnych profesji: 2. Brzemiona się kumulują: Czas Stali: Na Przeznaczenie lub Punkty Bohatera masz 1 Dodatkowy Punkt zamiast 2. Czas Najazdu: Zaczynasz grę z 5 Punktami Zepsucia. Na koniec każdego tygodnia zdajesz Przeciętny (+20) Test Opanowania; porażka przesuwa cię w stronę Yenlui (Jasne) (brzemię Yenlui się nie kumuluje, obowiązuje tylko to z najwcześniejszego Czasu). Pierwszeństwo skutków: Krew Aenariona, potem Yenlui, na końcu wiek (s. 53).",
+      "openQuestions": "Granice przedziałów wieku się stykają (np. 210 lat pasuje do dwóch Czasów); o Czasie narodzin decyduje gracz."
+    },
+    {
+      "id": "starszy-podrozy",
+      "name": "Starszy Asurów – Czas Podróży",
+      "race": "Wysoki elf",
+      "source": "Podręcznik Gracza: Wysokie Elfy s. 52–53",
+      "page": "52–53",
+      "description": "Urodziłeś się na początku rządów Bel-Hathora; mogłeś pływać z Finubarem i widzieć Wojny Wampirów.",
+      "requirements": "Wysoki elf, wiek 350–610 lat (rzut: 320 + 30k10).",
+      "effects": {
+        "extraPoints": -1
+      },
+      "age": { "min": 350, "max": 610, "roll": "320 + 30k10" },
+      "pastCareers": {
+        "count": 3,
+        "chosen": 10,
+        "rolled": 15,
+        "maxPerSkill": 5
+      },
+      "corruption": 5,
+      "text": "Za każdy przeżyty Czas (z Czasem narodzin, bez Czasu Schyłku) wyznacz profesję, którą postać wtedy wykonywała. Profesja wybrana daje 10 Rozwinięć, a wylosowana w tabeli ze s. 59 daje 15. Rozdajesz je na Umiejętności z 1. poziomu tej profesji, w jednym Czasie najwyżej 5 na jedną Umiejętność (ta sama Umiejętność z różnych Czasów się sumuje). Liczba dawnych profesji: 3. Brzemiona się kumulują: Czas Stali: Na Przeznaczenie lub Punkty Bohatera masz 1 Dodatkowy Punkt zamiast 2. Czas Najazdu: Zaczynasz grę z 5 Punktami Zepsucia. Czas Podróży: Między przygodami możesz podjąć najwyżej 1 Zajęcie, nie licząc Obowiązków i Powinności. Na koniec każdego tygodnia zdajesz Wymagający (+0) Test Opanowania; porażka daje Yenlui (Jasne) (brzemię Yenlui się nie kumuluje, obowiązuje tylko to z najwcześniejszego Czasu). Skutki Yenlui są silniejsze niż u młodszych elfów (s. 47, wiersze dla ponad 350 lat). Pierwszeństwo skutków: Krew Aenariona, potem Yenlui, na końcu wiek (s. 53).",
+      "openQuestions": "Granice przedziałów wieku się stykają (np. 210 lat pasuje do dwóch Czasów); o Czasie narodzin decyduje gracz."
+    },
+    {
+      "id": "starszy-medrca",
+      "name": "Starszy Asurów – Czas Mędrca",
+      "race": "Wysoki elf",
+      "source": "Podręcznik Gracza: Wysokie Elfy s. 52–53",
+      "page": "52–53",
+      "description": "Przeżyłeś stulecia coraz śmielszych najazdów Norsmenów, odpartych dopiero czarami.",
+      "requirements": "Wysoki elf, wiek 610–870 lat (rzut: 580 + 30k10).",
+      "effects": {
+        "extraPoints": -1
+      },
+      "age": { "min": 610, "max": 870, "roll": "580 + 30k10" },
+      "pastCareers": {
+        "count": 4,
+        "chosen": 10,
+        "rolled": 15,
+        "maxPerSkill": 5
+      },
+      "corruption": 5,
+      "psychology": [
+        "Uprzedzenie (Ludzie)"
+      ],
+      "text": "Za każdy przeżyty Czas (z Czasem narodzin, bez Czasu Schyłku) wyznacz profesję, którą postać wtedy wykonywała. Profesja wybrana daje 10 Rozwinięć, a wylosowana w tabeli ze s. 59 daje 15. Rozdajesz je na Umiejętności z 1. poziomu tej profesji, w jednym Czasie najwyżej 5 na jedną Umiejętność (ta sama Umiejętność z różnych Czasów się sumuje). Liczba dawnych profesji: 4. Brzemiona się kumulują: Czas Stali: Na Przeznaczenie lub Punkty Bohatera masz 1 Dodatkowy Punkt zamiast 2. Czas Najazdu: Zaczynasz grę z 5 Punktami Zepsucia. Czas Podróży: Między przygodami możesz podjąć najwyżej 1 Zajęcie, nie licząc Obowiązków i Powinności. Czas Mędrca: Dostajesz Cechę psychologiczną Uprzedzenie (Ludzie). Na koniec każdego tygodnia zdajesz Problematyczny (–10) Test Opanowania; porażka przesuwa cię w stronę Yenlui (Jasne) (brzemię Yenlui się nie kumuluje, obowiązuje tylko to z najwcześniejszego Czasu). Skutki Yenlui są silniejsze niż u młodszych elfów (s. 47, wiersze dla ponad 350 lat). Pierwszeństwo skutków: Krew Aenariona, potem Yenlui, na końcu wiek (s. 53).",
+      "openQuestions": "Granice przedziałów wieku się stykają (np. 210 lat pasuje do dwóch Czasów); o Czasie narodzin decyduje gracz."
+    },
+    {
+      "id": "starszy-cieni",
+      "name": "Starszy Asurów – Czas Cieni",
+      "race": "Wysoki elf",
+      "source": "Podręcznik Gracza: Wysokie Elfy s. 52–53",
+      "page": "52–53",
+      "description": "Przetrwałeś Noc Niespokojnych Umarłych. Najstarsi pamiętają królów sprzed Bel-Hathora.",
+      "requirements": "Wysoki elf, wiek od 870 lat (rzut: 840 + 30k10).",
+      "effects": {
+        "extraPoints": -2
+      },
+      "age": { "min": 870, "max": null, "roll": "840 + 30k10" },
+      "pastCareers": {
+        "count": 5,
+        "chosen": 10,
+        "rolled": 15,
+        "maxPerSkill": 5
+      },
+      "corruption": 5,
+      "psychology": [
+        "Uprzedzenie (Ludzie)"
+      ],
+      "text": "Za każdy przeżyty Czas (z Czasem narodzin, bez Czasu Schyłku) wyznacz profesję, którą postać wtedy wykonywała. Profesja wybrana daje 10 Rozwinięć, a wylosowana w tabeli ze s. 59 daje 15. Rozdajesz je na Umiejętności z 1. poziomu tej profesji, w jednym Czasie najwyżej 5 na jedną Umiejętność (ta sama Umiejętność z różnych Czasów się sumuje). Liczba dawnych profesji: 5. Brzemiona się kumulują: Czas Stali: Na Przeznaczenie lub Punkty Bohatera masz 1 Dodatkowy Punkt zamiast 2. Czas Najazdu: Zaczynasz grę z 5 Punktami Zepsucia. Czas Podróży: Między przygodami możesz podjąć najwyżej 1 Zajęcie, nie licząc Obowiązków i Powinności. Czas Mędrca: Dostajesz Cechę psychologiczną Uprzedzenie (Ludzie). Czas Cieni: Początkowe Przeznaczenie, Szczęście, Punkty Bohatera i Determinacja wynoszą 0 i nie mogą wzrosnąć podczas tworzenia postaci. Na koniec każdego tygodnia zdajesz Trudny (–20) Test Opanowania; porażka przesuwa cię w stronę Yenlui (Jasne) (brzemię Yenlui się nie kumuluje, obowiązuje tylko to z najwcześniejszego Czasu). Skutki Yenlui są silniejsze niż u młodszych elfów (s. 47, wiersze dla ponad 870 lat). Pierwszeństwo skutków: Krew Aenariona, potem Yenlui, na końcu wiek (s. 53).",
+      "openQuestions": "Granice przedziałów wieku się stykają (np. 210 lat pasuje do dwóch Czasów); o Czasie narodzin decyduje gracz. Zapis `extraPoints` –2 działa tylko dlatego, że Wysoki elf ma bazowo 0 Przeznaczenia i 0 Punktów Bohatera; regułą jest „wszystko 0”. Wariant domowy: jaka jest wtedy wspólna pula Przeznaczenia (0?) – do decyzji MG."
+    },
+    {
+      "id": "krew-aenariona",
+      "name": "Krew Aenariona",
+      "race": "Wysoki elf",
+      "source": "Podręcznik Gracza: Wysokie Elfy s. 51",
+      "page": 51,
+      "kind": "dziedzictwo",
+      "description": "Potomek pierwszego feniksowego króla: wielkie przeznaczenie i echo klątwy Khaine’a. To nie jest opcja wieku, tylko cecha wybierana przy tworzeniu postaci.",
+      "requirements": "Wysoki elf. Szansa 5% przy szlachetnym urodzeniu, w innym wypadku 1%, albo ustalenie z MG.",
+      "effects": {
+        "fate": 1,
+        "talents": [
+          "Krew Aenariona"
+        ]
+      },
+      "text": "Dostajesz Talent Krew Aenariona, a z nim 1 dodatkowy Punkt Przeznaczenia (już policzony w efektach; nie dodawać drugi raz). Na koniec każdego tygodnia zdajesz Przeciętny (+20) Test Opanowania albo dostajesz Yenlui (Mroczne). Wybierasz jedno: magiczny geniusz (zaklęcia za połowę PD) albo wojenny geniusz (za połowę PD Talenty: Bitewny Refleks, Bardzo Szybki, Szybki Refleks, Strzelec Wyborowy, Czujny, Bardzo Silny, Urodzony Wojownik). Od początku masz też zaburzenie z tabeli Szaleństwa Khaine’a (k100; opisy skutków w podręczniku podstawowym, s. 185): 01–20 Bezduszność, 21–40 Bluźniercze popędy, 41–60 Uzależnienie od adrenaliny, 61–74 Dręczące wizje, 75–89 Złe zamiary, 90–00 Bezbożny szał. Jest to Cecha psychologiczna i nie liczy się jako Mutacja (limity, zaklęcia). Pierwszeństwo: Krew Aenariona przed Yenlui i przed wiekiem (s. 53).",
+      "openQuestions": "Nazwy zaburzeń dopasowano do polskiego podręcznika podstawowego po nazwach angielskich. Wynik 75–89 („Bezbrzeżna Złośliwość”) to najpewniej Złe zamiary."
+    }
+  ]
+}

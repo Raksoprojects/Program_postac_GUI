@@ -14,7 +14,8 @@
       "note": "Zakrzywione ostrze – straszliwe cięcia, krótszy zasięg niż miecz.",
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "1 ZK"
+      "price": "1 ZK",
+      "basePrice": "3 ZK"
     },
     "Buzdygan": {
       "group": "Podstawowa",
@@ -31,7 +32,8 @@
       ],
       "enc": "1",
       "availability": "Powszechna",
-      "price": "1 ZK"
+      "price": "15 s",
+      "basePrice": "1 ZK 2 s"
     },
     "Broń improwizowana": {
       "group": "Podstawowa",
@@ -60,7 +62,8 @@
       "note": "Wzorzec, do którego porównuje się resztę broni – dobrze wyważony, zwinny w ataku i obronie.",
       "enc": "1",
       "availability": "Powszechna",
-      "price": "1 ZK"
+      "price": "1 ZK",
+      "basePrice": "3 ZK"
     },
     "Mizerykordia": {
       "group": "Podstawowa",
@@ -77,7 +80,8 @@
       "flaws": [],
       "note": "* Nadziewająca i Precyzyjna działają tylko na cel Zaskoczony lub Powalony.",
       "enc": "0",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "11 s"
     },
     "Młot jednoręczny": {
       "group": "Podstawowa",
@@ -94,7 +98,8 @@
       ],
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "1 ZK"
+      "price": "1 ZK",
+      "basePrice": "1 ZK 14 s"
     },
     "Nadziak jednoręczny": {
       "group": "Podstawowa",
@@ -111,7 +116,8 @@
       ],
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "1 ZK"
+      "price": "15 s",
+      "basePrice": "17 s"
     },
     "Nóż": {
       "group": "Podstawowa",
@@ -127,7 +133,8 @@
       "note": "Krótkie ostrza nieprzeznaczone do walki: kuchenne, myśliwskie.",
       "enc": "0",
       "availability": "Powszechna",
-      "price": "8 s"
+      "price": "8 s",
+      "basePrice": "1 s"
     },
     "Pałka": {
       "group": "Podstawowa",
@@ -144,7 +151,8 @@
       "note": "W lesie: Wydłużony Sztuka Przetrwania (+0), 7 PS.",
       "enc": "1",
       "availability": "Powszechna",
-      "price": "1 ZK"
+      "price": "4 s",
+      "basePrice": "7 p"
     },
     "Sztylet": {
       "group": "Podstawowa",
@@ -160,7 +168,8 @@
       "note": "Złamany miecz jako sztylet: Wada Niebezpieczny, jeśli brak całej rękojeści.",
       "enc": "0",
       "availability": "Powszechna",
-      "price": "16 s"
+      "price": "16 s",
+      "basePrice": "11 s"
     },
     "Topór": {
       "group": "Podstawowa",
@@ -177,7 +186,8 @@
       ],
       "enc": "1",
       "availability": "Powszechna",
-      "price": "1 ZK"
+      "price": "10 s",
+      "basePrice": "16 s"
     },
     "Puklerz": {
       "group": "Podstawowa",
@@ -196,7 +206,8 @@
       "enc": "0",
       "availability": "Powszechna",
       "shield": 1,
-      "price": "18 s 2 p"
+      "price": "18 s 2 p",
+      "basePrice": "8 s"
     },
     "Tarcza": {
       "group": "Podstawowa",
@@ -216,7 +227,8 @@
       "enc": "1",
       "availability": "Powszechna",
       "shield": 2,
-      "price": "2 ZK"
+      "price": "2 ZK",
+      "basePrice": "1 ZK 2 s"
     },
     "Tarcza duża": {
       "group": "Podstawowa",
@@ -236,7 +248,8 @@
       "enc": "3",
       "availability": "Powszechna",
       "shield": 3,
-      "price": "3 ZK"
+      "price": "3 ZK",
+      "basePrice": "1 ZK 14 s"
     },
     "Pawęż": {
       "group": "Podstawowa",
@@ -252,6 +265,7 @@
       "note": "Ustawienie: 2 Akcje, w wybranym kierunku; stoisz ≤1 m za nią. Wręcz chroni tylko z tego kierunku i tylko w 1. Rundzie walki. Jako duża tarcza: Tarcza 3, Parująca, Tępa + Ciężka, Powolna (   −30 Inicjatywy).",
       "enc": "4",
       "availability": "Rzadka",
+      "basePrice": "2 ZK 6 s",
       "shield": 5
     },
     "Kopia": {
@@ -269,7 +283,8 @@
       "note": "W Rundzie bez Szarży liczy się jako Broń Improwizowana.",
       "enc": "3",
       "availability": "Rzadka",
-      "price": "1 ZK"
+      "price": "1 ZK",
+      "basePrice": "1 ZK 2 s"
     },
     "Lanca": {
       "group": "Kawaleryjska",
@@ -285,7 +300,8 @@
       "flaws": [],
       "note": "W Rundzie bez Szarży liczy się jako Broń Improwizowana.",
       "enc": "2",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "1 ZK 2 s"
     },
     "Młot kawaleryjski": {
       "group": "Kawaleryjska",
@@ -301,7 +317,8 @@
       "note": "Pieszo: używasz Broni Białej (Dwuręcznej).",
       "enc": "3",
       "availability": "Ograniczona",
-      "price": "3 ZK"
+      "price": "3 ZK",
+      "basePrice": "3 ZK 8 s"
     },
     "Szabla": {
       "group": "Kawaleryjska",
@@ -316,7 +333,8 @@
       "flaws": [],
       "note": "Pieszo z Bronią Białą (Podstawową): Sieczna (2P). Z Bronią Białą (Szermierczą): zostaje Sieczna (1P).",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "5 ZK 2 s"
     },
     "Floret": {
       "group": "Szermiercza",
@@ -335,7 +353,8 @@
       ],
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "5 ZK"
+      "price": "5 ZK",
+      "basePrice": "10 ZK 5 s"
     },
     "Rapier": {
       "group": "Szermiercza",
@@ -351,7 +370,8 @@
       "flaws": [],
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "5 ZK"
+      "price": "5 ZK",
+      "basePrice": "13 ZK 15 s"
     },
     "Szpada": {
       "group": "Szermiercza",
@@ -368,7 +388,8 @@
       "flaws": [],
       "note": "Sportowa szpada (tępy czubek i krawędzie) ma dodatkowo Wadę Tępa.",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "10 ZK 5 s"
     },
     "Pięści i kopniaki": {
       "group": "Bijatyka",
@@ -397,7 +418,8 @@
         "Tępy"
       ],
       "enc": "0",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "basePrice": "7 s"
     },
     "Garota": {
       "group": "Bijatyka",
@@ -416,7 +438,8 @@
       ],
       "note": "Wykonanie w mieście: Wydłużony Rzemiosło (+0), 5 PS.",
       "enc": "0",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "basePrice": "2 s"
     },
     "Kastet": {
       "group": "Bijatyka",
@@ -430,7 +453,8 @@
       "note": "Wykonanie w mieście: Wydłużony Rzemiosło (+0), 10 PS.",
       "enc": "0",
       "availability": "Powszechna",
-      "price": "2 s 6 p"
+      "price": "2 s 6 p",
+      "basePrice": "3 s"
     },
     "Kolczasta rękawica": {
       "group": "Bijatyka",
@@ -447,7 +471,8 @@
       ],
       "note": "Może być częścią zbroi płytowej – liczy się Obc. samej zbroi.",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "3 ZK 8 s"
     },
     "Tłuk": {
       "group": "Bijatyka",
@@ -465,7 +490,8 @@
       ],
       "note": "Wykonanie w mieście: Wydłużony Rzemiosło (+0), 15 PS.",
       "enc": "0",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "basePrice": "2 s"
     },
     "Zamykana rękawica": {
       "group": "Bijatyka",
@@ -480,7 +506,8 @@
       ],
       "note": "Gdy miałbyś upuścić trzymany przedmiot, nie upuszczasz go – ale masz −20 do Testów z nim, póki trwa efekt (min. 1 Tura). Kolejny taki efekt w tym czasie – upuszczasz.",
       "enc": "1",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "1 ZK 14 s"
     },
     "Cep bojowy": {
       "group": "Korbacz",
@@ -499,7 +526,8 @@
       "note": "Bez Umiejętności Broń Biała (Korbacze): Wada Niebezpieczny, brak Zalet.",
       "enc": "1",
       "availability": "Powszechna",
-      "price": "10 s"
+      "price": "10 s",
+      "basePrice": "14 s"
     },
     "Kiścień": {
       "group": "Korbacz",
@@ -519,7 +547,8 @@
       "note": "Bez Umiejętności Broń Biała (Korbacze): Wada Niebezpieczny, brak Zalet.",
       "enc": "2",
       "availability": "Rzadka",
-      "price": "3 ZK"
+      "price": "3 ZK",
+      "basePrice": "3 ZK 8 s"
     },
     "Korbacz": {
       "group": "Korbacz",
@@ -536,7 +565,8 @@
       "note": "Bez Umiejętności Broń Biała (Korbacze): Wada Niebezpieczny, brak Zalet.",
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "2 ZK"
+      "price": "2 ZK",
+      "basePrice": "1 ZK 14 s"
     },
     "Lewak": {
       "group": "Parująca",
@@ -552,7 +582,8 @@
       "note": "Bez Broni Białej (Parującej) to zwykły sztylet – traci Zaletę Parujący.",
       "enc": "0",
       "availability": "Rzadka",
-      "price": "1 ZK"
+      "price": "1 ZK",
+      "basePrice": "1 ZK 2 s"
     },
     "Łamacz mieczy": {
       "group": "Parująca",
@@ -568,7 +599,8 @@
       "flaws": [],
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "1 ZK 2 s 6 p"
+      "price": "1 ZK 2 s 6 p",
+      "basePrice": "1 ZK 6 s"
     },
     "Obciążona sieć": {
       "group": "Parująca",
@@ -590,6 +622,7 @@
       "note": "Trafiony dostaje Pochwycenie z Siłą 55.",
       "enc": "1",
       "availability": "Rzadka",
+      "basePrice": "2 ZK 6 s",
       "shield": 1
     },
     "Płaszcz": {
@@ -608,7 +641,8 @@
       ],
       "note": "Trafiony dostaje Pochwycenie z Siłą 25.",
       "enc": "1",
-      "availability": "Powszechna"
+      "availability": "Powszechna",
+      "basePrice": "1 ZK 19 s"
     },
     "Halabarda": {
       "group": "Drzewcowa",
@@ -624,7 +658,8 @@
       "flaws": [],
       "enc": "3",
       "availability": "Powszechna",
-      "price": "2 ZK"
+      "price": "2 ZK",
+      "basePrice": "1 ZK 12 s"
     },
     "Kostur": {
       "group": "Drzewcowa",
@@ -641,7 +676,8 @@
       "note": "W lesie: Wydłużony Sztuka Przetrwania (+0), 20 PS.",
       "enc": "2",
       "availability": "Powszechna",
-      "price": "3 s"
+      "price": "3 s",
+      "basePrice": "7 p"
     },
     "Łapacz": {
       "group": "Drzewcowa",
@@ -657,7 +693,8 @@
       "flaws": [],
       "note": "Wersja sprężynowa (4 ZK): +20 do Siły Pochwycenia.",
       "enc": "3",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "basePrice": "2 ZK 6 s"
     },
     "Partyzana / glewia": {
       "group": "Drzewcowa",
@@ -672,7 +709,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "1 ZK 12 s"
     },
     "Pika": {
       "group": "Drzewcowa",
@@ -688,7 +726,8 @@
       "note": "Ogromna: wiąże walką wrogów do 6 m.",
       "enc": "4",
       "availability": "Rzadka",
-      "price": "18 s"
+      "price": "18 s",
+      "basePrice": "18 s"
     },
     "Sierpak": {
       "group": "Drzewcowa",
@@ -703,7 +742,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "1 ZK 2 s"
     },
     "Szydło": {
       "group": "Drzewcowa",
@@ -719,7 +759,8 @@
       "flaws": [],
       "note": "Bardzo długa: wiąże walką wrogów do 4 m.",
       "enc": "2",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "1 ZK 12 s"
     },
     "Topór drzewcowy": {
       "group": "Drzewcowa",
@@ -734,7 +775,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Ograniczona"
+      "availability": "Ograniczona",
+      "basePrice": "2 ZK 6 s"
     },
     "Włócznia": {
       "group": "Drzewcowa",
@@ -750,7 +792,8 @@
       "note": "Bardzo długa: wiąże walką wrogów do 4 m.",
       "enc": "2",
       "availability": "Powszechna",
-      "price": "15 s"
+      "price": "15 s",
+      "basePrice": "16 s"
     },
     "Flamberg": {
       "group": "Dwuręczna",
@@ -766,7 +809,8 @@
       ],
       "flaws": [],
       "enc": "3",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "51 ZK"
     },
     "Miecz dwuręczny": {
       "group": "Dwuręczna",
@@ -782,7 +826,8 @@
       "flaws": [],
       "enc": "3",
       "availability": "Ograniczona",
-      "price": "10 ZK"
+      "price": "10 ZK",
+      "basePrice": "17 ZK"
     },
     "Młot bojowy": {
       "group": "Dwuręczna",
@@ -799,7 +844,8 @@
       ],
       "enc": "3",
       "availability": "Powszechna",
-      "price": "3 ZK"
+      "price": "3 ZK",
+      "basePrice": "2 ZK 6 s"
     },
     "Nadziak": {
       "group": "Dwuręczna",
@@ -817,7 +863,8 @@
       ],
       "enc": "3",
       "availability": "Powszechna",
-      "price": "9 s"
+      "price": "9 s",
+      "basePrice": "1 ZK 8 s"
     },
     "Półtorak": {
       "group": "Dwuręczna",
@@ -834,7 +881,8 @@
       "note": "Z Bronią Białą (Podstawową) możesz go używać jednorącz – dostaje wtedy Wady Ciężki i Powolny.",
       "enc": "3",
       "availability": "Ograniczona",
-      "price": "8 ZK"
+      "price": "8 ZK",
+      "basePrice": "12 ZK"
     },
     "Wielki topór": {
       "group": "Dwuręczna",
@@ -852,7 +900,8 @@
       ],
       "enc": "3",
       "availability": "Powszechna",
-      "price": "4 ZK"
+      "price": "4 ZK",
+      "basePrice": "3 ZK 8 s"
     },
     "Krasnoludzki topór": {
       "group": "Podstawowa",
@@ -867,6 +916,7 @@
       "flaws": [],
       "enc": "1",
       "availability": "Powszechna",
+      "basePrice": "1 ZK 14 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 93
     },
@@ -883,6 +933,7 @@
       "flaws": [],
       "enc": "1",
       "availability": "Powszechna",
+      "basePrice": "1 ZK 14 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 93
     },
@@ -904,6 +955,7 @@
       ],
       "enc": "2",
       "availability": "Bardzo rzadka",
+      "basePrice": "5 ZK 13 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 93,
       "note": "Broń Zabójców (Poszukiwaczy Zguby Grimnira)."
@@ -924,6 +976,7 @@
       ],
       "enc": "3",
       "availability": "Powszechna",
+      "basePrice": "3 ZK 8 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 93
     },
@@ -940,6 +993,7 @@
       "flaws": [],
       "enc": "3",
       "availability": "Powszechna",
+      "basePrice": "3 ZK 1 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 93
     },
@@ -957,6 +1011,7 @@
       "flaws": [],
       "enc": "3",
       "availability": "Powszechna",
+      "basePrice": "1 ZK 14 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 93,
       "note": "Często sprzedawany z garścią świec do przymocowania jako prowizoryczne światło."
@@ -975,6 +1030,7 @@
       "flaws": [],
       "enc": "2",
       "availability": "Unikatowa",
+      "basePrice": "2280 ZK",
       "source": "Podręcznik Gracza: Wysokie Elfy",
       "page": 33,
       "note": "Wytrzymały 3, Wyśmienity 3. Niezbędny do tańca mieczy."
@@ -1190,7 +1246,8 @@
       "flaws": [],
       "enc": "1",
       "availability": "Powszechna",
-      "price": "3 ZK"
+      "price": "3 ZK",
+      "basePrice": "1 ZK 14 s"
     },
     "Łuk": {
       "group": "Łuk",
@@ -1203,7 +1260,8 @@
       "flaws": [],
       "enc": "2",
       "availability": "Powszechna",
-      "price": "4 ZK"
+      "price": "4 ZK",
+      "basePrice": "2 ZK"
     },
     "Łuk długi": {
       "group": "Łuk",
@@ -1218,7 +1276,8 @@
       "flaws": [],
       "enc": "3",
       "availability": "Ograniczona",
-      "price": "5 ZK"
+      "price": "5 ZK",
+      "basePrice": "2 ZK 15 s"
     },
     "Łuk elfi": {
       "group": "Łuk",
@@ -1234,7 +1293,8 @@
       "flaws": [],
       "enc": "2",
       "availability": "Egzotyczna",
-      "price": "10 ZK"
+      "price": "10 ZK",
+      "basePrice": "13 ZK 15 s"
     },
     "Kusza pistoletowa": {
       "group": "Kusza",
@@ -1249,7 +1309,8 @@
       "flaws": [],
       "enc": "0",
       "availability": "Ograniczona",
-      "price": "6 ZK"
+      "price": "6 ZK",
+      "basePrice": "5 ZK 16 s"
     },
     "Kusza": {
       "group": "Kusza",
@@ -1264,7 +1325,8 @@
       ],
       "enc": "2",
       "availability": "Powszechna",
-      "price": "5 ZK"
+      "price": "5 ZK",
+      "basePrice": "4 ZK"
     },
     "Ciężka kusza": {
       "group": "Kusza",
@@ -1281,7 +1343,8 @@
       ],
       "enc": "3",
       "availability": "Rzadka",
-      "price": "7 ZK"
+      "price": "7 ZK",
+      "basePrice": "6 ZK"
     },
     "Proca": {
       "group": "Proca",
@@ -1294,7 +1357,8 @@
       "flaws": [],
       "enc": "0",
       "availability": "Powszechna",
-      "price": "1 s"
+      "price": "1 s",
+      "basePrice": "2 s"
     },
     "Proca drzewcowa": {
       "group": "Proca",
@@ -1307,7 +1371,8 @@
       "flaws": [],
       "enc": "2",
       "availability": "Ograniczona",
-      "price": "4 s"
+      "price": "4 s",
+      "basePrice": "5 s"
     },
     "Bolas": {
       "group": "Miotana",
@@ -1323,7 +1388,8 @@
       "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
       "availability": "Rzadka",
-      "price": "10 s"
+      "price": "10 s",
+      "basePrice": "7 s"
     },
     "Kamień": {
       "group": "Miotana",
@@ -1351,7 +1417,8 @@
       "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
       "availability": "Powszechna",
-      "price": "18 s"
+      "price": "18 s",
+      "basePrice": "7 s"
     },
     "Oszczep": {
       "group": "Miotana",
@@ -1367,7 +1434,8 @@
       "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "10 s 6 p"
+      "price": "10 s 6 p",
+      "basePrice": "14 s"
     },
     "Strzałka": {
       "group": "Miotana",
@@ -1383,7 +1451,8 @@
       "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "0",
       "availability": "Ograniczona",
-      "price": "2 s"
+      "price": "2 s",
+      "basePrice": "2 s 6 p"
     },
     "Topór do rzucania": {
       "group": "Miotana",
@@ -1399,7 +1468,8 @@
       "note": "Pudło → Rozrzut: 2k10 m w losowym kierunku (PG s.163).",
       "enc": "1",
       "availability": "Powszechna",
-      "price": "1 ZK"
+      "price": "1 ZK",
+      "basePrice": "16 s"
     },
     "Arkan": {
       "group": "Oplątująca",
@@ -1414,7 +1484,8 @@
       "flaws": [],
       "enc": "0",
       "availability": "Powszechna",
-      "price": "6 s"
+      "price": "6 s",
+      "basePrice": "12 s"
     },
     "Bicz": {
       "group": "Oplątująca",
@@ -1429,7 +1500,8 @@
       "flaws": [],
       "enc": "0",
       "availability": "Powszechna",
-      "price": "5 s"
+      "price": "5 s",
+      "basePrice": "9 s"
     },
     "Pistolet": {
       "group": "Prochowa",
@@ -1449,7 +1521,8 @@
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "0",
       "availability": "Rzadka",
-      "price": "8 ZK"
+      "price": "8 ZK",
+      "basePrice": "20 ZK"
     },
     "Rusznica": {
       "group": "Prochowa",
@@ -1469,7 +1542,8 @@
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "2",
       "availability": "Ograniczona",
-      "price": "4 ZK"
+      "price": "4 ZK",
+      "basePrice": "6 ZK"
     },
     "Rusznica lontowa": {
       "group": "Prochowa",
@@ -1488,7 +1562,8 @@
       ],
       "note": "Przed strzałem: 1 Akcja na podpalenie lontu (gaśnie w deszczu/wietrze). Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "2",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "basePrice": "4 ZK"
     },
     "Rusznica dwulufowa": {
       "group": "Prochowa",
@@ -1508,7 +1583,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "3",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "14 ZK"
     },
     "Arkebuz": {
       "group": "Prochowa",
@@ -1528,7 +1604,8 @@
       ],
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "3",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "6 ZK"
     },
     "Garłacz": {
       "group": "Prochowa",
@@ -1549,7 +1626,8 @@
       "note": "Ładuje się śrutem. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
       "availability": "Ograniczona",
-      "price": "2 ZK"
+      "price": "2 ZK",
+      "basePrice": "6 ZK"
     },
     "Garłacz lontowy": {
       "group": "Prochowa",
@@ -1569,7 +1647,8 @@
       ],
       "note": "Jak rusznica lontowa: 1 Akcja na podpalenie lontu. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "basePrice": "3 ZK"
     },
     "Gryfia łapa": {
       "group": "Prochowa",
@@ -1589,7 +1668,8 @@
       ],
       "note": "Odpala 6 luf naraz. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "50 ZK"
     },
     "Muszkiet hochlandzki": {
       "group": "Prochowa",
@@ -1610,7 +1690,8 @@
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "3",
       "availability": "Egzotyczna",
-      "price": "100 ZK"
+      "price": "100 ZK",
+      "basePrice": "200 ZK"
     },
     "Halabarda pistoletowa": {
       "group": "Prochowa",
@@ -1630,7 +1711,8 @@
       ],
       "note": "Wręcz: jak halabarda. Naładowana + Pech wręcz = strzał w istotę tuż za tobą.",
       "enc": "3",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "30 ZK"
     },
     "Topór pistoletowy": {
       "group": "Prochowa",
@@ -1650,7 +1732,8 @@
       ],
       "note": "Wręcz: jak topór (Broń Ręczna). Naładowany + Pech wręcz = strzał w twój korpus.",
       "enc": "1",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "24 ZK"
     },
     "Laska pistoletowa": {
       "group": "Eksperymentalna",
@@ -1670,7 +1753,8 @@
       ],
       "note": "Wykrycie: Percepcja (−20); nie znając prochowej (−30). Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "40 ZK"
     },
     "Moździerz ręczny": {
       "group": "Eksperymentalna",
@@ -1690,7 +1774,8 @@
       ],
       "note": "Strzela bombami i dużymi pociskami. Każdy Pech przy przeładowaniu = broń wybucha.",
       "enc": "3",
-      "availability": "Egzotyczna"
+      "availability": "Egzotyczna",
+      "basePrice": "100 ZK"
     },
     "Pieprzniczka": {
       "group": "Eksperymentalna",
@@ -1711,7 +1796,8 @@
       ],
       "note": "Jedną ręką traci Wielostrzał. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
-      "availability": "Rzadka"
+      "availability": "Rzadka",
+      "basePrice": "30 ZK"
     },
     "Pistolet samopowtarzalny": {
       "group": "Eksperymentalna",
@@ -1733,7 +1819,8 @@
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "1",
       "availability": "Rzadka",
-      "price": "15 ZK"
+      "price": "15 ZK",
+      "basePrice": "50 ZK"
     },
     "Rusznica samopowtarzalna": {
       "group": "Eksperymentalna",
@@ -1754,7 +1841,8 @@
       "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
       "enc": "3",
       "availability": "Rzadka",
-      "price": "10 ZK"
+      "price": "10 ZK",
+      "basePrice": "40 ZK"
     },
     "Krasnoludzka kusza": {
       "group": "Kusza",
@@ -1771,6 +1859,7 @@
       ],
       "enc": "2",
       "availability": "Powszechna",
+      "basePrice": "4 ZK",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 94
     },
@@ -1792,6 +1881,7 @@
       ],
       "enc": "2",
       "availability": "Rzadka",
+      "basePrice": "7 ZK 4 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 94,
       "note": "Niezawodna — ulega Awarii tylko przy rzucie 00."
@@ -1815,6 +1905,7 @@
       ],
       "enc": "0",
       "availability": "Bardzo rzadka",
+      "basePrice": "30 ZK",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 94,
       "note": "Niezawodny — ulega Awarii tylko przy rzucie 00."
@@ -1832,6 +1923,7 @@
       "flaws": [],
       "enc": "1",
       "availability": "Powszechna",
+      "basePrice": "16 s",
       "source": "Podręcznik Gracza: Krasnoludy",
       "page": 94
     },
@@ -2013,6 +2105,7 @@
       "enc": "0",
       "availability": "Rzadka",
       "price": "3 ZK",
+      "basePrice": "6 ZK",
       "source": "Podręcznik podstawowy",
       "page": 295
     },
@@ -2032,6 +2125,7 @@
       "enc": "0",
       "availability": "Ograniczona",
       "price": "1 ZK",
+      "basePrice": "2 ZK",
       "source": "Podręcznik podstawowy",
       "page": 295,
       "note": "Objęty działaniem cel otrzymuje 1+PS Stanów Podpalenie (Obrażenia specjalne)."
@@ -2048,6 +2142,7 @@
       "qualities": [],
       "enc": "1",
       "price": "12 s",
+      "basePrice": "1 ZK 13 s",
       "availability": "Powszechna"
     },
     "Skórzany kaftan": {
@@ -2059,6 +2154,7 @@
       "qualities": [],
       "enc": "1",
       "price": "10 s",
+      "basePrice": "1 ZK 10 s",
       "availability": "Powszechna"
     },
     "Skórzane nogawice": {
@@ -2070,6 +2166,7 @@
       "qualities": [],
       "enc": "1",
       "price": "14 s",
+      "basePrice": "1 ZK 13 s",
       "availability": "Powszechna"
     },
     "Skórzany hełm": {
@@ -2083,6 +2180,7 @@
       ],
       "enc": "0",
       "price": "8 s",
+      "basePrice": "15 s",
       "availability": "Powszechna"
     },
     "Kolet": {
@@ -2096,6 +2194,7 @@
       ],
       "enc": "2",
       "price": "18 s",
+      "basePrice": "2 ZK 5 s",
       "availability": "Ograniczona"
     },
     "Nogawice kolcze": {
@@ -2109,6 +2208,7 @@
       ],
       "enc": "3",
       "price": "2 ZK",
+      "basePrice": "12 ZK",
       "availability": "Ograniczona"
     },
     "Kolczuga": {
@@ -2123,6 +2223,7 @@
       ],
       "enc": "3",
       "price": "3 ZK",
+      "basePrice": "20 ZK",
       "availability": "Powszechna"
     },
     "Czepiec kolczy": {
@@ -2138,6 +2239,7 @@
       "penalty": "-10 do Percepcji",
       "enc": "2",
       "price": "1 ZK",
+      "basePrice": "6 ZK",
       "availability": "Ograniczona"
     },
     "Kaftan kolczy": {
@@ -2151,6 +2253,7 @@
       ],
       "enc": "2",
       "price": "2 ZK",
+      "basePrice": "12 ZK",
       "availability": "Ograniczona"
     },
     "Napierśnik": {
@@ -2165,6 +2268,7 @@
       ],
       "enc": "3",
       "price": "10 ZK",
+      "basePrice": "28 ZK",
       "availability": "Ograniczona"
     },
     "Hełm otwarty": {
@@ -2179,6 +2283,7 @@
       "penalty": "-10 do Percepcji",
       "enc": "1",
       "price": "2 ZK",
+      "basePrice": "1 ZK 4 s",
       "availability": "Powszechna"
     },
     "Naramienniki": {
@@ -2193,6 +2298,7 @@
       ],
       "enc": "3",
       "price": "8 ZK",
+      "basePrice": "24 ZK",
       "availability": "Rzadka"
     },
     "Nagolenniki płytowe": {
@@ -2208,6 +2314,7 @@
       "penalty": "-10 do Skradania",
       "enc": "3",
       "price": "10 ZK",
+      "basePrice": "28 ZK",
       "availability": "Rzadka"
     },
     "Hełm": {
@@ -2223,6 +2330,7 @@
       "penalty": "-20 do Percepcji",
       "enc": "2",
       "price": "3 ZK",
+      "basePrice": "16 ZK",
       "availability": "Rzadka"
     },
     "Gromrilowy napierśnik": {
@@ -2600,6 +2708,7 @@
       ],
       "enc": "1",
       "price": "2 ZK",
+      "basePrice": "5 ZK",
       "availability": "Powszechna",
       "source": "Podręcznik podstawowy",
       "page": 301,
@@ -2619,6 +2728,7 @@
       ],
       "enc": "5",
       "price": "5 ZK",
+      "basePrice": "16 ZK",
       "availability": "Ograniczona",
       "source": "Podręcznik podstawowy",
       "page": 301,
@@ -2640,6 +2750,7 @@
       ],
       "enc": "6",
       "price": "30 ZK",
+      "basePrice": "96 ZK",
       "availability": "Rzadka",
       "source": "Podręcznik podstawowy",
       "page": 301,
