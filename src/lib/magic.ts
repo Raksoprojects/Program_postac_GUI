@@ -113,8 +113,11 @@ export function magicProfile(
       else p.unresolved.push(name);
     } else if (base === "magia chaosu") {
       const lore = spec ? matchLore(spec, spells.lores, "chaos") : null;
-      if (lore) add(p.chaosLores, lore);
-      else p.unresolved.push(name);
+      if (lore) {
+        add(p.chaosLores, lore);
+        // Warriors of Chaos s. 46: Magia Chaosu (Hashut) daje tez proste zaklecia Hashuta, bez Magii Prostej.
+        if (lore === "Hashuta" && "Prosta (Hashut)" in spells.lores) add(p.pettyLores, "Prosta (Hashut)");
+      } else p.unresolved.push(name);
     } else if (base === "błogosławieństwo") {
       const d = spec ? matchDeity(spec, prayers) : null;
       if (d) add(p.blessDeities, d.deity);
@@ -154,6 +157,9 @@ export function spellAvailability(
   if (p.invokes.length > 0) {
     return { allowed: false, reason: "Postać z Inwokacją nie może uczyć się zaklęć." };
   }
+  // Warriors of Chaos s. 46: Magia Chaosu (Hashut) obejmuje zaklecia Tajemne, Tajemne Chaosu i Tradycje Hashuta.
+  const hashut = p.chaosLores.includes("Hashuta");
+  if (hashut && (spell.lore === "Tajemna" || spell.lore === "Prosta (Hashut)")) return { allowed: true };
   if (group === "petty") {
     if (!p.petty) return { allowed: false, reason: "Wymaga Talentu Magia Prosta." };
     if (!p.pettyLores.includes(spell.lore)) {

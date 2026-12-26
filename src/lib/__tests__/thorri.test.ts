@@ -22,7 +22,7 @@ beforeAll(loadTestGameData);
 /** Profesja z wyborem "albo" dla Broni Bialej na poziomie 1. */
 function careerWithMeleeChoice(): { name: string; scheme: string } | null {
   for (const name of gd.allProfessionNames()) {
-    const s = gd.getProfession(name)!.levels[0].skills.find((x) => /^Broń Biała \(.*albo/.test(x));
+    const s = gd.getProfession(name)!.levels[0].skills.find((x) => /^Broń Biała \([^)]*albo[^)]*\)$/.test(x));
     if (s) return { name, scheme: s };
   }
   return null;

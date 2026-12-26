@@ -31,7 +31,7 @@ import {
   PDF_STAT_FIELDS,
   PDF_TALENT_ROWS
 } from "./pdfConstants";
-import type { AttributeEntry, CharacterStats, SkillEntry } from "./types";
+import type { AttributeEntry, CharacterStats, Money, SkillEntry } from "./types";
 
 // ---------------------------------------------------------------------------
 // Pomocnicze
@@ -249,6 +249,8 @@ export interface PdfExtractResult {
   talents: Record<string, PdfRawTalent>;
   experience: { available: number; spent: number; total: number };
   stats: CharacterStats;
+  /** Znacznik karty zapisanej w programie: w polach Bohatera/Determinacji Bohater ("osobne") albo Stres ("wspolne"). */
+  luckMode?: "osobne" | "wspolne";
   profession_info: PdfProfessionInfo;
   pdf_mapping: PdfMapping;
   /** Bron i pancerz ze strony 2 karty. */
@@ -256,7 +258,17 @@ export interface PdfExtractResult {
   armour?: PdfRawArmour[];
   /** Opis postaci (wiek, wzrost, wlosy, oczy, status, ambicje). */
   details?: Record<string, string>;
+  /** Wyposazenie (strona 2, wiersze WyposażenieNazwaN) i pieniadze. */
+  trappings?: string[];
+  money?: Money;
 }
+
+/** Liczba wierszy wyposazenia na karcie. */
+const TRAPPING_ROWS = 35;
+const trappingField = (row: number): string => `WyposażenieNazwa${row}`;
+
+/** Pola pieniedzy (strona 2). Szylingi maja w szablonie nazwe "___S" ("S" to Sila). */
+const PDF_MONEY_FIELDS: Record<keyof Money, string> = { zk: "ZK", s: "___S", p: "P" };
 
 /** Pola opisu postaci na karcie: klucz CharacterDetails -> nazwa pola PDF. */
 export const PDF_DETAIL_FIELDS: Record<string, string> = {
@@ -274,6 +286,19 @@ export const PDF_DETAIL_FIELDS: Record<string, string> = {
 // ---------------------------------------------------------------------------
 // Import
 // ---------------------------------------------------------------------------
+
+/** Slowo kluczowe dokumentu PDF ze sposobem liczenia puli (CharacterStats.luckMode). */
+const LUCK_KEYWORD = "karta-postaci-pule:";
+
+function readLuckMode(doc: PDFDocument): "osobne" | "wspolne" | undefined {
+  const m = new RegExp(`${LUCK_KEYWORD}(osobne|wspolne)`).exec(doc.getKeywords() ?? "");
+  return m ? (m[1] as "osobne" | "wspolne") : undefined;
+}
+
+function writeLuckMode(doc: PDFDocument, mode: "osobne" | "wspolne"): void {
+  const other = (doc.getKeywords() ?? "").split(/\s+/).filter((k) => k && !k.startsWith(LUCK_KEYWORD));
+  doc.setKeywords([...other, `${LUCK_KEYWORD}${mode}`]);
+}
 
 /** Wczytuje dane postaci z wypelnionego formularza PDF. */
 export async function extractPdfCharacterData(
@@ -313,6 +338,7 @@ export async function extractPdfCharacterData(
     fortune: safeInt(readFieldValue(index, PDF_STAT_FIELDS.fortune)),
     resilience: safeInt(readFieldValue(index, PDF_STAT_FIELDS.resilience)),
     resolve: safeInt(readFieldValue(index, PDF_STAT_FIELDS.resolve)),
+    stress: 0,
     motivation: readFieldValue(index, PDF_STAT_FIELDS.motivation)
   };
 
@@ -493,10 +519,26 @@ export async function extractPdfCharacterData(
     talents,
     experience,
     stats,
+    luckMode: readLuckMode(doc),
     profession_info: professionInfo,
     pdf_mapping: pdfMapping,
-    ...readEquipmentRows(index)
+    ...readEquipmentRows(index),
+    ...readTrappings(index)
   };
+}
+
+/** Wyposazenie i pieniadze z karty (pola po dokladnej nazwie - "P" i "S" koliduja po normalizacji). */
+function readTrappings(index: FieldIndex): { trappings: string[]; money: Money } {
+  const trappings: string[] = [];
+  for (let i = 1; i <= TRAPPING_ROWS; i++) {
+    const name = readFieldValue(index, normalizePdfFieldName(trappingField(i)));
+    if (name) trappings.push(name);
+  }
+  const amount = (key: keyof Money): number => {
+    const field = index.byName[PDF_MONEY_FIELDS[key]];
+    return field instanceof PDFTextField ? Math.max(0, safeInt(field.getText())) : 0;
+  };
+  return { trappings, money: { zk: amount("zk"), s: amount("s"), p: amount("p") } };
 }
 
 /** Wiersz broni z karty PDF (surowy tekst pol). */
@@ -569,6 +611,8 @@ export interface PdfWritePayload {
   talents: Record<string, { advances?: number | string; description?: string }>;
   experience: { available: number; spent: number; total: number };
   stats: CharacterStats;
+  /** Zasady domowe: Stres wpisywany w pola Bohatera (prog) i Determinacji (obecny). */
+  stress?: { limit: number; current: number };
   profession: Record<string, string>;
   /** Wiersze tabeli zaklec karty (zaklecia, cuda, blogoslawienstwa). */
   spells?: PdfSpellRow[];
@@ -588,6 +632,9 @@ export interface PdfWritePayload {
   shield?: number;
   encWeapons?: number;
   encArmour?: number;
+  /** Pozostale wyposazenie i pieniadze. */
+  trappings?: string[];
+  money?: Money;
 }
 
 export interface PdfWeaponRow {
@@ -750,8 +797,11 @@ export async function writePdfCharacterData(
     setUpdate(mapping.stats.run, s.movement ? String(s.movement * 4) : "");
     setUpdate(mapping.stats.fate, s.fate ? String(s.fate) : "");
     setUpdate(mapping.stats.fortune, s.fortune ? String(s.fortune) : "");
-    setUpdate(mapping.stats.resilience, s.resilience ? String(s.resilience) : "");
-    setUpdate(mapping.stats.resolve, s.resolve ? String(s.resolve) : "");
+    // Zasady domowe: pole Bohatera = prog Stresu, pole Determinacji = obecny Stres.
+    const stress = payload.stress;
+    setUpdate(mapping.stats.resilience, stress ? String(stress.limit) : s.resilience ? String(s.resilience) : "");
+    setUpdate(mapping.stats.resolve, stress ? String(stress.current) : s.resolve ? String(s.resolve) : "");
+    writeLuckMode(doc, stress ? "wspolne" : "osobne");
     setUpdate(mapping.stats.motivation, stringify(s.motivation || ""));
   }
 
@@ -928,6 +978,34 @@ export async function writePdfCharacterData(
     setUpdate(has("SumaObcPancerz"), payload.encArmour ? String(payload.encArmour) : "");
   }
   if (payload.shield) setUpdate(has("Tarcza"), String(payload.shield));
+
+  // Wyposazenie: pozycje obecne na karcie zostaja w swoich wierszach (Obciazenie obok
+  // wpisuje gracz), usuniete zwalniaja wiersz, nowe ida do wolnych.
+  if (payload.trappings) {
+    const rest = [...payload.trappings];
+    const free: number[] = [];
+    for (let i = 1; i <= TRAPPING_ROWS; i++) {
+      const current = readFieldValue(index, normalizePdfFieldName(trappingField(i)));
+      const at = current ? rest.indexOf(current) : -1;
+      if (at >= 0) rest.splice(at, 1);
+      else free.push(i);
+    }
+    // Wszystkie wiersze zajete: nowe pozycje dopisujemy do ostatniego, zeby nic nie zginelo.
+    if (!free.length && rest.length) {
+      const last = readFieldValue(index, normalizePdfFieldName(trappingField(TRAPPING_ROWS)));
+      setUpdate(has(trappingField(TRAPPING_ROWS)), [last, ...rest].filter(Boolean).join(", "));
+    }
+    free.forEach((row, i) => {
+      // Ostatni wolny wiersz zbiera nadmiar, zeby nic nie zginelo.
+      const text = i === free.length - 1 ? rest.slice(i).join(", ") : (rest[i] ?? "");
+      setUpdate(has(trappingField(row)), text);
+      setUpdate(has(`WyposażenieObcBaza${row}`), "");
+    });
+  }
+  for (const key of ["zk", "s", "p"] as const) {
+    const name = PDF_MONEY_FIELDS[key];
+    if (payload.money && index.byName[name]) setUpdate(name, payload.money[key] ? String(payload.money[key]) : "");
+  }
 
   // Profesja / klasa / sciezka.
   const professionFieldMap: Record<string, string> = {

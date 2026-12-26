@@ -3,7 +3,7 @@
  * mutacje i dary jako podpisane wiersze talentow + pole "Mutacje".
  */
 
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -18,6 +18,9 @@ const emptyPdf = resolve(here, "../../../public/data/empty_card.pdf");
 beforeAll(() => {
   loadTestGameData();
 });
+
+// Zapis i odczyt karty PDF trwa dlugo, gdy testy ida rownolegle.
+vi.setConfig({ testTimeout: 30000 });
 
 describe("pdf: zaklecia i mutacje", () => {
   it.runIf(existsSync(emptyPdf))("zapisuje tabele zaklec, wiersze mutacji i pole Mutacje", async () => {

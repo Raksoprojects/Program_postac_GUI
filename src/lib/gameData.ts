@@ -40,6 +40,11 @@ import type {
   RaceDef,
   RacesData,
   Ruleset,
+  AgeOption,
+  AgeOptionsData,
+  HomeStatuses,
+  ProfessionLevel,
+  StartingCareersData,
   SkillDef,
   SkillsData,
   SourceFilter,
@@ -63,7 +68,14 @@ let titlesData: ProfessionTitlesData = { professions: {}, titles: {} };
 let weaponsData: WeaponsData = { melee: {}, ranged: {}, armour: {}, qualities: {} };
 let originsData: Record<string, string> = {};
 
+let homeStatuses: HomeStatuses = { levels: {} };
+let startingCareers: StartingCareersData = { tables: [] };
+let ageOptions: AgeOptionsData = { options: [] };
+
 // Dane surowe (z wariantami) + nakladka domowa z pliku + aktywny wariant.
+let rawModifiers: ModifiersData = { categories: [], entries: [] };
+let rawSpells: SpellsData = { lores: {}, spells: [] };
+let rawPrayers: PrayersData = { deities: {}, blessings: [], miracles: [] };
 let rawProfessions: ProfessionsData | null = null;
 let rawTalents: TalentsData | null = null;
 let professionsDomowe: ProfessionsData = {};
@@ -85,6 +97,9 @@ export function setGameData(data: {
   professionTitles?: ProfessionTitlesData;
   weapons?: WeaponsData;
   professionOrigins?: Record<string, string>;
+  homeStatuses?: HomeStatuses;
+  startingCareers?: StartingCareersData;
+  ageOptions?: AgeOptionsData;
   ruleset?: Ruleset;
 }): void {
   rawProfessions = data.professions;
@@ -94,13 +109,16 @@ export function setGameData(data: {
   skills = data.skills ?? [];
   races = data.races ?? null;
   origins = data.origins ?? {};
-  modifiers = data.modifiers ?? { categories: [], entries: [] };
-  spellsData = data.spells ?? { lores: {}, spells: [] };
-  prayersData = data.prayers ?? { deities: {}, blessings: [], miracles: [] };
+  rawModifiers = data.modifiers ?? { categories: [], entries: [] };
+  rawSpells = data.spells ?? { lores: {}, spells: [] };
+  rawPrayers = data.prayers ?? { deities: {}, blessings: [], miracles: [] };
   namesData = data.names ?? {};
   titlesData = data.professionTitles ?? { professions: {}, titles: {} };
   weaponsData = data.weapons ?? { melee: {}, ranged: {}, armour: {}, qualities: {} };
   originsData = data.professionOrigins ?? {};
+  homeStatuses = data.homeStatuses ?? { levels: {} };
+  startingCareers = data.startingCareers ?? { tables: [] };
+  ageOptions = data.ageOptions ?? { options: [] };
   activeRuleset = data.ruleset ?? "core";
   applyRuleset();
 }
@@ -116,7 +134,7 @@ export async function loadGameData(
   ruleset: Ruleset = "core"
 ): Promise<void> {
   const prefix = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
-  const [p, c, t, s, r, dom, org, mods, sp, pr, nm, ti, wp, po] = await Promise.all([
+  const [p, c, t, s, r, dom, org, mods, sp, pr, nm, ti, wp, po, hs, sc, ao] = await Promise.all([
     fetch(`${prefix}data/professions.json`).then((r) => r.json() as Promise<ProfessionsData>),
     fetch(`${prefix}data/classes.json`).then((r) => r.json() as Promise<ClassesData>),
     fetch(`${prefix}data/talents.json`).then((r) => r.json() as Promise<TalentsData>),
@@ -138,7 +156,12 @@ export async function loadGameData(
     // Bron i pancerz (katalog) - opcjonalne.
     fetchOptionalJson<WeaponsData>(`${prefix}data/weapons.json`),
     // Pochodzenie profesji spoza podstawki - opcjonalne.
-    fetchOptionalJson<{ origins: Record<string, string> }>(`${prefix}data/profession_origins.json`)
+    fetchOptionalJson<{ origins: Record<string, string> }>(`${prefix}data/profession_origins.json`),
+    // Zasady domowe: Statusy profesji (Pozycja / Dochod) - opcjonalne.
+    fetchOptionalJson<HomeStatuses>(`${prefix}data/statuses.domowe.json`),
+    // Kreator: tabele profesji poczatkowych i opcje wieku - opcjonalne.
+    fetchOptionalJson<StartingCareersData>(`${prefix}data/starting_careers.json`),
+    fetchOptionalJson<AgeOptionsData>(`${prefix}data/age_options.json`)
   ]);
   rawProfessions = p;
   rawTalents = t;
@@ -147,13 +170,16 @@ export async function loadGameData(
   skills = s;
   races = r;
   origins = org ?? {};
-  modifiers = mods ?? { categories: [], entries: [] };
-  spellsData = sp ?? { lores: {}, spells: [] };
-  prayersData = pr ?? { deities: {}, blessings: [], miracles: [] };
+  rawModifiers = mods ?? { categories: [], entries: [] };
+  rawSpells = sp ?? { lores: {}, spells: [] };
+  rawPrayers = pr ?? { deities: {}, blessings: [], miracles: [] };
   namesData = nm ?? {};
   titlesData = ti ?? { professions: {}, titles: {} };
   weaponsData = wp ?? { melee: {}, ranged: {}, armour: {}, qualities: {} };
   originsData = po?.origins ?? {};
+  homeStatuses = hs ?? { levels: {} };
+  startingCareers = sc ?? { tables: [] };
+  ageOptions = ao ?? { options: [] };
   activeRuleset = ruleset;
   applyRuleset();
 }
@@ -197,6 +223,53 @@ export function professionSourceGroup(name: string): SourceGroup {
 /** Czy profesja nalezy do "profesji zla" (Chaos itp.). */
 export function isEvilProfession(name: string): boolean {
   return getProfession(name)?.evil === true;
+}
+
+/** Tresc opcjonalna, do ktorej nalezy profesja (np. "nacje"), albo "". */
+export function professionOptional(name: string): string {
+  return getProfession(name)?.optional ?? "";
+}
+
+/** Tresc opcjonalna, do ktorej nalezy talent, albo "". */
+export function talentOptional(name: string): string {
+  // Specjalizacja z tresci opcjonalnej: "Inwokacja (Asuryan)", "Magia Tajemna (...)".
+  const { base, inner } = parseSpecialization(name);
+  if (base && inner) {
+    const own = specializationOptional(base, inner);
+    if (own) return own;
+  }
+  return (getTalent(name) ?? findTalentDef(name))?.optional ?? "";
+}
+
+/** Tresc opcjonalna, do ktorej nalezy bostwo albo tradycja w specjalizacji talentu, albo "". */
+export function specializationOptional(base: string, spec: string): string {
+  const b = normalize(base);
+  if (b === "inwokacja" || b === normalize("Błogosławieństwo")) return prayersData.deities[spec]?.optional ?? "";
+  if (b.startsWith("magia ")) return spellsData.lores[spec]?.optional ?? "";
+  // Specjalizacja spotykana wylacznie w profesjach albo pochodzeniach opcjonalnych.
+  specCache ??= buildSpecIndex();
+  return optionalSpecs.get(`${b}|${normalize(spec)}`) ?? "";
+}
+
+/** Ta sama rasa mimo szyku wyrazow: "Wysoki elf" = "elf wysoki", "Krasnolud (Norska)" = "krasnolud". */
+export function sameRace(a: string, b: string): boolean {
+  const key = (s: string) => normalize(s.split("(")[0]).split(" ").filter(Boolean).sort().join(" ");
+  return key(a) === key(b);
+}
+
+/** Czy rasa postaci moze miec te profesje (warianty tylko dla wybranych ras). */
+export function professionAllowsRace(name: string, race: string): boolean {
+  const only = getProfession(name)?.onlyRaces;
+  if (!only?.length) return true;
+  // Rasa na karcie bywa wpisana recznie ("Krasnolud z Karak Norn"), stad drugi warunek.
+  return only.some((x) => sameRace(x, race) || normalize(race).startsWith(normalize(x)));
+}
+
+/** Czy profesja jest dla tej rasy w podreczniku (lista ras przy profesji), np. w kreatorze. */
+export function professionListsRace(name: string, race: string): boolean {
+  if (!professionAllowsRace(name, race)) return false;
+  const races = getProfession(name)?.races ?? [];
+  return !races.length || races.some((x) => sameRace(x, race));
 }
 
 /** Grupa proweniencji talentu (po nazwie). */
@@ -285,6 +358,33 @@ function pickVariant<T>(
   return null;
 }
 
+/**
+ * Dane po zastosowaniu wariantow w dowolnym miejscu struktury: kazdy obiekt z polem
+ * `variants` dostaje pola aktywnego wariantu. Bez wariantow zwraca ten sam obiekt.
+ */
+export function resolveVariants<T>(data: T, ruleset: Ruleset = activeRuleset): T {
+  if (Array.isArray(data)) {
+    let changed = false;
+    const out = data.map((x) => {
+      const y = resolveVariants(x, ruleset);
+      if (y !== x) changed = true;
+      return y;
+    });
+    return (changed ? out : data) as T;
+  }
+  if (!data || typeof data !== "object") return data;
+  const { variants, ...rest } = data as Record<string, unknown> & { variants?: EntryVariants<Record<string, unknown>> };
+  let out: Record<string, unknown> | null = variants ? { ...rest, ...pickVariant(variants, ruleset) } : null;
+  for (const [k, v] of Object.entries(out ?? rest)) {
+    const y = resolveVariants(v, ruleset);
+    if (y !== v) {
+      out ??= { ...rest };
+      out[k] = y;
+    }
+  }
+  return (out ?? data) as T;
+}
+
 /** Talent po zastosowaniu wariantu (pola wariantu nadpisuja baze). */
 function resolveTalentEntry(base: Talent, ruleset: Ruleset): Talent {
   const { variants, ...rest } = base;
@@ -328,6 +428,10 @@ function domoweByNormalized(name: string): Profession | undefined {
 function applyRuleset(): void {
   specCache = null;
   canonCache = null;
+  modifiers = resolveVariants(rawModifiers);
+  spellsData = resolveVariants(rawSpells);
+  prayersData = resolveVariants(rawPrayers);
+  resolvedArtefacts = null;
   if (rawTalents) {
     const out: TalentsData = {};
     for (const [name, base] of Object.entries(rawTalents)) {
@@ -347,9 +451,75 @@ function applyRuleset(): void {
         out[name] = rest as Profession;
       }
     }
+    if (activeRuleset === "domowe") {
+      applyHomeStatuses(out);
+      inheritHomeStatuses(out, rawProfessions);
+    }
     professions = out;
     normalizeEarningSkills(professions);
   }
+}
+
+/** Zasady domowe (HR-024): Status jako Pozycja / Dochod z statuses.domowe.json. */
+function applyHomeStatuses(data: ProfessionsData): void {
+  for (const [key, st] of Object.entries(homeStatuses.levels)) {
+    const cut = key.lastIndexOf("|");
+    const name = key.slice(0, cut);
+    const level = Number(key.slice(cut + 1));
+    const prof = data[name];
+    if (!prof) continue;
+    data[name] = {
+      ...prof,
+      levels: prof.levels.map((l) =>
+        l.level === level ? { ...l, status: st.status, income: st.income, statusNote: st.extra } : l
+      )
+    };
+  }
+}
+
+/**
+ * Wariant profesji (np. Krasnoludzki Inżynier) ma niezmienione poziomy profesji bazowej,
+ * wiec dziedziczy ich Status domowy. Poziom zamienny (inny tytul i umiejetnosci) zostaje podrecznikowy.
+ */
+function inheritHomeStatuses(data: ProfessionsData, raw: ProfessionsData): void {
+  for (const [name, prof] of Object.entries(data)) {
+    const base = prof.variantOf ? data[prof.variantOf] : undefined;
+    const rawBase = prof.variantOf ? raw[prof.variantOf] : undefined;
+    if (!base || !rawBase) continue;
+    data[name] = {
+      ...prof,
+      levels: prof.levels.map((l) => {
+        if (homeStatuses.levels[`${name}|${l.level}`]) return l;
+        // Ten sam poziom moze miec tytul w innym rodzaju (Studentka / Student Prawa) - wtedy
+        // o tym, ze jest niezmieniony, swiadcza te same umiejetnosci.
+        const skillKey = (x: ProfessionLevel) => [...(x.skills ?? [])].sort().join("|");
+        const same = rawBase.levels.some(
+          (r) => r.level === l.level && r.status === l.status && (r.title === l.title || skillKey(r) === skillKey(l))
+        );
+        const home = same ? base.levels.find((b) => b.level === l.level) : undefined;
+        return home ? { ...l, status: home.status, income: home.income, statusNote: home.statusNote } : l;
+      })
+    };
+  }
+}
+
+/** Skrot Statusu: "Złoto 1" -> "Z1". */
+function statusShort(status: string): string {
+  const m = /^(Brąz|Srebro|Złoto)\s*(\d+)$/.exec(status.trim());
+  return m ? `${m[1][0]}${m[2]}` : status;
+}
+
+/** Status poziomu do pokazania: Pozycja albo Pozycja/Dochod, np. "S3" lub "Z1/S4", z pelnym opisem. */
+export function statusLabel(level: ProfessionLevel | undefined): { short: string; full: string } {
+  if (!level?.status) return { short: "", full: "" };
+  const note = level.statusNote ? ` ${level.statusNote}` : "";
+  if (!level.income || level.income === level.status) {
+    return { short: statusShort(level.status) + note, full: `Status: ${level.status}${note}` };
+  }
+  return {
+    short: `${statusShort(level.status)}/${statusShort(level.income)}${note}`,
+    full: `Status (Pozycja): ${level.status}, zarobek (Dochód): ${level.income}${note}`
+  };
 }
 
 /**
@@ -499,6 +669,8 @@ export function allSkillNames(): string[] {
  * w malych literach, wartosc = lista specjalizacji. Liczone raz (cache).
  */
 let specCache: Map<string, string[]> | null = null;
+/** "baza|specjalizacja" (normalize) -> tresc opcjonalna, gdy nie wystepuje w zwyklej. */
+let optionalSpecs = new Map<string, string>();
 
 function buildSpecIndex(): Map<string, string[]> {
   const idx = new Map<string, Map<string, string>>();
@@ -529,10 +701,25 @@ function buildSpecIndex(): Map<string, string[]> {
       for (const [k, v] of Object.entries(o)) walk(v, collect || k === "skills" || k === "talents" || k === "options" || k === "name");
     }
   };
-  walk(rawProfessions ?? professions ?? {});
+  const profs = Object.values(rawProfessions ?? professions ?? {});
+  const places = Object.values(origins).flat();
+  walk(profs.filter((p) => !p.optional));
   walk(professionsDomowe);
   walk(races?.races ?? {});
-  walk(origins);
+  walk(places.filter((o) => !o.optional));
+  const plain = new Set([...idx].flatMap(([b, m]) => [...m.keys()].map((s) => `${normalize(b)}|${normalize(s)}`)));
+  optionalSpecs = new Map();
+  for (const o of [...profs, ...places]) {
+    if (!o.optional) continue;
+    const before = new Map([...idx].map(([b, m]) => [b, new Set(m.keys())]));
+    walk([o]);
+    for (const [b, m] of idx) {
+      for (const s of m.keys()) {
+        const key = `${normalize(b)}|${normalize(s)}`;
+        if (!before.get(b)?.has(s) && !plain.has(key)) optionalSpecs.set(key, o.optional);
+      }
+    }
+  }
   // Tradycje magii: tylko klucze z spells.json (w danych profesji sa warianty "Ogień/Ognia").
   idx.delete("magia tajemna");
   idx.delete("magia chaosu");
@@ -544,6 +731,8 @@ function buildSpecIndex(): Map<string, string[]> {
     add("Błogosławieństwo", d);
     add("Inwokacja", d);
   }
+  // Mistrz Splatania [dom]: te same Wiatry Magii co umiejetnosc Splatanie Magii.
+  for (const wind of [...(idx.get("splatanie magii")?.values() ?? [])]) add("Mistrz Splatania", wind);
   const out = new Map<string, string[]>();
   for (const [b, m] of idx) out.set(b, [...m.values()].sort((x, y) => x.localeCompare(y, "pl")));
   return out;
@@ -690,6 +879,16 @@ export function getOrigin(raceName: string, originName: string): Origin | undefi
   return (origins[raceName] ?? []).find((o) => o.name === originName);
 }
 
+/** Tabele i zasady losowania profesji poczatkowej. */
+export function getStartingCareers(): StartingCareersData {
+  return startingCareers;
+}
+
+/** Opcje wieku dla rasy (np. Długobrody). */
+export function getAgeOptions(raceName: string): AgeOption[] {
+  return ageOptions.options.filter((o) => o.race === raceName);
+}
+
 // ---------------------------------------------------------------------------
 // Modyfikatory postaci (modifiers.json): mutacje, wampiryzm, dary...
 // ---------------------------------------------------------------------------
@@ -783,6 +982,7 @@ export function setArtefactData(data: { artefacts: ArtefactsData; treasures?: Tr
   artefactsData = data.artefacts;
   treasuresData = data.treasures ?? null;
   magicItemsData = data.magicItems ?? null;
+  resolvedArtefacts = null;
   artefactLoad = Promise.resolve(true);
 }
 
@@ -798,22 +998,39 @@ export function loadArtefactData(baseUrl: string = import.meta.env.BASE_URL): Pr
     artefactsData = a;
     treasuresData = t;
     magicItemsData = m;
+    resolvedArtefacts = null;
     if (!a) artefactLoad = null;
     return a !== null;
   });
   return artefactLoad;
 }
 
+/** Dane przedmiotow po zastosowaniu wariantu zasad (liczone raz na wariant). */
+let resolvedArtefacts: {
+  artefacts: ArtefactsData | null;
+  treasures: TreasuresData | null;
+  magicItems: MagicItemsData | null;
+} | null = null;
+
+function artefactSet() {
+  resolvedArtefacts ??= {
+    artefacts: resolveVariants(artefactsData),
+    treasures: resolveVariants(treasuresData),
+    magicItems: resolveVariants(magicItemsData)
+  };
+  return resolvedArtefacts;
+}
+
 export function getArtefacts(): ArtefactsData | null {
-  return artefactsData;
+  return artefactSet().artefacts;
 }
 
 export function getTreasures(): TreasuresData | null {
-  return treasuresData;
+  return artefactSet().treasures;
 }
 
 export function getMagicItems(): MagicItemsData | null {
-  return magicItemsData;
+  return artefactSet().magicItems;
 }
 
 /** Lokalizacja na ciele dla rzutu k100 (tabela locations). */
@@ -879,7 +1096,8 @@ export function talentMax(
   if (info.type === "characteristic") {
     const attr = info.attr;
     if (attr && attributes && attr in attributes) {
-      return Math.max(1, attributeBonus(attributes[attr]));
+      const bonus = attributeBonus(attributes[attr]);
+      return Math.max(1, info.half ? Math.ceil(bonus / 2) : bonus);
     }
     return null;
   }
@@ -937,7 +1155,7 @@ export function canonicalTalentName(name: string): string {
   const raw = String(name ?? "").trim();
   if (!raw) return raw;
   const maps = canonMaps();
-  const exact = maps.talents.get(normalize(raw));
+  const exact = maps.talents.get(normalize(renamedTalent(raw)));
   if (exact) return exact;
   const info = parseSpecialization(raw);
   if (info.base && info.inner !== null) {
@@ -947,11 +1165,34 @@ export function canonicalTalentName(name: string): string {
   return raw;
 }
 
+/** Dawna nazwa talentu (po normalize) -> obecna nazwa w bazie. */
+const TALENT_ALIASES: Record<string, string> = {
+  [normalize("Szczur Kanałowy")]: "Szczur Tunelowy"
+};
+
+/** Obecna nazwa talentu, ktory w starszej wersji bazy nazywal sie inaczej; inne bez zmian. */
+export function renamedTalent(name: string): string {
+  const now = TALENT_ALIASES[normalize(name)];
+  return now && getTalent(now) ? now : name;
+}
+
 /** Inne nazwy umiejetnosci (po normalize) -> nazwa w bazie. */
 const SKILL_ALIASES: Record<string, string> = {
   "wykuwanie run": "Kowalstwo Run",
-  runotworstwo: "Kowalstwo Run"
+  runotworstwo: "Kowalstwo Run",
+  // Dawne bledne przeklady w profesjach (Charm, Leadership).
+  przekonywanie: "Charyzma",
+  przywodztwo: "Dowodzenie",
+  // Lore (Beasts): w polskim druku "Zwierzeta" (podstawka s. 80, Zwinne Stopy, Lekkie Palce s. 138 i 140).
+  [normalize("Wiedza (Bestie)")]: "Wiedza (Zwierzęta)",
+  // Lore (Undead): Wiatry Magii maja "Ozywiency"; "Nieumarli" tylko w dodatkach nieoficjalnych.
+  [normalize("Wiedza (Nieumarli)")]: "Wiedza (Ożywieńcy)"
 };
+
+/** Czy to dawna nazwa umiejetnosci, zmieniona w bazie. */
+export function isRenamedSkill(name: string): boolean {
+  return normalize(name) in SKILL_ALIASES;
+}
 
 /** Nazwa umiejetnosci w zapisie z bazy (takze grupowej ze specjalizacja); nieznana - bez zmian. */
 export function canonicalSkillName(name: string): string {
@@ -1211,6 +1452,11 @@ export function resolveSchemeEntry(
   const key = choiceSlotKey(profession, level, scheme);
   const chosen = choices[key];
   if (chosen) return { name: chosen };
+  // Umiejetnosc zapisana dawniej bez specjalizacji (np. samo "Żeglarstwo") pasuje do wpisu "(Dowolne)".
+  if (info.kind === "free" && info.base) {
+    const bare = owned && Object.keys(owned).find((n) => normalize(n) === normalize(info.base));
+    if (bare) return { name: bare };
+  }
   if (info.kind === "choice") {
     // Jedna posiadana opcja - to ona; kilka (np. Broń Biała Podstawowa i Dwuręczna)
     // - nie wiadomo, ktora wybral gracz: slot czeka na decyzje.

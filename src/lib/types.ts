@@ -43,6 +43,16 @@ export interface ProfessionLevel {
   trappings: string[];
   /** Umiejetnosci zarobkowe (oznaczone sufiksem "+" w danych; pkt 19). */
   earning_skills?: string[];
+  /** Zasady domowe (HR-024): Dochod, gdy rozny od Pozycji (`status`), np. "Brąz 3". */
+  income?: string;
+  /** Dopisek do Statusu, np. "+ wikt", "jałmużna". */
+  statusNote?: string;
+}
+
+/** Statusy profesji w zasadach domowych (statuses.domowe.json). Klucz: "Profesja|poziom". */
+export interface HomeStatuses {
+  note?: string;
+  levels: Record<string, { status: string; income?: string; extra?: string; source?: string }>;
 }
 
 export interface Profession {
@@ -57,6 +67,12 @@ export interface Profession {
   variants?: EntryVariants<Profession>;
   /** "Profesja zla" (Chaos, kultysci) - domyslnie ukryta, pokazywana osobno. */
   evil?: boolean;
+  /** Profesja dostepna tylko dla tych ras (np. krasnoludzki wariant profesji). */
+  onlyRaces?: string[];
+  /** Klucz profesji bazowej, gdy wpis jest jej wariantem. */
+  variantOf?: string;
+  /** Tresc opcjonalna, ukryta do wlaczenia (np. "nacje" = Nacje Ludzkości). */
+  optional?: string;
 }
 
 export interface GameClass {
@@ -71,6 +87,8 @@ export interface TalentMax {
   value?: number;
   attr?: string;
   attr_name?: string;
+  /** Polowa bonusu z cechy, zaokraglona w gore (np. Odporność na Magię w zasadach domowych). */
+  half?: boolean;
 }
 
 export interface Talent {
@@ -83,6 +101,8 @@ export interface Talent {
   adds_characteristic?: string;
   /** Talent zwieksza Zywotnosc o Bonus z Wytrzymalosci (np. Twardziel). */
   wounds_toughness_bonus?: boolean;
+  /** Tresc opcjonalna, ukryta do wlaczenia (np. "nacje"). */
+  optional?: string;
   /** Warianty regul talentu (Pod Bronia / Domowe). Pola nadpisuja baze. */
   variants?: EntryVariants<Talent>;
 }
@@ -98,6 +118,8 @@ export interface SkillDef {
   attr: string;
   /** Czy umiejetnosc grupowa wymagajaca specjalizacji "(...)". */
   grouped: boolean;
+  /** Dopisek, np. dodatek MG spoza podrecznikow ([dom]). */
+  note?: string;
 }
 
 export type SkillsData = SkillDef[];
@@ -153,7 +175,86 @@ export interface RacesData {
 export interface StartingCareerRow {
   min: number;
   max: number;
+  /** Klucz profesji; null = profesji nie ma w bazie (patrz `label`). */
+  profession: string | null;
+  label?: string;
+  /** Profesje, ktore gracz moze wziac zamiast wylosowanej. */
+  choices?: string[];
+  /** Istnieje krasnoludzka odmiana profesji (uzycie dobrowolne). */
+  variant?: boolean;
+  /** Profesja zwykle niedostepna dla rasy, dopuszczona przez tabele. */
+  usuallyClosed?: boolean;
+  /** Wartosc z druku, gdy ja poprawiono. */
+  printed?: string | number;
+  /** Rasy, ktorym wymagania profesji nie pozwalaja przyjac tego wyniku. */
+  notForRaces?: string[];
+}
+
+/** Tabela losowania profesji poczatkowej (starting_careers.json). */
+export interface StartingCareerTable {
+  /** Niepowtarzalne razem z `race` ("podstawka" jest dla kazdej rasy). */
+  id: string;
+  race: string;
+  /** Nazwa krainy albo twierdzy (tabele dodatkow). */
+  name?: string;
+  source: string;
+  note?: string;
+  rows: StartingCareerRow[];
+}
+
+/** Opcjonalny drugi rzut po wylosowaniu profesji (Pod Bronia s. 9, Wiatry Magii s. 35). */
+export interface SecondCareerRoll {
   profession: string;
+  source: string;
+  /** Id tabel, po ktorych wolno rzucic. */
+  appliesTo: string[];
+  rows: StartingCareerRow[];
+}
+
+export interface StartingCareersData {
+  note?: string;
+  rules?: { bonus: { first: number; choiceOfThree: number; choose: number }; source?: string; text?: string };
+  secondRolls?: SecondCareerRoll[];
+  tables: StartingCareerTable[];
+}
+
+/** Opcja wieku postaci z podrecznikow ras (age_options.json), np. Długobrody. */
+export interface AgeOption {
+  id: string;
+  name: string;
+  race: string;
+  source: string;
+  page?: number | string;
+  description?: string;
+  requirements?: string;
+  effects?: {
+    fate?: number;
+    resilience?: number;
+    extraPoints?: number;
+    characteristics?: Record<string, number>;
+    skills?: Record<string, number>;
+    talents?: string[];
+    xp?: number;
+    startLevel?: number | null;
+  };
+  /** Pelna tresc zasady (takze efekty, ktorych program nie liczy sam). */
+  text?: string;
+  openQuestions?: string;
+  /** "dziedzictwo" = cecha niezalezna od wieku (Krew Aenariona). */
+  kind?: string;
+  /** Zakres wieku i rzut, np. "120 + 9k10". */
+  age?: { min: number; max: number | null; roll: string };
+  /** Dawne profesje i Rozwiniecia Umiejetnosci za kazda z nich. */
+  pastCareers?: { count: number; chosen: number; rolled: number; maxPerSkill: number };
+  /** Poczatkowe Punkty Zepsucia. */
+  corruption?: number;
+  /** Cechy psychologiczne na start. */
+  psychology?: string[];
+}
+
+export interface AgeOptionsData {
+  note?: string;
+  options: AgeOption[];
 }
 
 /**
@@ -165,6 +266,8 @@ export interface Origin {
   name: string;
   description?: string;
   source?: string;
+  /** Tresc opcjonalna, ukryta do wlaczenia (np. "nacje"). */
+  optional?: string;
   /** Override listy umiejetnosci rasowych do wyboru (3x+5, 3x+3). */
   skills?: string[];
   /** Override talentow rasowych. */
@@ -187,6 +290,8 @@ export interface LoreDef {
   wind: string | null;
   rule?: string;
   group: LoreGroup;
+  /** Tresc opcjonalna, ukryta do wlaczenia (np. "nacje"). */
+  optional?: string;
   /** Nazwy tradycji uzywane w specjalizacjach talentow (np. "Ogień"). */
   aliases: string[];
 }
@@ -194,6 +299,8 @@ export interface LoreDef {
 /** Zaklecie z bazy. */
 export interface SpellDef {
   name: string;
+  /** Tresc opcjonalna, ukryta do wlaczenia (np. "nacje"). */
+  optional?: string;
   /** Klucz tradycji (LoreDef). */
   lore: string;
   /** Poziom Zaklecia (PZ). */
@@ -222,6 +329,8 @@ export interface PrayerDef {
   deity?: string | null;
   /** Aspekt bostwa (np. aspekty Ranalda). */
   aspect?: string;
+  /** Tresc opcjonalna, ukryta do wlaczenia (np. "nacje"). */
+  optional?: string;
   range: string;
   target: string;
   duration: string;
@@ -232,7 +341,7 @@ export interface PrayerDef {
 export interface PrayersData {
   note?: string;
   /** Bostwo -> lista 6 blogoslawienstw i aliasy nazwy (odmiany, aspekty). */
-  deities: Record<string, { blessings: string[]; aliases: string[] }>;
+  deities: Record<string, { blessings: string[]; aliases: string[]; optional?: string }>;
   blessings: PrayerDef[];
   miracles: PrayerDef[];
 }
@@ -385,8 +494,45 @@ export interface RaceCreationInput {
   skillsPlus3: string[];
   /** Wybrane/wylosowane talenty rasowe. */
   talents: string[];
-  /** Bonusowe PD (akceptacja losowanej rasy i cech). */
+  /** Bonusowe PD (akceptacja losowanej rasy, cech i profesji). */
   experience: number;
+  /** Nazwa pochodzenia (do historii postaci). */
+  origin?: string;
+  /** Opis postaci: wiek, wzrost, wlosy, oczy, status. */
+  details?: Record<string, string>;
+  /** Zmiany z opcji wieku: cechy, rozwiniecia umiejetnosci, talenty. */
+  age?: {
+    /** Nazwy opcji (do historii postaci). */
+    names?: string[];
+    characteristics?: Record<string, number>;
+    skills?: Record<string, number>;
+    talents?: string[];
+  };
+  /** Profesja poczatkowa; brak = postac bez profesji. */
+  career?: CareerCreationInput;
+  trappings?: string[];
+  money?: Money;
+  weapons?: CharWeapon[];
+  armour?: CharArmour[];
+}
+
+/** Profesja z kreatora: darmowe rozwiniecia i talent z 1. poziomu. */
+export interface CareerCreationInput {
+  profession: string;
+  /** Kod cechy -> rozwiniecia (razem 5). */
+  characteristics: Record<string, number>;
+  /** Umiejetnosc (po wyborze specjalizacji) -> rozwiniecia (razem 40, do 10 na jedna). */
+  skills: Record<string, number>;
+  talent: string;
+  /** Wybory specjalizacji (klucze gameData.choiceSlotKey). */
+  choices: Record<string, string>;
+}
+
+/** Pieniadze: zlote korony, srebrne szylingi, brazowe pensy. */
+export interface Money {
+  zk: number;
+  s: number;
+  p: number;
 }
 
 // --- Model postaci (port z core/character.py DataManager) ---
@@ -448,6 +594,24 @@ export interface CharacterStats {
   resilience: number;
   /** Punkty Determinacji (startowo = Bohatera). */
   resolve: number;
+  /** Zasady domowe: obecne Punkty Stresu (prog = BSW + BInt, patrz luck.ts). */
+  stress: number;
+  /**
+   * Czy pule sa osobne (podrecznik) czy wspolne (zasady domowe, bez Bohatera).
+   * Brak = zapis sprzed wprowadzenia tego pola.
+   */
+  luckMode?: "osobne" | "wspolne";
+  /** Pule sprzed polaczenia - powrot do zasad podrecznika przywraca podzial. */
+  luckSplit?: {
+    fate: number;
+    fortune: number;
+    resilience: number;
+    resolve: number;
+    mergedFate: number;
+    mergedFortune: number;
+    /** Punkty Bohatera z modyfikatorow w chwili polaczenia pul. */
+    heroMods?: number;
+  };
   /** Motywacja (tekst). */
   motivation: string;
 }
@@ -691,6 +855,8 @@ export interface WeaponDef {
   availability?: string;
   /** Cena wg podrecznika, np. "1 ZK", "16 s". */
   price?: string;
+  /** Cena bazowa ze Skarbca Imperium (zasady domowe), bez osady, kupca i koniunktury. */
+  basePrice?: string;
   /** Wartosc Tarczy (PP do obrony). */
   shield?: number;
   source?: string;
@@ -707,6 +873,8 @@ export interface ArmourDef {
   /** Obciazenie, cena i dostepnosc wg podrecznika. */
   enc?: string;
   price?: string;
+  /** Cena bazowa ze Skarbca Imperium (zasady domowe), bez osady, kupca i koniunktury. */
+  basePrice?: string;
   availability?: string;
   source?: string;
   page?: number;

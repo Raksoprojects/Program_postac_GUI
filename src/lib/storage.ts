@@ -28,6 +28,8 @@ export interface AppSettings {
   sourceFilter?: string;
   /** Pokazywac "profesje zla" (Chaos) przy wyborze profesji. */
   showEvil?: boolean;
+  /** Pokazywac opcjonalna tresc z "Nacji Ludzkości". */
+  showNations?: boolean;
   /** Tryb MG (modyfikatory, generator przedmiotow magicznych). */
   gmMode?: boolean;
 }

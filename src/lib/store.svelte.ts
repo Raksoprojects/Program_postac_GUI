@@ -62,6 +62,7 @@ import type {
   TalentEntry,
   TalentMax,
   CharacterStats,
+  Money,
   RaceCreationInput,
   Sex,
   CharArmour,
@@ -187,7 +188,7 @@ class CharacterStore {
   loadError = $state<string | null>(null);
 
   /** Globalny wariant zasad (Podstawowe / Pod Bronia / Domowe). */
-  ruleset = $state<Ruleset>("core");
+  ruleset = $state<Ruleset>("domowe");
   /** Ostrzezenia po ostatniej zmianie wariantu (do modala). */
   rulesetWarnings = $state<string[]>([]);
 
@@ -286,6 +287,7 @@ class CharacterStore {
         this.sourceFilter = sf;
       }
       this.showEvil = settings.showEvil === true;
+      this.showNations = settings.showNations === true;
       this.gmMode = settings.gmMode === true;
       await gameData.loadGameData(import.meta.env.BASE_URL, this.ruleset);
       this.pustaKarta = JSON.stringify($state.snapshot(this.dm.toDict()));
@@ -313,9 +315,12 @@ class CharacterStore {
     this.dm.refreshTalentDefinitions();
     this.dm.recompute();
     this.dm.recomputeWounds();
+    this.dm.adaptLuck();
     this.rulesetWarnings = this.buildRulesetWarnings();
+    if (this.dm.luckNote) this.rulesetWarnings.unshift(`${this.dm.luckNote}.`);
     this.clearDevelopableOverrides();
     this.addHistory("Zmieniono wariant zasad", RULESET_LABELS[ruleset]);
+    this.noteLuckChange();
     this.touch();
   }
 
@@ -339,8 +344,25 @@ class CharacterStore {
     return names.filter(
       (n) =>
         !gameData.isEvilProfession(n) &&
+        (n === this.dm.currentCareer || this.optionalVisible(gameData.professionOptional(n))) &&
+        (n === this.dm.currentCareer || gameData.professionAllowsRace(n, this.dm.characterSpecies)) &&
         gameData.matchesSourceFilter(gameData.professionSourceGroup(n), filter)
     );
+  }
+
+  /** Opcjonalna tresc z fanowskich "Nacji Ludzkości" - globalne ustawienie, domyslnie wylaczone. */
+  showNations = $state(false);
+
+  setShowNations(on: boolean): void {
+    if (this.showNations === on) return;
+    this.showNations = on;
+    saveSettings({ showNations: on });
+    this.touch();
+  }
+
+  /** Czy pokazywac wpis z dana trescia opcjonalna ("" = zwykly wpis). */
+  optionalVisible(optional: string | undefined): boolean {
+    return !optional || (optional === "nacje" && this.showNations);
   }
 
   /** Pokazywac "profesje zla" (Chaos) - globalne ustawienie, domyslnie wylaczone. */
@@ -371,8 +393,13 @@ class CharacterStore {
   filterTalentNames(names: string[]): string[] {
     void this.tick;
     const filter = this.sourceFilter;
-    return names.filter((n) =>
-      gameData.matchesSourceFilter(gameData.talentSourceGroup(n), filter)
+    return names.filter(
+      (n) =>
+        this.optionalVisible(gameData.talentOptional(n)) &&
+        // Talenty domowe dzialaja tylko w Pelnych Domowych; tam pokazuje je kazdy filtr procz samej podstawki.
+        (gameData.talentSourceGroup(n) === "domowe"
+          ? this.ruleset === "domowe" && filter !== "podstawka"
+          : gameData.matchesSourceFilter(gameData.talentSourceGroup(n), filter))
     );
   }
 
@@ -494,6 +521,7 @@ class CharacterStore {
       if (settings.ruleset === "core" || settings.ruleset === "pod_bronia" || settings.ruleset === "domowe") this.setRuleset(settings.ruleset);
       if (settings.sourceFilter) this.setSourceFilter(settings.sourceFilter as SourceFilter);
       this.setShowEvil(settings.showEvil === true);
+      this.setShowNations(settings.showNations === true);
       this.setGmMode(settings.gmMode === true);
       this.ready = true;
     }
@@ -518,6 +546,7 @@ class CharacterStore {
       this.history = Array.isArray(snap.history)
         ? (snap.history as HistoryEntry[])
         : [];
+      this.noteLuckChange();
       this.overrideSkills = new Set(snap.overrideSkills ?? []);
       this.overrideTalents = new Set(snap.overrideTalents ?? []);
       this.excludedSkills = new Set(snap.excludedSkills ?? []);
@@ -538,6 +567,11 @@ class CharacterStore {
       ...this.history,
       { timestamp: new Date().toISOString(), action, details }
     ];
+  }
+
+  /** Wpis o przeliczeniu puli Przeznaczenia na aktywny wariant zasad. */
+  private noteLuckChange(): void {
+    if (this.dm.luckNote) this.addHistory("Przeliczono Przeznaczenie i Szczęście", this.dm.luckNote);
   }
 
   // ----- Rozwijalnosc / tryby kosztu ------------------------------------
@@ -716,8 +750,8 @@ class CharacterStore {
     this.touch();
   }
 
-  /** Przeznaczenie do wyswietlenia i maksimum Punktow Szczescia (talent Szczescie). */
-  get luckStats(): { fate: number; fortuneMax: number } {
+  /** Przeznaczenie, maksimum Punktow Szczescia (talent Szczescie) i prog Stresu. */
+  get luckStats(): { fate: number; fortuneMax: number; stressMax: number } {
     void this.tick;
     return this.dm.luckStats();
   }
@@ -1216,6 +1250,27 @@ class CharacterStore {
     this.touch();
   }
 
+  /** Pozostale wyposazenie (tekst) i pieniadze. */
+  get trappings(): string[] {
+    void this.tick;
+    return [...this.dm.trappings];
+  }
+
+  setTrappings(list: string[]): void {
+    this.dm.trappings = list.map((t) => t.trim()).filter(Boolean);
+    this.touch();
+  }
+
+  get money(): Money {
+    void this.tick;
+    return { ...this.dm.money };
+  }
+
+  setMoney(patch: Partial<Money>): void {
+    this.dm.money = { ...this.dm.money, ...patch };
+    this.touch();
+  }
+
   removeArmour(index: number): void {
     const [a] = this.dm.armour.splice(index, 1);
     if (!a) return;
@@ -1501,7 +1556,11 @@ class CharacterStore {
   /** Lista kanonicznych umiejetnosci mozliwych do dodania (nie posiadane). */
   availableSkillNames(): string[] {
     void this.tick;
-    return withVariants(gameData.allSkillNames()).filter((n) => !(n in this.dm.skills));
+    return withVariants(gameData.allSkillNames()).filter((n) => {
+      if (n in this.dm.skills) return false;
+      const { base, inner } = parseSpecialization(n);
+      return !base || !inner || this.optionalVisible(gameData.specializationOptional(base, inner));
+    });
   }
 
   /** Kod cechy wiodacej dla nazwy umiejetnosci (kanon skills.json). */
@@ -1637,8 +1696,8 @@ class CharacterStore {
   }
 
   /**
-   * Tworzy postac na podstawie wynikow kreatora rasowego (Krok 1 + 3 + rasowe
-   * umiejetnosci/talenty). Deleguje do DataManager i resetuje stan UI/PD.
+   * Tworzy postac na podstawie wynikow kreatora. Deleguje do DataManager
+   * i resetuje stan UI/PD.
    */
   createFromRace(input: RaceCreationInput): void {
     this.dm.createFromRace(input);
@@ -1654,10 +1713,15 @@ class CharacterStore {
       "Utworzono postać (kreator)",
       `${input.race} — ${input.name || "Nowa Postać"} (${
         gameData.isLuckPoolMerged(this.ruleset)
-          ? `Przeznaczenie ${input.fate + input.resilience}`
+          ? `Przeznaczenie ${input.fate}`
           : `Przeznaczenie ${input.fate}, Bohatera ${input.resilience}`
       })`
     );
+    const origin = input.origin ? `pochodzenie: ${input.origin}` : "";
+    const career = input.career ? `profesja: ${this.professionLabel(input.career.profession)}` : "";
+    const age = input.age?.names?.length ? `opcje: ${input.age.names.join(", ")}` : "";
+    const start = [origin, age, career, `PD na start: ${input.experience}`].filter(Boolean).join(", ");
+    this.addHistory("Dane z kreatora", start);
     this.touch();
   }
 
@@ -1689,6 +1753,7 @@ class CharacterStore {
     this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Wczytano postać z JSON", this.dm.characterName);
+    this.noteLuckChange();
     this.wpisDlaWczytanej();
     this.touch();
     return true;
@@ -1724,6 +1789,7 @@ class CharacterStore {
     this.excludedTalents = new Set();
     this.history = [];
     this.addHistory("Wczytano postać z PDF", this.dm.characterName);
+    this.noteLuckChange();
     this.wpisDlaWczytanej();
     this.touch();
     return true;

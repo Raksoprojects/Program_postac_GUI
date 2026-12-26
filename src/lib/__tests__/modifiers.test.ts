@@ -46,7 +46,7 @@ function freshCharacter(): DataManager {
   const dm = new DataManager();
   dm.createNewCharacter("Test");
   for (const code of ATTRIBUTES) dm.attributes[code].initial = 30;
-  dm.stats = { wounds: 0, movement: 4, fate: 2, fortune: 2, resilience: 2, resolve: 2, motivation: "" };
+  dm.stats = { wounds: 0, movement: 4, fate: 2, fortune: 2, resilience: 2, resolve: 2, stress: 0, motivation: "" };
   dm.addSkill("Percepcja", "I", 30, 5);
   dm.recompute();
   dm.recomputeWounds();

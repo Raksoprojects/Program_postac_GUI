@@ -90,7 +90,7 @@ describe("character: createFromRace (kreator rasowy)", () => {
       skillsPlus5: [], skillsPlus3: [], talents: ["Szczęście"], experience: 0
     });
     expect(dm.stats.fortune).toBe(4);
-    expect(dm.luckStats()).toEqual({ fate: 3, fortuneMax: 4 });
+    expect(dm.luckStats()).toMatchObject({ fate: 3, fortuneMax: 4 });
   });
 });
 
@@ -98,16 +98,18 @@ describe("character: wspolna pula Przeznaczenia (zasady domowe)", () => {
   beforeAll(() => setRuleset("domowe"));
   afterAll(() => setRuleset("core"));
 
-  it("Przeznaczenie = Przeznaczenie + Bohater; Szczescie osobno; PDF bez Bohatera i Determinacji", () => {
+  it("jedna pula Przeznaczenia, Szczescie osobno, modyfikatory licza sie razem", () => {
     const dm = new DataManager();
     dm.createNewCharacter("Domowy");
     dm.stats = { ...dm.stats, fate: 5, fortune: 5, resilience: 0, resolve: 0 };
     dm.talents["Szczęście"] = { advances: 2 } as never;
-    expect(dm.luckStats()).toEqual({ fate: 5, fortuneMax: 7 });
+    expect(dm.luckStats()).toMatchObject({ fate: 5, fortuneMax: 7 });
     // Przemiana w wampira: Przeznaczenie -1, Bohater +1 -> pula bez zmian.
     dm.addModifier({ id: "v", name: "Przemiana", category: "wampiryzm", description: "", active: true, fate: -1, resilience: 1 });
     expect(dm.luckStats().fate).toBe(5);
     expect(dm.stats.fortune).toBe(5);
+    dm.removeModifier("v");
+    expect(dm.stats).toMatchObject({ fate: 5, fortune: 5, resilience: 0, resolve: 0 });
   });
 });
 
@@ -278,6 +280,7 @@ describe("character: serializacja JSON", () => {
       fortune: 2,
       resilience: 1,
       resolve: 1,
+      stress: 3,
       motivation: "Honor"
     };
 
@@ -299,6 +302,7 @@ describe("character: serializacja JSON", () => {
       fortune: 2,
       resilience: 1,
       resolve: 1,
+      stress: 3,
       motivation: "Honor"
     });
   });

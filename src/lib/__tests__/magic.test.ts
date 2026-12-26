@@ -40,7 +40,8 @@ describe("dane zaklec i modlitw", () => {
 
   it("10 bostw po 6 blogoslawienstw, cuda z podstawki", () => {
     const p = gd.getPrayersData();
-    expect(Object.keys(p.deities)).toHaveLength(10);
+    // Bostwa z "Nacji Ludzkosci" sa opcjonalne.
+    expect(Object.values(p.deities).filter((d) => !d.optional)).toHaveLength(10);
     for (const d of Object.values(p.deities)) expect(d.blessings).toHaveLength(6);
     expect(p.blessings).toHaveLength(19);
     const sigmar = p.miracles.filter((m) => m.deity === "Sigmar" && m.source === "Podręcznik podstawowy");

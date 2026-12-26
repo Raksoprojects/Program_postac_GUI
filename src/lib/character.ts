@@ -16,6 +16,7 @@ import {
   sumSkillModifiers,
   sumWoundModifiers
 } from "./modifiers";
+import { adaptLuck, stressLimit } from "./luck";
 // UWAGA: pdf-lib jest ciezka (~400 kB) i potrzebna tylko przy imporcie/eksporcie
 // PDF, dlatego modul pdfIo ladujemy dynamicznie (import()) wewnatrz metod.
 // Tutaj importujemy wylacznie typy (kasowane przy kompilacji, brak kosztu).
@@ -44,6 +45,7 @@ import type {
   CharacterModifier,
   CharacterStats,
   MiracleEntry,
+  Money,
   SpellEntry,
   ExperienceState,
   RaceCreationInput,
@@ -126,6 +128,9 @@ export interface CharacterDict {
   /** Bron i pancerz (opcjonalne - starsze pliki). */
   weapons?: CharWeapon[];
   armour?: CharArmour[];
+  /** Pozostale wyposazenie i pieniadze (opcjonalne - starsze pliki). */
+  trappings?: string[];
+  money?: Money;
 }
 
 function toInt(value: unknown, fallback = 0): number {
@@ -142,6 +147,7 @@ export function defaultStats(): CharacterStats {
     fortune: 0,
     resilience: 0,
     resolve: 0,
+    stress: 0,
     motivation: ""
   };
 }
@@ -154,6 +160,8 @@ export class DataManager {
   talents: Record<string, TalentEntry> = {};
   experience: ExperienceState = { available: 0, spent: 0, total: 0 };
   stats: CharacterStats = defaultStats();
+  /** Opis ostatniego przeliczenia puli Przeznaczenia ("" = bez zmian). */
+  luckNote = "";
   characterName = "Nowa Postać";
   pdfMapping: Record<string, unknown> = {};
   characterClass = "";
@@ -197,6 +205,9 @@ export class DataManager {
   weapons: CharWeapon[] = [];
   /** Elementy pancerza postaci. */
   armour: CharArmour[] = [];
+  /** Pozostale wyposazenie (bez broni i pancerza). */
+  trappings: string[] = [];
+  money: Money = { zk: 0, s: 0, p: 0 };
 
   /** Surowe bajty zrodlowego PDF (do ponownego eksportu jako wzorzec). */
   pdfSourceBytes: Uint8Array | null = null;
@@ -328,7 +339,8 @@ export class DataManager {
       const attr = info.attr;
       const attrData = attr ? this.attributes[attr] : undefined;
       if (!attrData) return null;
-      return Math.max(1, gameData.attributeBonus(attrData.current ?? 0));
+      const bonus = gameData.attributeBonus(attrData.current ?? 0);
+      return Math.max(1, info.half ? Math.ceil(bonus / 2) : bonus);
     }
     return null;
   }
@@ -431,12 +443,13 @@ export class DataManager {
     }
     if (mod.movement) this.stats.movement = clamp(this.stats.movement + sign * mod.movement);
     if (gameData.isLuckPoolMerged()) {
-      // Zasady domowe: Przeznaczenie = Przeznaczenie + Bohater (jedna pula);
-      // Szczescie idzie za suma zmian, Determinacji nie ma.
-      if (mod.fate) this.stats.fate = clamp(this.stats.fate + sign * mod.fate);
-      if (mod.resilience) this.stats.resilience = clamp(this.stats.resilience + sign * mod.resilience);
+      // Zasady domowe: jedna pula Przeznaczenia - liczy sie suma zmian Przeznaczenia
+      // i Bohatera; Szczescie idzie za nia, Determinacji nie ma.
       const luck = (mod.fate ?? 0) + (mod.resilience ?? 0);
-      if (luck) this.stats.fortune = clamp(this.stats.fortune + sign * luck);
+      if (luck) {
+        this.stats.fate = clamp(this.stats.fate + sign * luck);
+        this.stats.fortune = clamp(this.stats.fortune + sign * luck);
+      }
       return;
     }
     if (mod.fate) {
@@ -472,18 +485,39 @@ export class DataManager {
 
   /** Wykupienia talentu Szczescie (podnosi maksimum Punktow Szczescia). */
   luckTalentAdvances(): number {
-    const owned = gameData.findOwnedName(this.talents, "Szczęście");
+    return this.talentAdvances("Szczęście");
+  }
+
+  private talentAdvances(name: string): number {
+    const owned = gameData.findOwnedName(this.talents, name);
     return owned ? Math.max(0, Math.trunc(Number(this.talents[owned].advances) || 0)) : 0;
   }
 
   /**
-   * Punkty Przeznaczenia do wyswietlenia (zasady domowe: wspolna pula
-   * Przeznaczenia i Bohatera) i maksimum Punktow Szczescia
-   * (Przeznaczenie + wykupienia talentu Szczescie).
+   * Punkty Przeznaczenia, maksimum Punktow Szczescia (Przeznaczenie + wykupienia
+   * talentu Szczescie) i prog Stresu z zasad domowych (BSW + BInt + wykupienia Odpornosci Psychicznej).
    */
-  luckStats(): { fate: number; fortuneMax: number } {
-    const fate = gameData.isLuckPoolMerged() ? this.stats.fate + this.stats.resilience : this.stats.fate;
-    return { fate, fortuneMax: fate + this.luckTalentAdvances() };
+  luckStats(): { fate: number; fortuneMax: number; stressMax: number } {
+    const fate = this.stats.fate;
+    const bonus = (code: string) => gameData.attributeBonus(this.attributes[code]?.current ?? 0);
+    return {
+      fate,
+      fortuneMax: fate + this.luckTalentAdvances(),
+      stressMax: stressLimit(bonus("SW"), bonus("Int")) + this.talentAdvances("Odporność Psychiczna")
+    };
+  }
+
+  /**
+   * Dopasowuje pule Przeznaczenia/Bohatera postaci do aktywnego wariantu zasad
+   * (wczytanie postaci, zmiana wariantu). Notka trafia do `luckNote`.
+   */
+  adaptLuck(): void {
+    const change = adaptLuck(this.stats, gameData.isLuckPoolMerged(), {
+      heroFromModifiers: this.modifiers.reduce((n, m) => n + (m.active ? m.resilience ?? 0 : 0), 0),
+      luckTalent: this.luckTalentAdvances()
+    });
+    this.stats = change.stats;
+    this.luckNote = change.note;
   }
 
   /** Przelicza wartosci pochodne po zmianie modyfikatorow. */
@@ -778,28 +812,33 @@ export class DataManager {
     this.magicItems = [];
     this.weapons = [];
     this.armour = [];
+    this.trappings = [];
+    this.money = { zk: 0, s: 0, p: 0 };
     this.pdfSourceBytes = null;
     this.pdfMappingTyped = null;
     this.recompute();
   }
 
   /**
-   * Tworzy postac na podstawie wynikow kreatora rasowego (Krok 1 + 3 + rasowe
-   * umiejetnosci/talenty). Ustawia wartosci poczatkowe cech, dodaje rasowe
-   * umiejetnosci (3x+5, 3x+3) oraz talenty, drugorzedne statystyki i PD.
+   * Tworzy postac na podstawie wynikow kreatora. Ustawia wartosci poczatkowe cech,
+   * dodaje rasowe umiejetnosci (3x+5, 3x+3) i talenty, zmiany z opcji wieku,
+   * profesje z darmowymi rozwinieciami (sumuja sie z rasowymi, zatwierdzone),
+   * wyposazenie, opis, drugorzedne statystyki i PD.
    */
   createFromRace(input: RaceCreationInput): void {
     this.createNewCharacter(input.name || "Nowa Postać");
     this.characterSpecies = input.race;
     this.characterSex = input.sex ?? "";
 
+    const career = input.career;
     for (const attr of ATTRIBUTES) {
-      const val = Math.max(0, Math.trunc(input.characteristics[attr] ?? 0));
+      const val = Math.max(0, Math.trunc((input.characteristics[attr] ?? 0) + (input.age?.characteristics?.[attr] ?? 0)));
+      const advanced = Math.max(0, Math.trunc(career?.characteristics[attr] ?? 0));
       this.attributes[attr] = {
         initial: val,
-        advanced: 0,
-        current: val,
-        base_advanced: 0,
+        advanced,
+        current: val + advanced,
+        base_advanced: advanced,
         is_new: false,
         profession_available: false
       };
@@ -814,9 +853,37 @@ export class DataManager {
     for (const s of input.skillsPlus5) addRacialSkill(s, 5);
     for (const s of input.skillsPlus3) addRacialSkill(s, 3);
 
-    for (const tname of input.talents) {
-      if (!tname || tname in this.talents) continue;
-      const db = gameData.getTalent(tname);
+    // Rozwiniecia z opcji wieku i profesji dodaja sie do rasowych (s. 37: limit 10 dotyczy tylko puli profesji).
+    const addAdvances = (name: string, advances: number): string => {
+      const owned = gameData.findOwnedName(this.skills, name);
+      if (!owned) {
+        addRacialSkill(name, advances);
+        return name;
+      }
+      const entry = this.skills[owned];
+      entry.advanced += advances;
+      entry.base_advanced = entry.advanced;
+      entry.current = entry.initial + entry.advanced;
+      return owned;
+    };
+    for (const [s, n] of Object.entries(input.age?.skills ?? {})) addAdvances(s, Math.trunc(n));
+    const ownedNames = new Map<string, string>();
+    for (const [s, n] of Object.entries(career?.skills ?? {})) ownedNames.set(s, addAdvances(s, Math.trunc(n)));
+
+    const extraTalents = [...(input.age?.talents ?? []), career?.talent ?? ""];
+    for (const tname of [...input.talents, ...extraTalents]) {
+      if (!tname) continue;
+      const owned = gameData.findOwnedName(this.talents, tname);
+      if (owned) {
+        // Drugi raz ten sam talent spoza listy rasowej = kolejne wykupienie.
+        if (extraTalents.includes(tname)) {
+          this.talents[owned].advances += 1;
+          this.talents[owned].base_advances += 1;
+          ownedNames.set(tname, owned);
+        }
+        continue;
+      }
+      const db = gameData.findTalentDef(tname);
       this.talents[tname] = {
         advances: 1,
         base_advances: 1,
@@ -830,6 +897,16 @@ export class DataManager {
       };
     }
 
+    if (career) {
+      this.setCurrentCareer(career.profession, 1);
+      for (const [key, name] of Object.entries(career.choices)) this.professionChoices[key] = ownedNames.get(name) ?? name;
+    }
+    this.details = Object.fromEntries(Object.entries(input.details ?? {}).filter(([, v]) => v));
+    this.weapons = (input.weapons ?? []).map((w) => ({ ...w }));
+    this.armour = (input.armour ?? []).map((a) => ({ ...a }));
+    this.trappings = [...(input.trappings ?? [])];
+    if (input.money) this.money = { ...input.money };
+
     const xp = Math.max(0, Math.trunc(input.experience));
     this.experience = { available: xp, spent: 0, total: xp };
 
@@ -841,6 +918,8 @@ export class DataManager {
       fortune: Math.max(0, Math.trunc(input.fate)) + this.luckTalentAdvances(),
       resilience: Math.max(0, Math.trunc(input.resilience)),
       resolve: Math.max(0, Math.trunc(input.resilience)),
+      stress: 0,
+      luckMode: gameData.isLuckPoolMerged() ? "wspolne" : "osobne",
       motivation: ""
     };
 
@@ -1030,15 +1109,32 @@ export class DataManager {
       this.magicItems = [];
       this.weapons = (payload.weapons ?? []).map(weaponFromPdfRow);
       this.armour = (payload.armour ?? []).map(armourFromPdfRow);
+      this.trappings = payload.trappings ?? [];
+      this.money = payload.money ?? { zk: 0, s: 0, p: 0 };
       this.canonicalizePdfNames();
       this.enrichTalents();
       this.loadProfession(payload.profession_info);
       this.recompute();
+      this.readStressFields(payload.luckMode);
+      this.adaptLuck();
       return true;
     } catch (e) {
       console.error("PDF load error:", e);
       return false;
     }
+  }
+
+  /**
+   * Zasady domowe maja w polach Bohatera i Determinacji karty Stres (prog / obecny).
+   * Karte zapisana w programie rozpoznajemy po znaczniku; wypelniona recznie - po tym,
+   * ze pole Bohatera jest rowne progowi Stresu postaci (BSW + BInt).
+   */
+  private readStressFields(mode: "osobne" | "wspolne" | undefined): void {
+    const limit = this.luckStats().stressMax;
+    const byHand = mode === undefined && limit >= 5 && this.stats.resilience === limit;
+    if (mode === "wspolne" || byHand) {
+      this.stats = { ...this.stats, stress: this.stats.resolve, resilience: 0, resolve: 0, luckMode: "wspolne" };
+    } else if (mode) this.stats.luckMode = mode;
   }
 
   /** Buduje payload do zapisu PDF z biezacego stanu postaci. */
@@ -1047,11 +1143,11 @@ export class DataManager {
       character_name: this.characterName,
       attributes: this.attributes,
       skills: this.skills,
-      // Zasady domowe: Przeznaczenie = wspolna pula Przeznaczenia i Bohatera;
-      // Szczescie osobno; pola Bohatera i Determinacji puste.
-      stats: gameData.isLuckPoolMerged()
-        ? { ...this.stats, fate: this.stats.fate + this.stats.resilience, resilience: 0, resolve: 0 }
-        : { ...this.stats },
+      stats: { ...this.stats },
+      // Zasady domowe: Bohatera i Determinacji nie ma - w ich polach jest Stres.
+      stress: gameData.isLuckPoolMerged()
+        ? { limit: this.luckStats().stressMax, current: this.stats.stress }
+        : undefined,
       talents: Object.fromEntries(
         Object.entries(this.talents).map(([name, t]) => [
           name,
@@ -1067,6 +1163,8 @@ export class DataManager {
         .map((m) => (m.location ? `${m.name} (${m.location})` : m.name))
         .join(", "),
       details: { ...this.details },
+      trappings: [...this.trappings],
+      money: { ...this.money },
       ...this.pdfEquipment()
     };
   }
@@ -1219,7 +1317,9 @@ export class DataManager {
       miracles: Object.fromEntries(Object.entries(this.miracles).map(([k, v]) => [k, { ...v }])),
       magic_items: this.magicItems.map((a) => JSON.parse(JSON.stringify(a)) as Artefact),
       weapons: this.weapons.map((w) => JSON.parse(JSON.stringify(w)) as CharWeapon),
-      armour: this.armour.map((a) => JSON.parse(JSON.stringify(a)) as CharArmour)
+      armour: this.armour.map((a) => JSON.parse(JSON.stringify(a)) as CharArmour),
+      trappings: [...this.trappings],
+      money: { ...this.money }
     };
   }
 
@@ -1240,10 +1340,15 @@ export class DataManager {
         Object.entries(data.attributes ?? {}).map(([k, v]) => [k, { ...v }])
       );
       this.skills = Object.fromEntries(
-        Object.entries(data.skills ?? {}).map(([k, v]) => [k, { ...v }])
+        Object.entries(data.skills ?? {}).map(([k, v]) => {
+          // Dawna nazwa umiejetnosci -> obecna, o ile postac nie ma juz obecnej.
+          const known = gameData.getSkillDef(k) && !k.includes("(");
+          const now = known || gameData.isRenamedSkill(k) ? gameData.canonicalSkillName(k) : k;
+          return [now in (data.skills ?? {}) ? k : now, { ...v }];
+        })
       );
       this.talents = Object.fromEntries(
-        Object.entries(data.talents ?? {}).map(([k, v]) => [k, { ...v }])
+        Object.entries(data.talents ?? {}).map(([k, v]) => [gameData.renamedTalent(k), { ...v }])
       );
       const exp = data.experience ?? { available: 0, spent: 0, total: 0 };
       this.experience = {
@@ -1260,12 +1365,17 @@ export class DataManager {
             fortune: toInt(st.fortune, 0),
             resilience: toInt(st.resilience, 0),
             resolve: toInt(st.resolve, 0),
+            stress: toInt(st.stress, 0),
             motivation: String(st.motivation ?? "")
           }
         : defaultStats();
+      if (st?.luckMode === "osobne" || st?.luckMode === "wspolne") this.stats.luckMode = st.luckMode;
+      if (st?.luckSplit) this.stats.luckSplit = { ...st.luckSplit };
       this.professionChoices = {};
       for (const [k, v] of Object.entries(data.profession_choices ?? {})) {
-        if (typeof v === "string" && v.trim()) this.professionChoices[k] = v;
+        if (typeof v === "string" && v.trim()) {
+          this.professionChoices[k] = gameData.isRenamedSkill(v) ? gameData.canonicalSkillName(v) : gameData.renamedTalent(v);
+        }
       }
       // Statystyki w pliku zawieraja juz efekt modyfikatorow - nie nakladamy ich ponownie.
       this.modifiers = (Array.isArray(data.modifiers) ? data.modifiers : []).map((m, i) =>
@@ -1287,11 +1397,18 @@ export class DataManager {
       this.armour = (Array.isArray(data.armour) ? data.armour : []).map(
         (a) => JSON.parse(JSON.stringify(a)) as CharArmour
       );
+      this.trappings = (Array.isArray(data.trappings) ? data.trappings : []).filter((t) => typeof t === "string");
+      this.money = {
+        zk: Math.max(0, toInt(data.money?.zk, 0)),
+        s: Math.max(0, toInt(data.money?.s, 0)),
+        p: Math.max(0, toInt(data.money?.p, 0))
+      };
       this.pdfMapping = {};
       this.pdfSourceBytes = null;
       this.pdfMappingTyped = null;
       this.characteristicBonuses = {};
       this.recompute();
+      this.adaptLuck();
       return true;
     } catch (e) {
       console.error("JSON decode error:", e);
