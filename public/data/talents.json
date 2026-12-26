@@ -2096,7 +2096,7 @@
     },
     "max_raw": "Bonus z Inteligencji",
     "tests": "",
-    "description": "Testy: Testy Inteligencji na przypomnienie sobie Nigdy nie zapominasz twarzy — ani obietnicy. W przeciwieństwie do elfiej techniki Wieża Pamięci ( Podręcznik Główny WFRP ), którą Krasnoludy uważają za błahą i wadliwą, korzystasz z pamięci zmysłowej, wiążąc szczegóły z realnymi miejscami, w których je zaobserwowałeś, przez przywołanie konkretnego wrażenia, smaku albo zapachu z tamtego miejsca. Przypominając sobie ważne wydarzenia, w których brałeś udział wcześniej w kampanii, pamiętasz bezbłędnie porę, datę, miejsce i widoczne twarze wszystkich obecnych oraz dokładnie to, co obiecali powiedzieć lub zrobić. Przy ważnym wydarzeniu, którego byłeś świadkiem przed rozpoczęciem kampanii, może być potrzebny Test Inteligencji, o trudności zależnej od upływu czasu — Łatwy (+40) dla wydarzeń sprzed kilku miesięcy, Bardzo Trudny (–20) dla sprzed stulecia.",
+    "description": "Testy: Testy Inteligencji na przypomnienie sobie Nigdy nie zapominasz twarzy — ani obietnicy. W przeciwieństwie do elfiej techniki Wieża Pamięci ( Podręcznik Główny WFRP ), którą Krasnoludy uważają za błahą i wadliwą, korzystasz z pamięci zmysłowej, wiążąc szczegóły z realnymi miejscami, w których je zaobserwowałeś, przez przywołanie konkretnego wrażenia, smaku albo zapachu z tamtego miejsca. Przypominając sobie ważne wydarzenia, w których brałeś udział wcześniej w kampanii, pamiętasz bezbłędnie porę, datę, miejsce i widoczne twarze wszystkich obecnych oraz dokładnie to, co obiecali powiedzieć lub zrobić. Przy ważnym wydarzeniu, którego byłeś świadkiem przed rozpoczęciem kampanii, może być potrzebny Test Inteligencji, o trudności zależnej od upływu czasu — Łatwy (+40) dla wydarzeń sprzed kilku miesięcy, Trudny (–20) dla sprzed stulecia.",
     "source": "Podręcznik Gracza: Krasnoludy",
     "page": 80
   },
@@ -2308,7 +2308,7 @@
     },
     "max_raw": "Bonus z Inteligencji",
     "tests": "",
-    "description": "Testy: Rzemiosło przy budowaniu osłon Wykorzystujesz każdy dostępny teren, by osłonić siebie i sojuszników przed ostrzałem. Gdy jesteś w miękkiej osłonie, ataki wymierzone w ciebie są Bardzo Trudne (–20) zamiast Trudnych (–10). Gdy jesteś w średniej osłonie, ataki są Ekstremalnie Trudne (–30) zamiast Bardzo Trudnych (– 20).",
+    "description": "Testy: Rzemiosło przy budowaniu osłon Wykorzystujesz każdy dostępny teren, by osłonić siebie i sojuszników przed ostrzałem. Gdy jesteś w miękkiej osłonie, ataki wymierzone w ciebie są Trudne (–20) zamiast Problematycznych (–10). Gdy jesteś w średniej osłonie, ataki są Bardzo Trudne (–30) zamiast Bardzo Trudnych (– 20).",
     "source": "Podręcznik Gracza: Krasnoludy",
     "page": 80
   },

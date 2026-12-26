@@ -522,7 +522,7 @@
       "range": "Ty",
       "target": "Ty",
       "duration": "Liczba Rund równa Bonusowi z Siły Woli",
-      "description": "Gromadząc wokół siebie cienie Ulgu, maskujesz swoje działania — w tym również rzucanie samego tego zaklęcia — i wydaje się, że robisz coś zupełnie innego (twój wybór). Dla obserwatora twoje położenie pozostaje takie samo, lecz zdajesz się zajęty inną czynnością. Na przykład w oczach wszystkich możesz czytać książkę, podczas gdy w rzeczywistości walisz kogoś pięścią w twarz. Jeśli twoje działanie dotyka kogoś innego (np. atak, zaklęcie, kradzież kieszonkowa itp.), ofierze przysługuje Test Przeciwstawny Percepcji/Splatania Magii (Ulgu) pozwalający przejrzeć iluzję. Ci, którzy mają Talent Percepcja Magiczna, muszą zdać Trudny (-10) Test Percepcji, by zauważyć iluzję.",
+      "description": "Gromadząc wokół siebie cienie Ulgu, maskujesz swoje działania — w tym również rzucanie samego tego zaklęcia — i wydaje się, że robisz coś zupełnie innego (twój wybór). Dla obserwatora twoje położenie pozostaje takie samo, lecz zdajesz się zajęty inną czynnością. Na przykład w oczach wszystkich możesz czytać książkę, podczas gdy w rzeczywistości walisz kogoś pięścią w twarz. Jeśli twoje działanie dotyka kogoś innego (np. atak, zaklęcie, kradzież kieszonkowa itp.), ofierze przysługuje Test Przeciwstawny Percepcji/Splatania Magii (Ulgu) pozwalający przejrzeć iluzję. Ci, którzy mają Talent Percepcja Magiczna, muszą zdać Problematyczny (-10) Test Percepcji, by zauważyć iluzję.",
       "source": "Grimuar (nieoficjalny)",
       "page": 17
     },
@@ -775,7 +775,7 @@
       "range": "Ty",
       "target": "Obszarowy (liczba metrów równa Sile Woli)",
       "duration": "Natychmiastowy",
-      "description": "Twoje czary destabilizują Dhar spajający wszystkie Demony w Obszarze. Wszystkie objęte działaniem cele z Cechą Stworzenia Demoniczny muszą zdać Trudny (-10) Test Siły Woli, inaczej otrzymują magiczny pocisk o Obrażeniach równych Twojej Premii z Siły Woli (ignorujący Punkty Zbroi). Przy Zdumiewającej Porażce (6+) cel zostaje wygnany z tego świata, o ile ma Cechę Stworzenia Niestabilny. Wzmocnienie: Za każde +2 PS możesz utrudnić Test Siły Woli o jeden stopień (czyli z Bardzo Trudnego na Beznadziejny).",
+      "description": "Twoje czary destabilizują Dhar spajający wszystkie Demony w Obszarze. Wszystkie objęte działaniem cele z Cechą Stworzenia Demoniczny muszą zdać Problematyczny (-10) Test Siły Woli, inaczej otrzymują magiczny pocisk o Obrażeniach równych Twojej Premii z Siły Woli (ignorujący Punkty Zbroi). Przy Zdumiewającej Porażce (6+) cel zostaje wygnany z tego świata, o ile ma Cechę Stworzenia Niestabilny. Wzmocnienie: Za każde +2 PS możesz utrudnić Test Siły Woli o jeden stopień (czyli z Bardzo Trudnego na Beznadziejny).",
       "source": "Grimuar (nieoficjalny)",
       "page": 37
     },
@@ -907,7 +907,7 @@
       "range": "Liczba metrów równa Sile Woli",
       "target": "Ty",
       "duration": "Liczba Rund równa Bonusowi z Siły Woli",
-      "description": "Przywołujesz kulę oślepiającego światła. Każdy, kto nie został ostrzeżony przed błyskiem, musi zdać Trudny (-10) Test Intuicji albo zyskuje PS+1 Stanów Oślepienie. Ci, którym Test się powiedzie, nie mogą obrać Cię za cel, nie zostając przy tym oślepionymi.",
+      "description": "Przywołujesz kulę oślepiającego światła. Każdy, kto nie został ostrzeżony przed błyskiem, musi zdać Problematyczny (-10) Test Intuicji albo zyskuje PS+1 Stanów Oślepienie. Ci, którym Test się powiedzie, nie mogą obrać Cię za cel, nie zostając przy tym oślepionymi.",
       "source": "Grimuar (nieoficjalny)",
       "page": 28
     },
@@ -951,7 +951,7 @@
       "range": "1 mila",
       "target": "Specjalny",
       "duration": "Natychmiastowy",
-      "description": "Twoja magia wyzwala potężny huk gromu, słyszalny na wielką odległość. Wszystkie stworzenia posiadające Cechy Stworzenia Płochliwy lub Głupi zyskują 3 Stany Panika. MG może zażądać od jeźdźców zdania Trudnego (-10) Testu Powożenia lub Jeździectwa, aby uspokoili swoje wierzchowce.",
+      "description": "Twoja magia wyzwala potężny huk gromu, słyszalny na wielką odległość. Wszystkie stworzenia posiadające Cechy Stworzenia Płochliwy lub Głupi zyskują 3 Stany Panika. MG może zażądać od jeźdźców zdania Problematycznego (-10) Testu Powożenia lub Jeździectwa, aby uspokoili swoje wierzchowce.",
       "source": "Grimuar (nieoficjalny)",
       "page": 28
     },
@@ -3503,7 +3503,7 @@
       "range": "Liczba metrów równa Sile Woli",
       "target": "Obszar (Specjalny)",
       "duration": "Natychmiastowy",
-      "description": "Z czubków Twoich palców wystrzeliwuje promień ciemnozielonego światła, obejmujący Obszar o promieniu Premii z Siły Woli metrów. Wszelka martwa materia organiczna (drewno, skóra, włókna roślinne lub tkaniny) na drodze promienia natychmiast gnije i obraca się w pył albo maź. Stworzenia mogą zdać Trudny (-10) Test Uniku, aby uchronić swoje wyposażenie przed zniszczeniem, poza tym jednak nic im nie grozi. Jedynym wyjątkiem są stworzenia posiadające cechy Konstrukt i Ożywieniec. Takie stworzenia otrzymują magiczny pocisk o Obrażeniach +5.",
+      "description": "Z czubków Twoich palców wystrzeliwuje promień ciemnozielonego światła, obejmujący Obszar o promieniu Premii z Siły Woli metrów. Wszelka martwa materia organiczna (drewno, skóra, włókna roślinne lub tkaniny) na drodze promienia natychmiast gnije i obraca się w pył albo maź. Stworzenia mogą zdać Problematyczny (-10) Test Uniku, aby uchronić swoje wyposażenie przed zniszczeniem, poza tym jednak nic im nie grozi. Jedynym wyjątkiem są stworzenia posiadające cechy Konstrukt i Ożywieniec. Takie stworzenia otrzymują magiczny pocisk o Obrażeniach +5.",
       "source": "Grimuar (nieoficjalny)",
       "page": 24
     },
@@ -3536,7 +3536,7 @@
       "range": "Liczba metrów równa Sile Woli",
       "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
       "duration": "Liczba Rund równa Bonusowi z Siły Woli",
-      "description": "Obierasz za cel nagi skrawek ziemi i wywołujesz z niej gęsty żywopłot cierni, pnączy i jeżyn. Rośliny smagają i chwytają wszystko, co porusza się w Obszarze, zadając na koniec Twojej Tury w każdej Rundzie magiczny pocisk o Obrażeniach +0. Obszar liczy się jako teren trudny do przebycia. Każde stworzenie próbujące przejść przez Obszar pieszo musi zdać Trudny (-10) Test Zwinności albo zyskuje +1 Stan Pochwycenie, którego Siła równa się Twojej Sile Woli. Gdy zaklęcie się kończy, ciernisty żywopłot traci swoje nadprzyrodzone właściwości.",
+      "description": "Obierasz za cel nagi skrawek ziemi i wywołujesz z niej gęsty żywopłot cierni, pnączy i jeżyn. Rośliny smagają i chwytają wszystko, co porusza się w Obszarze, zadając na koniec Twojej Tury w każdej Rundzie magiczny pocisk o Obrażeniach +0. Obszar liczy się jako teren trudny do przebycia. Każde stworzenie próbujące przejść przez Obszar pieszo musi zdać Problematyczny (-10) Test Zwinności albo zyskuje +1 Stan Pochwycenie, którego Siła równa się Twojej Sile Woli. Gdy zaklęcie się kończy, ciernisty żywopłot traci swoje nadprzyrodzone właściwości.",
       "source": "Grimuar (nieoficjalny)",
       "page": 25
     },
@@ -3673,7 +3673,7 @@
       "range": "Ty",
       "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
       "duration": "Liczba godzin równa Bonusowi z Siły Woli",
-      "description": "To zaklęcie wymaga dziesięciu minut cichej medytacji, zanim przystąpisz do splatania i rzucania. Przywołujesz kopułę z przezroczystej, bursztynowo-nefrytowej energii, która odpycha większość stworzeń i wysusza inwazyjną roślinność. Kapłani Druidzcy, wyznawcy Starej Wiary oraz zwykłe zwierzęta mogą swobodnie wchodzić w Obszar i go opuszczać. Stworzenia posiadające cechy Spaczenie, Demoniczny, Mutacja lub Ożywieniec zyskują stan Panika, dopóki go nie opuszczą. Wszystkim pozostałym stworzeniom przysługuje Przeciwstawny Test Opanowania, aby oprzeć się zyskaniu stanu Panika, z następującymi modyfikatorami: Rasa Trudność Testu Opanowania Leśne Elfy, Zwiadowcy Przeciętny (+20) Ludzie, Niziołki, Gnomy Trudny (-10) Krasnoludy,Wysokie Elfy Ciężki (-20) Pozostałe żywe stworzenia Bardzo Trudny (-30)",
+      "description": "To zaklęcie wymaga dziesięciu minut cichej medytacji, zanim przystąpisz do splatania i rzucania. Przywołujesz kopułę z przezroczystej, bursztynowo-nefrytowej energii, która odpycha większość stworzeń i wysusza inwazyjną roślinność. Kapłani Druidzcy, wyznawcy Starej Wiary oraz zwykłe zwierzęta mogą swobodnie wchodzić w Obszar i go opuszczać. Stworzenia posiadające cechy Spaczenie, Demoniczny, Mutacja lub Ożywieniec zyskują stan Panika, dopóki go nie opuszczą. Wszystkim pozostałym stworzeniom przysługuje Przeciwstawny Test Opanowania, aby oprzeć się zyskaniu stanu Panika, z następującymi modyfikatorami: Rasa Trudność Testu Opanowania Leśne Elfy, Zwiadowcy Przeciętny (+20) Ludzie, Niziołki, Gnomy Problematyczny (-10) Krasnoludy,Wysokie Elfy Ciężki (-20) Pozostałe żywe stworzenia Bardzo Trudny (-30)",
       "source": "Grimuar (nieoficjalny)",
       "page": 24
     },
@@ -3706,7 +3706,7 @@
       "range": "Liczba metrów równa Sile Woli",
       "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
       "duration": "Liczba minut równa Sile Woli",
-      "description": "Przyzywasz iluzoryczne stworzenia, które przemykają po obszarze działania, uwodząc i dezorientując Twoich wrogów. Iluzoryczne stworzenia zwiodą każdego, kto nie ma Talentu Percepcja Magiczna. Ci, którzy mają Percepcję Magiczną, mogą zdać Trudny (-10) Test Percepcji, by pojąć, że to iluzja, i uniknąć jej skutków, ale nie mogą przez nią przejrzeć. Stworzenia zachowują się tak, jak im nakażesz, i mają Cechę Stworzenia Dekoncentrujący. Jeśli stworzenia są nęcące, każdy, kto na nie patrzy, zyskuje Stan Oszołomienie. Jeśli stworzenia są straszliwe, mają Cechę Stworzenia Strach 1 . Iluzja jest nieruchoma. Poświęcając swoją Akcję, możesz wykonać Ciężki (-20) Test Splatania Magii, by sprawić, że iluzja poruszy się w danej Rundzie. Wzmocnienie: Za każde +2 PS możesz zwiększyć liczbę nakładanych Stanów albo poziom Strachu o +1.",
+      "description": "Przyzywasz iluzoryczne stworzenia, które przemykają po obszarze działania, uwodząc i dezorientując Twoich wrogów. Iluzoryczne stworzenia zwiodą każdego, kto nie ma Talentu Percepcja Magiczna. Ci, którzy mają Percepcję Magiczną, mogą zdać Problematyczny (-10) Test Percepcji, by pojąć, że to iluzja, i uniknąć jej skutków, ale nie mogą przez nią przejrzeć. Stworzenia zachowują się tak, jak im nakażesz, i mają Cechę Stworzenia Dekoncentrujący. Jeśli stworzenia są nęcące, każdy, kto na nie patrzy, zyskuje Stan Oszołomienie. Jeśli stworzenia są straszliwe, mają Cechę Stworzenia Strach 1 . Iluzja jest nieruchoma. Poświęcając swoją Akcję, możesz wykonać Ciężki (-20) Test Splatania Magii, by sprawić, że iluzja poruszy się w danej Rundzie. Wzmocnienie: Za każde +2 PS możesz zwiększyć liczbę nakładanych Stanów albo poziom Strachu o +1.",
       "source": "Grimuar (nieoficjalny)",
       "page": 35
     },
@@ -3750,7 +3750,7 @@
       "range": "Ty",
       "target": "Obszarowy (liczba metrów równa Bonusowi z Siły Woli)",
       "duration": "Liczba minut równa Bonusowi z Siły Woli",
-      "description": "Wszystkie żywe stworzenia w Obszarze muszą zdać Trudny (-10) Test Opanowania, inaczej nie robią nic poza staniem w miejscu i lubieżnym tańcem do nieziemskiej muzyki, którą słyszą tylko one. Cele nie mogą wykonywać żadnego Ruchu ani Akcji, dopóki działanie zaklęcia nie ustanie: liczą się jako Bezbronne Cele (WFRP4, s. 162). Zaklęcie kończy się, gdy dowolne dotknięte nim stworzenie zostanie zaatakowane.",
+      "description": "Wszystkie żywe stworzenia w Obszarze muszą zdać Problematyczny (-10) Test Opanowania, inaczej nie robią nic poza staniem w miejscu i lubieżnym tańcem do nieziemskiej muzyki, którą słyszą tylko one. Cele nie mogą wykonywać żadnego Ruchu ani Akcji, dopóki działanie zaklęcia nie ustanie: liczą się jako Bezbronne Cele (WFRP4, s. 162). Zaklęcie kończy się, gdy dowolne dotknięte nim stworzenie zostanie zaatakowane.",
       "source": "Grimuar (nieoficjalny)",
       "page": 34
     },
@@ -4630,7 +4630,7 @@
       "range": "Dotyk",
       "target": "1",
       "duration": "Natychmiastowy",
-      "description": "Natychmiast blokujesz w umyśle innej żywej postaci wspomnienie określonego wydarzenia. Musisz znać szczegóły tego wydarzenia i móc porozumieć się z postacią w języku, który ona rozumie. Jeśli zablokowane wspomnienie ma przerażającą naturę, postać będzie miewać koszmary mgliście przywodzące je na myśl. Po każdym nocnym odpoczynku ofiara może wykonać Bardzo Trudny (-30) Test Inteligencji, by odzyskać swoje wspomnienie; jeśli je odzyska, postać musi wykonać Trudny (-10) Test Opanowania albo zyskuje punkt Zepsucia.",
+      "description": "Natychmiast blokujesz w umyśle innej żywej postaci wspomnienie określonego wydarzenia. Musisz znać szczegóły tego wydarzenia i móc porozumieć się z postacią w języku, który ona rozumie. Jeśli zablokowane wspomnienie ma przerażającą naturę, postać będzie miewać koszmary mgliście przywodzące je na myśl. Po każdym nocnym odpoczynku ofiara może wykonać Bardzo Trudny (-30) Test Inteligencji, by odzyskać swoje wspomnienie; jeśli je odzyska, postać musi wykonać Problematyczny (-10) Test Opanowania albo zyskuje punkt Zepsucia.",
       "source": "Grimuar (nieoficjalny)",
       "page": 12
     },
@@ -4784,7 +4784,7 @@
       "range": "Ty",
       "target": "Obszarowy (liczba metrów równa Bonusowi z Inteligencji)",
       "duration": "Liczba minut równa Inteligencji",
-      "description": "Dhar wylewa się z Ciebie, odmieniając wygląd otaczającego Cię obszaru. Przerażająca iluzja przemieszcza się wraz z Tobą. Drzewa wyginają się i wykrzywiają, kora układa się w szydercze lub wykrzywione grymasem twarze, w kamieniarce zdają się formować chwytające dłonie, a martwe przedmioty wyglądają, jakby przepełniał je złowrogi zamiar. Każdy, kto nie ma Talentu Percepcja Magiczna, a zobaczy obrany za cel obszar, musi zdać Wymagający (+0) Test Opanowania , inaczej podlega działaniu Grozy (1 + PS). Nieudany Test powoduje też liczbę punktów Zepsucia równą Twojej Premii z Siły Woli. Ci, którzy mają Percepcję Magiczną, mogą zdać Trudny (-10) Test Percepcji,by pojąć, że to iluzja, choć nie przejrzą przez nią.",
+      "description": "Dhar wylewa się z Ciebie, odmieniając wygląd otaczającego Cię obszaru. Przerażająca iluzja przemieszcza się wraz z Tobą. Drzewa wyginają się i wykrzywiają, kora układa się w szydercze lub wykrzywione grymasem twarze, w kamieniarce zdają się formować chwytające dłonie, a martwe przedmioty wyglądają, jakby przepełniał je złowrogi zamiar. Każdy, kto nie ma Talentu Percepcja Magiczna, a zobaczy obrany za cel obszar, musi zdać Wymagający (+0) Test Opanowania , inaczej podlega działaniu Grozy (1 + PS). Nieudany Test powoduje też liczbę punktów Zepsucia równą Twojej Premii z Siły Woli. Ci, którzy mają Percepcję Magiczną, mogą zdać Problematyczny (-10) Test Percepcji,by pojąć, że to iluzja, choć nie przejrzą przez nią.",
       "source": "Grimuar (nieoficjalny)",
       "page": 36
     },

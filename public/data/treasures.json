@@ -1151,7 +1151,7 @@
   {
    "name": "Obłęd",
    "god": "Nurgle",
-   "effect": "Trafiony zdaje Trudny (−10) Test Opanowania albo dostaje 1 Stan Złamany.",
+   "effect": "Trafiony zdaje Problematyczny (−10) Test Opanowania albo dostaje 1 Stan Złamany.",
    "page": 39
   },
   {
@@ -1199,7 +1199,7 @@
   {
    "name": "Mutowanie",
    "god": "Tzeentch",
-   "effect": "Trafiony zdaje Trudny (−10) Test Odporności albo zyskuje mutację Tzeentcha.",
+   "effect": "Trafiony zdaje Problematyczny (−10) Test Odporności albo zyskuje mutację Tzeentcha.",
    "page": 40
   },
   {
@@ -1241,7 +1241,7 @@
   {
    "name": "Śluz",
    "god": "Nurgle",
-   "effect": "Trafiona żywa istota zdaje Trudny (−10) Test Odporności albo wymiotuje: 1 Oszołomienie i Powalenie. Wymiociny istoty Demonicznej stają się Śluzem Chaosu.",
+   "effect": "Trafiona żywa istota zdaje Problematyczny (−10) Test Odporności albo wymiotuje: 1 Oszołomienie i Powalenie. Wymiociny istoty Demonicznej stają się Śluzem Chaosu.",
    "page": 42
   },
   {

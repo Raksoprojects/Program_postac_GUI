@@ -1440,7 +1440,7 @@
       "range": "Liczba metrów równa wartości Ogłady",
       "target": "1",
       "duration": "Natychmiast",
-      "description": "Wykrzykujesz modlitwy o oczyszczenie świata z Pana Much. Celem mogą być wyłącznie demony i wyznawcy Nurgla. Cel otrzymuje 1k10+PS Ran ignorujących Bonus z Wytrzymałości i Punkty Pancerza, a jeśli nie zda Trudnego (-10) Testu Wytrzymałości — także Stany Oszołomienie i Podpalenie (po 1). Przez Bonus z Ogłady Rund Cud znosi Cechy Dekoncentrujący, Zakażony, Zarobaczony i Rzucanie Czarów (Nurgle), jeśli cel je posiada.",
+      "description": "Wykrzykujesz modlitwy o oczyszczenie świata z Pana Much. Celem mogą być wyłącznie demony i wyznawcy Nurgla. Cel otrzymuje 1k10+PS Ran ignorujących Bonus z Wytrzymałości i Punkty Pancerza, a jeśli nie zda Problematycznego (-10) Testu Wytrzymałości — także Stany Oszołomienie i Podpalenie (po 1). Przez Bonus z Ogłady Rund Cud znosi Cechy Dekoncentrujący, Zakażony, Zarobaczony i Rzucanie Czarów (Nurgle), jeśli cel je posiada.",
       "source": "Warriors of Salvation (nieoficjalny)"
     },
     {
@@ -1530,7 +1530,7 @@
       "range": "Liczba metrów równa wartości Ogłady",
       "target": "Obszarowy (liczba metrów równa Bonusowi z Ogłady)",
       "duration": "Natychmiast",
-      "description": "Ojciec Taal odpowiada ogłuszającym grzmotem. Cele muszą zdać Trudny (-10) Test Inicjatywy albo otrzymują Stany Ogłuszenie i Oszołomienie. Huk słychać z odległości do mili.",
+      "description": "Ojciec Taal odpowiada ogłuszającym grzmotem. Cele muszą zdać Problematyczny (-10) Test Inicjatywy albo otrzymują Stany Ogłuszenie i Oszołomienie. Huk słychać z odległości do mili.",
       "source": "Warriors of Salvation (nieoficjalny)"
     },
     {

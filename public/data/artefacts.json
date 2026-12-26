@@ -345,7 +345,7 @@
      ]
     },
     "Krwawienia": {
-     "text": "Trafienie zadaje Stan Krwawienie; dopóki pocisku nie usunie się Przeciętnym (+0) Testem Leczenia, ofiara co minutę dostaje kolejny Stan Krwawienie. Pocisk zbiera krew — przydatną jako składnik zaklęć."
+     "text": "Trafienie zadaje Stan Krwawienie; dopóki pocisku nie usunie się Wymagającym (+0) Testem Leczenia, ofiara co minutę dostaje kolejny Stan Krwawienie. Pocisk zbiera krew — przydatną jako składnik zaklęć."
     },
     "Wybuchu": {
      "text": "Pocisk eksploduje tam, gdzie uderzy — trafiając czy nie. Zamiast Obrażeń łuku zadaje Obrażenia bomby (+12), z Zaletami bomby."
@@ -372,7 +372,7 @@
      "text": "Nieudany Test Umiejętności Strzeleckich możesz odwrócić, jeśli da to sukces."
     },
     "Jadu": {
-     "text": "Ofiara musi zdać Trudny (−10) Test Odporności albo otrzymuje Stan Zatrucie."
+     "text": "Ofiara musi zdać Problematyczny (−10) Test Odporności albo otrzymuje Stan Zatrucie."
     }
    }
   },
@@ -694,7 +694,7 @@
      "min": 38,
      "max": 40,
      "name": "Niezgoda",
-     "text": "Raz na starcie Akcją wskazujesz związanego z tobą wroga: Trudny (−10) Test Opanowania albo PS Stanów Oszołomienie od syczących szeptów zawiści."
+     "text": "Raz na starcie Akcją wskazujesz związanego z tobą wroga: Problematyczny (−10) Test Opanowania albo PS Stanów Oszołomienie od syczących szeptów zawiści."
     },
     {
      "min": 41,
@@ -890,7 +890,7 @@
      "min": 56,
      "max": 65,
      "name": "Buty Ciszy",
-     "text": "Idąc zwykłym krokiem nie zaalarmujesz nikogo, kto nie uważa. Wartownik musi zdać Bardzo Trudny (−30) Test Percepcji (Trudny (−10), gdy biegniesz albo szarżujesz)."
+     "text": "Idąc zwykłym krokiem nie zaalarmujesz nikogo, kto nie uważa. Wartownik musi zdać Bardzo Trudny (−30) Test Percepcji (Problematyczny (−10), gdy biegniesz albo szarżujesz)."
     },
     {
      "min": 66,
@@ -1338,7 +1338,7 @@
      "min": 21,
      "max": 22,
      "name": "Mikstura Przebrania",
-     "text": "Przybierasz wygląd kogoś lub czegoś podobnego rozmiaru. Zwracający uwagę: Bardzo Trudny (−30) Test Percepcji (z Percepcją Magiczną — Przeciętny (+0)).",
+     "text": "Przybierasz wygląd kogoś lub czegoś podobnego rozmiaru. Zwracający uwagę: Bardzo Trudny (−30) Test Percepcji (z Percepcją Magiczną — Wymagający (+0)).",
      "duration": "1 godzina",
      "ingredients": "7 kameleopijawek, krzywe lustro, mózg sobowtóra"
     },
@@ -1436,7 +1436,7 @@
      "min": 45,
      "max": 46,
      "name": "Mikstura Niewidzialności",
-     "text": "Stajesz się niewidzialny dla zwykłych zmysłów; z Percepcją Magiczną — Przeciętny (+0) Test Percepcji, by wyczuć czyjąś obecność. Nie możesz w tym czasie rzucać zaklęć.",
+     "text": "Stajesz się niewidzialny dla zwykłych zmysłów; z Percepcją Magiczną — Wymagający (+0) Test Percepcji, by wyczuć czyjąś obecność. Nie możesz w tym czasie rzucać zaklęć.",
      "duration": "2k10 minut",
      "ingredients": "5 kameleopijawek, obsydianowy pręt z chryzoprazem"
     },
@@ -1689,7 +1689,7 @@
      "min": 61,
      "max": 65,
      "name": "Pierścień Niewidzialności",
-     "text": "Akcją Darmową stajesz się niewidzialny dla zwykłych zmysłów (z Percepcją Magiczną — Przeciętny (+0) Test Percepcji). Hałas albo atak przerywa efekt. Przy włączeniu i co godzinę: Łatwy (+40) Test Opanowania albo Punkt Zepsucia."
+     "text": "Akcją Darmową stajesz się niewidzialny dla zwykłych zmysłów (z Percepcją Magiczną — Wymagający (+0) Test Percepcji). Hałas albo atak przerywa efekt. Przy włączeniu i co godzinę: Łatwy (+40) Test Opanowania albo Punkt Zepsucia."
     },
     {
      "min": 66,
@@ -1835,7 +1835,7 @@
      "min": 91,
      "max": 95,
      "name": "Szata Całunu",
-     "text": "Raz dziennie na SW minut przybierasz wygląd dowolnego Ożywieńca, z tymi samymi efektami psychologicznymi. Percepcja Magiczna wyczuje fałsz; zachowanie niepasujące do postaci pozwala na Przeciętny (+0) Test Intuicji."
+     "text": "Raz dziennie na SW minut przybierasz wygląd dowolnego Ożywieńca, z tymi samymi efektami psychologicznymi. Percepcja Magiczna wyczuje fałsz; zachowanie niepasujące do postaci pozwala na Wymagający (+0) Test Intuicji."
     },
     {
      "min": 96,
@@ -2052,7 +2052,7 @@
      "min": 11,
      "max": 65,
      "name": "Grimuar",
-     "text": "Zaklęcia jednej Tradycji i Magii Prostej w Języku (Magicznym), BSW właściciela + 1k5. Przepisanie zaklęcia do własnego grimuaru: Test Języka (Magicznego) — Łatwy (+40) dla Magii Prostej, Przeciętny (+20) dla tajemnych, Przeciętny (+0) dla zaklęć Tradycji. 15% szans, że właściciel rzucił na niego klątwę, Alarm albo zastawił pułapkę.",
+     "text": "Zaklęcia jednej Tradycji i Magii Prostej w Języku (Magicznym), BSW właściciela + 1k5. Przepisanie zaklęcia do własnego grimuaru: Test Języka (Magicznego) — Łatwy (+40) dla Magii Prostej, Przeciętny (+20) dla tajemnych, Wymagający (+0) dla zaklęć Tradycji. 15% szans, że właściciel rzucił na niego klątwę, Alarm albo zastawił pułapkę.",
      "rolls": [
       "grimoire"
      ]
@@ -2079,7 +2079,7 @@
      "min": 81,
      "max": 85,
      "name": "Księga Zepsucia",
-     "text": "Rzut oka na tekst: Przeciętny (+0) Test Opanowania przeciw Zepsuciu (drobne). Godzina lektury: Zepsucie (poważne), ale Wiedza (Chaos) dochodzi do każdej Profesji (+5). Ponowna lektura: Punkt Zepsucia bez korzyści.",
+     "text": "Rzut oka na tekst: Wymagający (+0) Test Opanowania przeciw Zepsuciu (drobne). Godzina lektury: Zepsucie (poważne), ale Wiedza (Chaos) dochodzi do każdej Profesji (+5). Ponowna lektura: Punkt Zepsucia bez korzyści.",
      "cursed": true
     },
     {
@@ -4730,7 +4730,7 @@
     "min": 81,
     "max": 99,
     "name": "Mniejsza Runa Śmierci",
-    "text": "Trafiona istota wskazanego rodzaju ginie, jeśli nie zda Przeciętnego (+0) Testu Odporności. Nie gaśnie.",
+    "text": "Trafiona istota wskazanego rodzaju ginie, jeśli nie zda Wymagającego (+0) Testu Odporności. Nie gaśnie.",
     "rolls": [
      "species"
     ]
