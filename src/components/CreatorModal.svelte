@@ -69,7 +69,8 @@
   type StepId = keyof typeof STEP_LABELS;
 
   let step = $state<StepId>("race");
-  let name = $state("Nowa Postać");
+  const DEFAULT_NAME = "Nowa Postać";
+  let name = $state(DEFAULT_NAME);
   let nameSex = $state<"M" | "K">("M");
 
   function rollName(): void {
@@ -767,6 +768,12 @@
     // Zamkniecie bez wyboru = domyslne +5 (talent zawsze podnosi ceche).
     onCharBonusConfirm(5);
   }
+
+  /** Escape, Anuluj, krzyzyk i klikniecie obok: pytanie, gdy cos juz wpisano lub wylosowano. */
+  function cancel(): void {
+    const started = raceName !== "" || raceRoll !== null || name !== DEFAULT_NAME;
+    if (!started || confirm("Zamknąć Kreator bez zapisywania danych?")) onClose();
+  }
 </script>
 
 {#snippet specButton(talent: string)}
@@ -791,7 +798,7 @@
   </div>
 {/snippet}
 
-<Modal title="Kreator postaci" {onClose}>
+<Modal title="Kreator postaci" onClose={cancel}>
   <ol class="steps" bind:this={stepsEl}>
     {#each steps as id, i (id)}
       <li class:active={step === id} class:done={stepIndex > i} title={STEP_LABELS[id]}>
@@ -1124,7 +1131,7 @@
   {/if}
 
   {#snippet footer()}
-    <button class="ghost" onclick={onClose}>Anuluj</button>
+    <button class="ghost" onclick={cancel}>Anuluj</button>
     {#if stepIndex > 0}<button class="ghost" onclick={back}>Wstecz</button>{/if}
     {#if step !== "summary"}
       <button class="primary" onclick={next} disabled={!canNext}>Dalej</button>
