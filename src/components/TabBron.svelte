@@ -15,8 +15,12 @@
   import Modal from "./Modal.svelte";
 
   const catalog = gameData.getWeaponsData();
-  const meleeGroups = [...new Set(Object.values(catalog.melee).map((w) => w.group))];
-  const rangedGroups = [...new Set(Object.values(catalog.ranged).map((w) => w.group))];
+  /** Pozycje katalogu bez wylaczonej tresci opcjonalnej (Nacje Ludzkosci). */
+  const shown = <T extends { optional?: string }>(rec: Record<string, T>) =>
+    Object.entries(rec).filter(([, d]) => store.optionalVisible(d.optional));
+  let meleeGroups = $derived([...new Set(shown(catalog.melee).map(([, w]) => w.group))]);
+  let rangedGroups = $derived([...new Set(shown(catalog.ranged).map(([, w]) => w.group))]);
+  let armourTypes = $derived([...new Set(shown(catalog.armour).map(([, a]) => a.type))]);
 
   let weapons = $derived(store.weapons);
   let armour = $derived(store.armour);
@@ -68,15 +72,15 @@
   type Entry = { name: string; kind: "melee" | "ranged" | "armour"; group: string; info: string };
   let entries = $derived.by((): Entry[] => {
     if (picker === "armour") {
-      return Object.entries(catalog.armour).map(([name, a]) => ({
+      return shown(catalog.armour).map(([name, a]) => ({
         name, kind: "armour" as const, group: a.type,
-        info: `PP ${a.ap} · ${a.locations.join(", ")}${a.qualities.length ? ` · ${a.qualities.join(", ")}` : ""}${
+        info: `PP ${a.ap} · ${a.locations.join(", ") || "dowolna Lokacja"}${a.qualities.length ? ` · ${a.qualities.join(", ")}` : ""}${
           a.enc ? ` · Obc. ${a.enc}` : ""}${priceInfo(a)}`
       }));
     }
     if (picker !== "weapon") return [];
     const list = (kind: "melee" | "ranged") =>
-      Object.entries(catalog[kind]).map(([name, w]) => ({
+      shown(catalog[kind]).map(([name, w]) => ({
         name, kind, group: w.group,
         info: `${damageLabel(w)} · ${kind === "ranged" ? (w.range ? `${w.range} m` : "") : (w.reach ?? "")}${
           w.qualities.length || w.flaws.length ? ` · ${[...w.qualities, ...w.flaws].join(", ")}` : ""}${
@@ -289,9 +293,13 @@
           <optgroup label="Broń Biała">{#each meleeGroups as g (g)}<option value={`melee:${g}`}>{g}</option>{/each}</optgroup>
           <optgroup label="Broń Zasięgowa">{#each rangedGroups as g (g)}<option value={`ranged:${g}`}>{g}</option>{/each}</optgroup>
         {:else}
-          {#each [...new Set(Object.values(catalog.armour).map((a) => a.type))] as g (g)}<option value={g}>{g}</option>{/each}
+          {#each armourTypes as g (g)}<option value={g}>{g}</option>{/each}
         {/if}
       </select>
+      <label class="check" title="Broń i pancerze z fanowskiego dodatku „Nacje Ludzkości” — opcjonalne, domyślnie ukryte">
+        <input type="checkbox" checked={store.showNations} onchange={(e) => { store.setShowNations(e.currentTarget.checked); groupFilter = ""; }} />
+        Nacje Ludzkości
+      </label>
       {#if homePrices}
         <button class="btn-sm ghost help" aria-expanded={priceHelp} title={PRICE_HELP} onclick={() => (priceHelp = !priceHelp)}>Ceny bazowe ?</button>
       {/if}

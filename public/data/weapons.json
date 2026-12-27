@@ -1232,6 +1232,896 @@
       "price": "16 ZK",
       "source": "Podręcznik Gracza: Wysokie Elfy",
       "page": 33
+    },
+    "Topór bojowy": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Rąbiąca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Pałka (Nacje)": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "reach": "Krótka",
+      "twoHanded": false,
+      "qualities": [
+        "Ogłuszająca"
+      ],
+      "flaws": [
+        "Tępa"
+      ],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "4 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Gwiazda zaranna": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Miażdżąca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Rzadka",
+      "price": "1 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Buzdygan (Nacje)": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Druzgocząca"
+      ],
+      "flaws": [
+        "Ciężka"
+      ],
+      "enc": "1",
+      "availability": "Rzadka",
+      "price": "3 ZK 12 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Oszczep ręczny": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": false,
+      "qualities": [
+        "Nadziewająca"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Powszechna",
+      "price": "10 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Nadziak (Nacje)": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "1 ZK 10 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Katana": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Szybka"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Dao": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Bułat (Nacje)": {
+      "group": "Podstawowa",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Parująca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Szabla kawaleryjska": {
+      "group": "Kawaleryjska",
+      "hands": "jednoręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Przebijająca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Rzadka",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Nadziak jeździecki": {
+      "group": "Kawaleryjska",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Nadziewająca",
+        "Przekłuwająca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Szabla (Nacje)": {
+      "group": "Szermiercza",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": false,
+      "qualities": [
+        "Parująca",
+        "Szybka"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Rzadka",
+      "price": "5 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Szpada (Nacje)": {
+      "group": "Szermiercza",
+      "hands": "jednoręczna",
+      "damage": 3,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": false,
+      "qualities": [
+        "Parująca",
+        "Szybka",
+        "Nadziewająca"
+      ],
+      "flaws": [
+        "Tępa"
+      ],
+      "enc": "1",
+      "availability": "Rzadka",
+      "price": "5 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Tygrysie pazury": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "reach": "B. krótka",
+      "twoHanded": false,
+      "qualities": [
+        "Szybka"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "3 ZK 8 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Ukryte ostrze naręczne": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "reach": "Kontaktowa",
+      "twoHanded": false,
+      "qualities": [
+        "Ukryta",
+        "Nadziewająca"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Katar": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 3,
+      "sb": true,
+      "reach": "Krótka",
+      "twoHanded": false,
+      "qualities": [
+        "Nadziewająca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Rękawice pancerne": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "reach": "Kontaktowa",
+      "twoHanded": false,
+      "qualities": [
+        "Ogłuszająca",
+        "Tarcza 1"
+      ],
+      "flaws": [],
+      "shield": 1,
+      "enc": "1",
+      "availability": "Bardzo rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Pata": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Parująca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Cestus": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "reach": "Kontaktowa",
+      "twoHanded": false,
+      "qualities": [
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Powszechna",
+      "price": "8 s 10 p",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Sztylet pchnięciowy": {
+      "group": "Bijatyka",
+      "hands": "jednoręczna",
+      "damage": 1,
+      "sb": true,
+      "reach": "Kontaktowa",
+      "twoHanded": false,
+      "qualities": [
+        "Ukryta"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Powszechna",
+      "price": "12 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Cep z gwiazdą zaranną": {
+      "group": "Korbacz",
+      "hands": "jednoręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": false,
+      "qualities": [
+        "Miażdżąca",
+        "Dekoncentrująca",
+        "Plącząca"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Bardzo rzadka",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Łańcuch z sierpem": {
+      "group": "Korbacz",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": false,
+      "qualities": [
+        "Dekoncentrująca",
+        "Unieruchamiająca",
+        "Plącząca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "2 ZK 10 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Nunczako": {
+      "group": "Korbacz",
+      "hands": "jednoręczna",
+      "damage": 3,
+      "sb": true,
+      "reach": "Krótka",
+      "twoHanded": false,
+      "qualities": [
+        "Dekoncentrująca",
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "12 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Urumi — mieczowy bicz": {
+      "group": "Korbacz",
+      "hands": "jednoręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": false,
+      "qualities": [
+        "Szybka",
+        "Dekoncentrująca",
+        "Plącząca"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Cep hydry": {
+      "group": "Korbacz",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Dekoncentrująca",
+        "Ogłuszająca",
+        "Plącząca"
+      ],
+      "flaws": [
+        "Powolna"
+      ],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Topór drzewcowy (Nacje)": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Parująca",
+        "Rąbiąca",
+        "Druzgocząca"
+      ],
+      "flaws": [
+        "Ciężka"
+      ],
+      "enc": "3",
+      "availability": "Rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Kosa bojowa": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Bardzo rzadka",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Lucerna": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": true,
+      "qualities": [
+        "Miażdżąca",
+        "Nadziewająca",
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "6 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Bec de corbin": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": true,
+      "qualities": [
+        "Nadziewająca",
+        "Przekłuwająca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "6 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Maczuga bojowa": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Powszechna",
+      "price": "12 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Gizarma": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": true,
+      "qualities": [
+        "Hakowata"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Powszechna",
+      "price": "1 ZK 8 s",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Glewia": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": true,
+      "qualities": [
+        "Rąbiąca",
+        "Hakowata"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Korseka": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "B. długa",
+      "twoHanded": true,
+      "qualities": [
+        "Parująca",
+        "Nadziewająca",
+        "Łamacz mieczy"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Bardzo rzadka",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Naginata": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Parująca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Smoczy kostur": {
+      "group": "Drzewcowa",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Parująca",
+        "Druzgocząca",
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "100 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Estok": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Nadziewająca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Rzadka",
+      "price": "8 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Miecz katowski": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Rzadka",
+      "price": "8 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Maksymilian": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Parująca",
+        "Rąbiąca",
+        "Przekłuwająca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "15 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Wielki miecz z Carroburga": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Parująca",
+        "Rąbiąca"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "20 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Topór abordażowy": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Rąbiąca",
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Powszechna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Topór norski": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Rąbiąca",
+        "Druzgocząca"
+      ],
+      "flaws": [
+        "Powolna"
+      ],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Gwiazda zaranna (dwuręczna)": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": true,
+      "qualities": [
+        "Miażdżąca",
+        "Ogłuszająca"
+      ],
+      "flaws": [
+        "Powolna"
+      ],
+      "enc": "3",
+      "availability": "Rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Buzdygan dwuręczny": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Średnia",
+      "twoHanded": true,
+      "qualities": [
+        "Druzgocząca",
+        "Ogłuszająca"
+      ],
+      "flaws": [
+        "Ciężka"
+      ],
+      "enc": "3",
+      "availability": "Rzadka",
+      "price": "7 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Nefrytowy długi miecz": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 6,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Szybka",
+        "Wyśmienity",
+        "Przekłuwająca",
+        "Niełamliwa"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "300 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Nodachi": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Przebijająca",
+        "Szybka",
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "15 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
+    },
+    "Nagamaki": {
+      "group": "Dwuręczna",
+      "hands": "dwuręczna",
+      "damage": 5,
+      "sb": true,
+      "reach": "Długa",
+      "twoHanded": true,
+      "qualities": [
+        "Szybka",
+        "Rąbiąca",
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "15 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 52,
+      "optional": "nacje"
     }
   },
   "ranged": {
@@ -2129,6 +3019,398 @@
       "source": "Podręcznik podstawowy",
       "page": 295,
       "note": "Objęty działaniem cel otrzymuje 1+PS Stanów Podpalenie (Obrażenia specjalne)."
+    },
+    "Kaczonóg": {
+      "group": "Prochowa",
+      "hands": "jednoręczna",
+      "damage": 8,
+      "sb": false,
+      "range": "10",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Odłamkowa 3",
+        "Pistolet"
+      ],
+      "flaws": [
+        "Przeładowanie 3"
+      ],
+      "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "1",
+      "availability": "Bardzo rzadka",
+      "price": "14 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Pistolet pojedynkowy": {
+      "group": "Prochowa",
+      "hands": "jednoręczna",
+      "damage": 8,
+      "sb": false,
+      "range": "30",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Celna",
+        "Pistolet"
+      ],
+      "flaws": [
+        "Przeładowanie 1"
+      ],
+      "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "0",
+      "availability": "Bardzo rzadka",
+      "price": "20 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Pistolet dwulufowy": {
+      "group": "Prochowa",
+      "hands": "jednoręczna",
+      "damage": 8,
+      "sb": false,
+      "range": "20",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Salwa (Nacje)",
+        "Pistolet",
+        "Wielostrzał 2"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 2"
+      ],
+      "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "1",
+      "availability": "Bardzo rzadka",
+      "price": "12 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Garłacz ręczny": {
+      "group": "Prochowa",
+      "hands": "jednoręczna",
+      "damage": 9,
+      "sb": false,
+      "range": "10",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Druzgocząca",
+        "Pistolet"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 3"
+      ],
+      "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "1",
+      "availability": "Bardzo rzadka",
+      "price": "20 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Dżezail": {
+      "group": "Prochowa",
+      "hands": "dwuręczna",
+      "damage": 9,
+      "sb": false,
+      "range": "150",
+      "twoHanded": true,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Precyzyjna"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 4"
+      ],
+      "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "50 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Łuk refleksyjny": {
+      "group": "Łuk",
+      "hands": "dwuręczna",
+      "damage": 3,
+      "sb": true,
+      "range": "40",
+      "twoHanded": true,
+      "qualities": [
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Łuk Śmierci": {
+      "group": "Łuk",
+      "hands": "dwuręczna",
+      "damage": 4,
+      "sb": true,
+      "range": "100",
+      "twoHanded": true,
+      "qualities": [
+        "Celna",
+        "Przebijająca",
+        "Precyzyjna"
+      ],
+      "flaws": [],
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "15 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Kusza powtarzalna": {
+      "group": "Kusza",
+      "hands": "dwuręczna",
+      "damage": 9,
+      "sb": false,
+      "range": "50",
+      "twoHanded": true,
+      "qualities": [
+        "Wielostrzał 3"
+      ],
+      "flaws": [
+        "Przeładowanie 3"
+      ],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Wiatrówka": {
+      "group": "Eksperymentalna",
+      "hands": "dwuręczna",
+      "damage": 8,
+      "sb": false,
+      "range": "50",
+      "twoHanded": true,
+      "qualities": [
+        "Wytłumiona"
+      ],
+      "flaws": [
+        "Przeładowanie 3"
+      ],
+      "note": "Bez Zalet Prochowa i Przebijająca (Zaleta Wytłumiona).",
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "100 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Granatnik": {
+      "group": "Eksperymentalna",
+      "hands": "dwuręczna",
+      "damage": 0,
+      "sb": false,
+      "range": "30",
+      "twoHanded": true,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 3"
+      ],
+      "note": "Obrażenia z amunicji: Nabój granatnikowy (3 ZK) +10, Odłamkowa 3, Druzgocząca. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "100 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Rewolwer": {
+      "group": "Eksperymentalna",
+      "hands": "jednoręczna",
+      "damage": 8,
+      "sb": false,
+      "range": "20",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Pistolet",
+        "Wielostrzał 6"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 6"
+      ],
+      "note": "Naboje rewolwerowe (6 sztuk, 10 s): +2 Obrażenia, Nadziewająca, Przekłuwająca. Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "25 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Trzylufowy pistolet powtarzalny": {
+      "group": "Eksperymentalna",
+      "hands": "jednoręczna",
+      "damage": 7,
+      "sb": false,
+      "range": "10",
+      "twoHanded": false,
+      "qualities": [
+        "Prochowa",
+        "Przebijająca",
+        "Salwa (Nacje)",
+        "Pistolet",
+        "Wielostrzał 3"
+      ],
+      "flaws": [
+        "Niebezpieczna",
+        "Przeładowanie 3"
+      ],
+      "note": "Pech parzysty (00, 88…): wybuch – pełne Obr. w ciebie, broń zniszczona.",
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "20 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Bomba żarowa (Nacje)": {
+      "group": "Materiały Wybuchowe",
+      "hands": "jednoręczna",
+      "damage": 15,
+      "sb": false,
+      "range": "BS",
+      "twoHanded": false,
+      "qualities": [
+        "Odłamkowa 5",
+        "Druzgocząca",
+        "Zapalająca"
+      ],
+      "flaws": [
+        "Niebezpieczna"
+      ],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "6 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Granaty torinoko": {
+      "group": "Materiały Wybuchowe",
+      "hands": "jednoręczna",
+      "damage": 0,
+      "sb": false,
+      "range": "BS×2",
+      "twoHanded": false,
+      "qualities": [
+        "Odłamkowa 5",
+        "Ninjutsu"
+      ],
+      "flaws": [
+        "Niebezpieczna"
+      ],
+      "note": "Obrażenia specjalne – zależą od efektu wybranego dla Zalety Ninjutsu.",
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Czakram": {
+      "group": "Miotana",
+      "hands": "jednoręczna",
+      "damage": 3,
+      "sb": true,
+      "range": "BS×3",
+      "twoHanded": false,
+      "qualities": [
+        "Rąbiąca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Młot do rzucania": {
+      "group": "Miotana",
+      "hands": "jednoręczna",
+      "damage": 3,
+      "sb": true,
+      "range": "BS×2",
+      "twoHanded": false,
+      "qualities": [
+        "Ogłuszająca"
+      ],
+      "flaws": [],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "1 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Shuriken": {
+      "group": "Miotana",
+      "hands": "jednoręczna",
+      "damage": 1,
+      "sb": true,
+      "range": "BS×4",
+      "twoHanded": false,
+      "qualities": [],
+      "flaws": [
+        "Tępa"
+      ],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "5 s",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
+    },
+    "Kunai": {
+      "group": "Miotana",
+      "hands": "jednoręczna",
+      "damage": 2,
+      "sb": true,
+      "range": "BS×3",
+      "twoHanded": false,
+      "qualities": [
+        "Nadziewająca"
+      ],
+      "flaws": [],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "1 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 53,
+      "optional": "nacje"
     }
   },
   "armour": {
@@ -2756,6 +4038,521 @@
       "page": 301,
       "penalty": "-20 do Percepcji, -20 do Skradania",
       "note": "Zasada opcjonalna Szybki pancerz."
+    },
+    "Napierśnik stechzeug": {
+      "type": "Turniejowa zbroja płytowa stechzeug",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 4,
+      "qualities": [
+        "Nieporęczny",
+        "Wytrzymały",
+        "Nieprzebijalny"
+      ],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "20 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Hełm stechzeug": {
+      "type": "Turniejowa zbroja płytowa stechzeug",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 4,
+      "qualities": [
+        "Nieporęczny",
+        "Wytrzymały",
+        "Nieprzebijalny"
+      ],
+      "penalty": "-30 do Percepcji",
+      "enc": "2",
+      "availability": "Bardzo rzadka",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Naręczaki stechzeug": {
+      "type": "Turniejowa zbroja płytowa stechzeug",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 4,
+      "qualities": [
+        "Nieporęczny",
+        "Wytrzymały",
+        "Nieprzebijalny"
+      ],
+      "penalty": "-10 do Zręczności",
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "16 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Napierśnik norski": {
+      "type": "Norska zbroja żelazna",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Nieprzebijalny",
+        "Kolczasty",
+        "Brzydki",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "5 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Rogaty hełm": {
+      "type": "Norska zbroja żelazna",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Częściowy",
+        "Brzydki"
+      ],
+      "penalty": "-10 do Percepcji",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "1 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Naręczaki norskie": {
+      "type": "Norska zbroja żelazna",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Nieprzebijalny",
+        "Brzydki",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "4 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Nogawice norskie": {
+      "type": "Norska zbroja żelazna",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Nieprzebijalny",
+        "Brzydki",
+        "Wrażliwe punkty"
+      ],
+      "penalty": "-20 do Skradania",
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "5 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Rogaty wielki hełm": {
+      "type": "Norska zbroja żelazna",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Nieprzebijalny",
+        "Brzydki",
+        "Wrażliwe punkty"
+      ],
+      "penalty": "-20 do Percepcji",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Napierśnik Chaosu": {
+      "type": "Zbroja Chaosu",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Zepsuty",
+        "Nieprzebijalny",
+        "Kolczasty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Rogaty hełm Chaosu": {
+      "type": "Zbroja Chaosu",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Zepsuty",
+        "Nieprzebijalny"
+      ],
+      "penalty": "-20 do Percepcji",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Naręczaki Chaosu": {
+      "type": "Zbroja Chaosu",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Zepsuty",
+        "Nieprzebijalny",
+        "Kolczasty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Nogawice Chaosu": {
+      "type": "Zbroja Chaosu",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Zepsuty",
+        "Nieprzebijalny",
+        "Kolczasty"
+      ],
+      "penalty": "-30 do Skradania",
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Kirys reiksplaty": {
+      "type": "Krasnoludzka reiksplata",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały",
+        "Wyśmienity",
+        "Nieprzebijalny"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "80 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Armet reiksplaty": {
+      "type": "Krasnoludzka reiksplata",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały",
+        "Wyśmienity",
+        "Nieprzebijalny"
+      ],
+      "penalty": "-10 do Percepcji",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Naręczaki reiksplaty": {
+      "type": "Krasnoludzka reiksplata",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały",
+        "Wyśmienity",
+        "Nieprzebijalny"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "60 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Nogawice reiksplaty": {
+      "type": "Krasnoludzka reiksplata",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały",
+        "Wyśmienity",
+        "Nieprzebijalny"
+      ],
+      "penalty": "-10 do Skradania",
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "80 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Dō": {
+      "type": "Zbroja samurajska",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały",
+        "Praktyczny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Kabuto": {
+      "type": "Zbroja samurajska",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Częściowy"
+      ],
+      "enc": "1",
+      "availability": "Egzotyczna",
+      "price": "2 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Kote": {
+      "type": "Zbroja samurajska",
+      "locations": [
+        "ramiona"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały",
+        "Praktyczny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "8 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Haidate": {
+      "type": "Zbroja samurajska",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały",
+        "Praktyczny",
+        "Wrażliwe punkty"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Kabuto z mengu": {
+      "type": "Zbroja samurajska",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Wytrzymały",
+        "Praktyczny",
+        "Wrażliwe punkty"
+      ],
+      "penalty": "-10 do Percepcji",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Nogawice lamelkowe": {
+      "type": "Lamelkowa",
+      "locations": [
+        "nogi"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Odporny na Pociski"
+      ],
+      "penalty": "-10 do Skradania",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "8 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Kaftan lamelkowy": {
+      "type": "Lamelkowa",
+      "locations": [
+        "ramiona",
+        "korpus"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Odporny na Pociski"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Hełm lamelkowy": {
+      "type": "Lamelkowa",
+      "locations": [
+        "głowa"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Odporny na Pociski",
+        "Częściowy"
+      ],
+      "penalty": "-10 do Percepcji",
+      "enc": "2",
+      "availability": "Egzotyczna",
+      "price": "3 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Gambeson (kaftan wełniany)": {
+      "type": "Pancerz pomocniczy i akcesoria",
+      "locations": [
+        "ramiona",
+        "korpus"
+      ],
+      "ap": 1,
+      "qualities": [
+        "Giętki"
+      ],
+      "enc": "1",
+      "availability": "Powszechna",
+      "price": "1 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Kaftan płytkowy": {
+      "type": "Pancerz pomocniczy i akcesoria",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 2,
+      "qualities": [
+        "Giętki",
+        "Nieprzebijalny"
+      ],
+      "enc": "3",
+      "availability": "Bardzo rzadka",
+      "price": "8 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Płaszcz horo": {
+      "type": "Pancerz pomocniczy i akcesoria",
+      "locations": [
+        "ramiona",
+        "korpus"
+      ],
+      "ap": 0,
+      "qualities": [
+        "Odporny na Pociski"
+      ],
+      "enc": "0",
+      "availability": "Egzotyczna",
+      "price": "15 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Zbroja lustrzana": {
+      "type": "Pancerz pomocniczy i akcesoria",
+      "locations": [
+        "korpus"
+      ],
+      "ap": 3,
+      "qualities": [
+        "Wytrzymały",
+        "Częściowy"
+      ],
+      "enc": "3",
+      "availability": "Egzotyczna",
+      "price": "10 ZK",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
+    },
+    "Trofea z czaszek": {
+      "type": "Pancerz pomocniczy i akcesoria",
+      "locations": [],
+      "ap": 0,
+      "qualities": [
+        "Strach 1",
+        "Brzydki"
+      ],
+      "note": "Można nosić na dowolnej Lokacji; bez PP.",
+      "enc": "0",
+      "source": "Nacje Ludzkości",
+      "page": 54,
+      "optional": "nacje"
     }
   },
   "armourSets": {
@@ -2832,7 +4629,19 @@
     "Praktyczny": "Nieudany Test z użyciem przedmiotu otrzymuje +1 PS; kary za noszenie pancerza o jeden poziom niższe. [PG 292]",
     "Brzydki": "Postrzegany negatywnie — powiązane Testy Ogłady mogą mieć karę do -10. [PG 292]",
     "Salwa": "Można strzelić tyle razy, ile wynosi Wartość, przed przeładowaniem; kolejne pociski w serii mają narastającą karę -10. Przeładowanie podnosi Salwę o 1 za każde (Wartość Przeładowania) PS. [PG: Krasnoludy 92]",
-    "Obsługiwana": "Pełna sprawność wymaga tylu wyszkolonych Bohaterów, ile wynosi Wartość; przy niepełnej obsłudze podwojone Przeładowanie, przy braku 2+ osób Wada Nieprecyzyjna, 3+ Niebezpieczna. [PG: Krasnoludy 92]"
+    "Obsługiwana": "Pełna sprawność wymaga tylu wyszkolonych Bohaterów, ile wynosi Wartość; przy niepełnej obsłudze podwojone Przeładowanie, przy braku 2+ osób Wada Nieprecyzyjna, 3+ Niebezpieczna. [PG: Krasnoludy 92]",
+    "Ukryta": "Broń ukryta pod ubraniem: zwykła Percepcja jej nie wykryje, potrzebne jest dokładne przeszukanie. Użyta na zaskoczonym celu zyskuje tymczasowo Zalety Przebijająca i Druzgocząca. [Nacje Ludzkości 53]",
+    "Miażdżąca": "Trafienie Krytyczne oprócz zranienia celu uszkadza trafiony element pancerza albo tarczę o 2 punkty. Przy Trafieniach Krytycznych ignorujesz Zaletę pancerza Nieprzebijalny. [Nacje Ludzkości 53]",
+    "Hakowata": "Po udanym ataku w zwarciu możesz zamiast Obrażeń ściągnąć wroga: Test Przeciwstawny Siły, sukces go przewraca. Jeździec zostaje ściągnięty z wierzchowca, ale nie jest Powalony. [Nacje Ludzkości 53]",
+    "Salwa (Nacje)": "W pełni załadowana broń wystrzeliwuje kilka pocisków w jednej Akcji (do wartości Wielostrzału): jeden wspólny Test US, Obrażenia rosną za każdy dodatkowy pocisk, ale Trafienie Krytyczne daje tylko jedną Ranę Krytyczną. Krytyczna Porażka: dwa rzuty w tabeli, liczy się wyższy. [Nacje Ludzkości 53]",
+    "Ninjutsu": "Jeden efekt wybrany na stałe dla całej partii bomb. Odwrócenie uwagi: wszyscy w promieniu 50 jardów słyszą wybuch i idą go sprawdzić. Dym: każdy w promieniu granatu jest Zaskoczony i dostaje 1+PS Oślepień. Ogłuszenie: Test Odporności (+0) albo 1+PS Oszołomień. Trucizna: Test Odporności (+0) albo 1+PS Zatruć. [Nacje Ludzkości 53]",
+    "Wytłumiona": "Strzał nie alarmuje od razu wrogów; broń traci Zalety Prochowa i Przebijająca. [Nacje Ludzkości 54]",
+    "Zapalająca": "Źródło nie podaje opisu tej Zalety – rozstrzyga MG. [Nacje Ludzkości 53]",
+    "Zepsuty": "Zrasta się z ciałem i nie da się go zdjąć; k10+8 Punktów Zepsucia za każdy założony element. Kto sprzeciwia się Mrocznym Bogom, traci 1 Żyw za każdy Punkt Zepsucia. Kto przyjmie ich wolę i nosi komplet, może nie potrzebować jedzenia, snu ani picia, jest odporny na Zmęczenie, a zbroja odzyskuje 1 PP dziennie. [Nacje Ludzkości 54]",
+    "Odporny na Pociski": "Ataki bronią zasięgową w ten element mają Obrażenia mniejsze o 2 i tracą Zaletę Przebijająca, także broń prochowa i inżynieryjna. [Nacje Ludzkości 55]",
+    "Kolczasty": "Trafienie w zwarciu bronią o długości Krótkiej lub mniejszej: atakujący otrzymuje k10 Ran pomniejszonych o swój BWt. Działa też, gdy noszący wygra zapasy. Uszkodzenie pancerza o 1 PP lub więcej niszczy kolce. [Nacje Ludzkości 55]",
+    "Nieporęczny": "Obciążenie większe o 1; ubranie i pancerz mają Obc. 1 nawet noszone, a kary ze Zmęczenia w takiej zbroi są podwojone.",
+    "Strach": "Noszący ma Cechę Strach o podanej wartości. [Nacje Ludzkości 54]"
   },
   "legacy": {
     "Broń Ręczna": "Miecz",

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { store } from "../lib/store.svelte";
   import { moneyLabel, rollMoney, weaponChoices, type KitItem, type MoneyRule } from "../lib/creationCareer";
   import type { Money } from "../lib/types";
 
@@ -73,7 +74,7 @@
       <h4>{g.from === "klasa" ? "Wyposażenie klasy" : "Wyposażenie profesji"}</h4>
       <ul>
         {#each g.items as { item, i } (i)}
-          {@const choices = weaponChoices(item.options[item.option], race)}
+          {@const choices = weaponChoices(item.options[item.option], race, (o) => store.optionalVisible(o))}
           <li>
             {#if item.options.length > 1}
               <select

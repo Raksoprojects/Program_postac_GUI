@@ -477,19 +477,23 @@ const CATALOG_ALIASES: Record<string, string> = {
 
 type CatalogHit = { weapon: CharWeapon; armour?: undefined } | { armour: CharArmour; weapon?: undefined };
 
+/** Czy brac z katalogu pozycje opcjonalne ("nacje"); domyslnie tylko zwykle. */
+type OptionalFilter = (optional: string | undefined) => boolean;
+const regularOnly: OptionalFilter = (optional) => !optional;
+
 /** Pozycja katalogu o dokladnie takiej nazwie (tylko jednoznaczne trafienie). */
-function catalogItem(text: string): CatalogHit | null {
+function catalogItem(text: string, visible: OptionalFilter): CatalogHit | null {
   if (NOT_A_WEAPON.has(text.trim().toLowerCase())) return null;
   const c = gameData.getWeaponsData();
   const target = gameData.normalize(CATALOG_ALIASES[gameData.normalize(text)] ?? text);
   const hits: CatalogHit[] = [];
   for (const kind of ["melee", "ranged"] as const) {
     for (const [name, def] of Object.entries(c[kind])) {
-      if (gameData.normalize(name) === target) hits.push({ weapon: weaponFromDef(name, def, kind) });
+      if (visible(def.optional) && gameData.normalize(name) === target) hits.push({ weapon: weaponFromDef(name, def, kind) });
     }
   }
   for (const [name, def] of Object.entries(c.armour)) {
-    if (gameData.normalize(name) === target) hits.push({ armour: armourFromDef(name, def) });
+    if (visible(def.optional) && gameData.normalize(name) === target) hits.push({ armour: armourFromDef(name, def) });
   }
   return hits.length === 1 ? hits[0] : null;
 }
@@ -507,13 +511,13 @@ function genericWeaponGroup(text: string): string {
 }
 
 /** Bron z katalogu do wyboru dla wpisu ogolnego (krasnoludzka tylko dla krasnoludow, PG: Krasnoludy s. 55). */
-export function weaponChoices(text: string, race: string): string[] {
+export function weaponChoices(text: string, race: string, visible: OptionalFilter = regularOnly): string[] {
   const group = genericWeaponGroup(text);
   if (!group) return [];
   const dwarf = race === "Krasnolud";
   return Object.entries(gameData.getWeaponsData().melee)
     .filter(([name, w]) => {
-      if (w.group !== group || w.shield || /improwizowana/i.test(name)) return false;
+      if (!visible(w.optional) || w.group !== group || w.shield || /improwizowana/i.test(name)) return false;
       if (/^krasnoludzk/i.test(name)) return dwarf;
       return !/^elfi|hoetha/i.test(name);
     })
@@ -537,7 +541,7 @@ export interface ResolvedKit {
  * Rozklada wyposazenie na bron i pancerz z katalogu, gotowke i przedmioty jako tekst.
  * Do katalogu trafia tylko nazwa pasujaca dokladnie; amunicja zostaje na liscie rzeczy.
  */
-export function resolveKit(items: KitItem[]): ResolvedKit {
+export function resolveKit(items: KitItem[], visible: OptionalFilter = regularOnly): ResolvedKit {
   const out: ResolvedKit = { trappings: [], weapons: [], armour: [], money: emptyMoney() };
   const add = (hit: CatalogHit) => {
     if (hit.weapon) out.weapons.push(hit.weapon);
@@ -552,13 +556,13 @@ export function resolveKit(items: KitItem[]): ResolvedKit {
       out.money = addMoney(out.money, { zk: unit === "z" ? n : 0, s: unit === "s" ? n : 0, p: unit === "b" ? n : 0 });
       continue;
     }
-    const hit = catalogItem(item.weapon || namedHandWeapon(text) || text);
+    const hit = catalogItem(item.weapon || namedHandWeapon(text) || text, visible);
     if (hit) {
       add(hit);
       continue;
     }
     const ammo = AMMO_RE.exec(text);
-    const shooter = ammo ? catalogItem(ammo[1]) : null;
+    const shooter = ammo ? catalogItem(ammo[1], visible) : null;
     if (shooter?.weapon) {
       add(shooter);
       out.trappings.push(`amunicja (${text})`);

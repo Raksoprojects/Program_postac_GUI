@@ -872,6 +872,8 @@ export interface WeaponDef {
   shield?: number;
   source?: string;
   page?: number;
+  /** Tresc opcjonalna ("nacje") - ukryta, dopoki nie wlaczona. */
+  optional?: string;
 }
 
 export interface ArmourDef {
@@ -890,6 +892,8 @@ export interface ArmourDef {
   source?: string;
   page?: number;
   note?: string;
+  /** Tresc opcjonalna ("nacje") - ukryta, dopoki nie wlaczona. */
+  optional?: string;
 }
 
 export interface WeaponsData {

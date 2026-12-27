@@ -257,7 +257,7 @@
   const originTables = $derived(raceName ? careerTables(raceName, origin) : []);
   const careerLevel = $derived(career.name ? startingLevel(career.name) : undefined);
   const careerMoney = $derived(moneyRule(careerLevel));
-  const kitItems = $derived(resolveKit(kit));
+  const kitItems = $derived(resolveKit(kit, (o) => store.optionalVisible(o)));
 
   const resolvedTalent = (raw: string) => gameData.canonicalTalentName(talentSpecs[raw] ?? raw);
   const talentNeedsSpec = (raw: string) => needsSpecialization(parseSpecialization(raw));

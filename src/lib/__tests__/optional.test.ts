@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadTestGameData } from "./loadData";
 import * as gameData from "../gameData";
 import { DataManager } from "../character";
+import { resolveKit, weaponChoices, type KitItem } from "../creationCareer";
 
 /** Tresc opcjonalna (Nacje Ludzkosci), warianty krasnoludzkie i Status domowy. */
 beforeAll(() => loadTestGameData());
@@ -20,6 +21,46 @@ describe("Nacje Ludzkosci sa oznaczone jako opcjonalne", () => {
     expect(gameData.specializationOptional("Wiedza", "Pani Jeziora")).toBe("nacje");
     expect(gameData.specializationOptional("Wiedza", "Teologia")).toBe("");
     expect(gameData.talentOptional("Etykieta (Szlachta)")).toBe("");
+  });
+});
+
+describe("bron i pancerze z Nacji Ludzkosci", () => {
+  const all = () => {
+    const c = gameData.getWeaponsData();
+    return [...Object.entries(c.melee), ...Object.entries(c.ranged), ...Object.entries(c.armour)].filter(([, d]) => d.optional);
+  };
+  const item = (raw: string): KitItem => ({ from: "profesja", raw, options: [raw], option: 0, weapon: "" });
+  const everything = () => true;
+
+  it("sa opcjonalne, maja strone i opisy wszystkich Cech", () => {
+    expect(all()).toHaveLength(93);
+    for (const [name, d] of all()) {
+      expect(d.optional, name).toBe("nacje");
+      expect(d.source, name).toBe("Nacje Ludzkości");
+      expect(d.page, name).toBeGreaterThanOrEqual(52);
+      for (const q of [...d.qualities, ...("flaws" in d ? d.flaws : [])]) expect(gameData.equipmentQualityDescription(q), `${name}: ${q}`).toBeTruthy();
+    }
+  });
+
+  it("wartosci zgodne z tabela, zwykle wpisy o tej samej nazwie zostaja", () => {
+    const c = gameData.getWeaponsData();
+    expect(c.melee["Katana"]).toMatchObject({ group: "Podstawowa", damage: 4, sb: true, reach: "Średnia", qualities: ["Szybka"], price: "3 ZK" });
+    expect(c.melee["Buzdygan dwuręczny"]).toMatchObject({ damage: 6, twoHanded: true, flaws: ["Ciężka"] });
+    expect(c.melee["Bułat"].optional).toBeUndefined();
+    expect(c.melee["Bułat (Nacje)"].qualities).toEqual(["Parująca"]);
+    expect(c.ranged["Dżezail"]).toMatchObject({ damage: 9, sb: false, range: "150", flaws: ["Niebezpieczna", "Przeładowanie 4"] });
+    expect(c.ranged["Wiatrówka"].qualities).toEqual(["Wytłumiona"]);
+    expect(c.armour["Hełm stechzeug"]).toMatchObject({ ap: 4, locations: ["głowa"], penalty: "-30 do Percepcji" });
+    expect(gameData.equipmentQualityDescription("Salwa (Nacje)")).not.toBe(gameData.equipmentQualityDescription("Salwa 2"));
+  });
+
+  it("w tworzeniu postaci tylko po wlaczeniu Nacji", () => {
+    expect(resolveKit([item("Katana")]).trappings).toEqual(["Katana"]);
+    expect(resolveKit([item("Katana")], everything).weapons.map((w) => w.name)).toEqual(["Katana"]);
+    expect(resolveKit([item("Rogaty hełm")]).armour).toEqual([]);
+    expect(resolveKit([item("Rogaty hełm")], everything).armour).toHaveLength(1);
+    expect(weaponChoices("broń ręczna", "Człowiek")).not.toContain("Katana");
+    expect(weaponChoices("broń ręczna", "Człowiek", everything)).toContain("Katana");
   });
 });
 
