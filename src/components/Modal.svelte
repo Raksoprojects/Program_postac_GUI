@@ -1,5 +1,10 @@
+<script lang="ts" module>
+  /** Otwarte okna, ostatnie = wierzchnie (Escape zamyka tylko je). */
+  const openDialogs: symbol[] = [];
+</script>
+
 <script lang="ts">
-  import type { Snippet } from "svelte";
+  import { onMount, type Snippet } from "svelte";
 
   let {
     title,
@@ -13,8 +18,19 @@
     footer?: Snippet;
   } = $props();
 
+  const self = Symbol("dialog");
+  onMount(() => {
+    openDialogs.push(self);
+    return () => {
+      openDialogs.splice(openDialogs.indexOf(self), 1);
+    };
+  });
+
   function onKey(e: KeyboardEvent) {
-    if (e.key === "Escape") onClose();
+    // defaultPrevented: Escape obsluzony wyzej (lista podpowiedzi albo okno nad tym).
+    if (e.key !== "Escape" || e.defaultPrevented || e.repeat || openDialogs.at(-1) !== self) return;
+    e.preventDefault();
+    onClose();
   }
 </script>
 
@@ -27,7 +43,9 @@
     aria-modal="true"
     aria-label={title}
     onclick={(e) => e.stopPropagation()}
-    onkeydown={(e) => e.stopPropagation()}
+    onkeydown={(e) => {
+      if (e.key !== "Escape") e.stopPropagation();
+    }}
     tabindex="-1"
   >
     <header class="dlg-head">

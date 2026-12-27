@@ -43,6 +43,8 @@
       e.preventDefault();
       pick(matches[active]);
     } else if (e.key === "Escape") {
+      // Escape zamyka najpierw liste podpowiedzi, nie cale okno.
+      e.preventDefault();
       open = false;
     }
   }
