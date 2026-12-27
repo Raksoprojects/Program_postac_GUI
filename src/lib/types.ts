@@ -350,6 +350,12 @@ export interface PrayersData {
 }
 
 /** Zaklecie znane przez postac. */
+/** Kara Klatwy Kamienia zapisana przy zakleciu Hashuta (wartosci dodatnie = utrata). */
+export interface SpellCurse {
+  agility: number;
+  movement: number;
+}
+
 export interface SpellEntry {
   name: string;
   lore: string;
@@ -365,6 +371,8 @@ export interface SpellEntry {
   is_new: boolean;
   /** Wlasne zaklecie (spoza bazy). */
   is_custom?: boolean;
+  /** Naniesiona kara Klatwy Kamienia (tylko zaklecia Hashuta). */
+  curse?: SpellCurse;
 }
 
 /** Cud znany przez postac. */
@@ -475,6 +483,8 @@ export interface CharacterModifier {
   wounds?: number;
   fate?: number;
   resilience?: number;
+  /** Naturalne PP na lokacjach ("nogi", "korpus", "ramiona", "głowa"). */
+  locationArmour?: Record<string, number>;
   /** Wylosowana/wybrana lokalizacja na ciele. */
   location?: string;
   /** Rasa ustawiana przez aktywny modyfikator (np. "Wampir (Lahmianin)"). */

@@ -157,6 +157,8 @@ export function modifierEffectLabels(m: CharacterModifier, luckMerged = false): 
     if (m.fate) out.push(`Przeznaczenie ${signed(m.fate)}`);
     if (m.resilience) out.push(`Bohater ${signed(m.resilience)}`);
   }
+  const armour = Object.entries(m.locationArmour ?? {}).map(([loc, n]) => `${loc} ${signed(n)}`);
+  if (armour.length) out.push(`PP: ${armour.join(", ")}`);
   if (m.race) out.push(`Rasa: ${m.race}`);
   return out;
 }
@@ -198,6 +200,8 @@ export function normalizeModifier(raw: Partial<CharacterModifier>, index = 0): C
     const n = int(raw[key]);
     if (n !== undefined) mod[key] = n;
   }
+  const armour = nums(raw.locationArmour);
+  if (Object.keys(armour).length) mod.locationArmour = armour;
   if (raw.location) mod.location = String(raw.location);
   if (raw.race) mod.race = String(raw.race);
   if (raw.prevRace) mod.prevRace = String(raw.prevRace);

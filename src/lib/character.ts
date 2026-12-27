@@ -17,6 +17,7 @@ import {
   sumWoundModifiers
 } from "./modifiers";
 import { adaptLuck, stressLimit } from "./luck";
+import { STONE_CURSE_ID, spellCurse, stoneCurseModifier, wouldTurnToStone } from "./stoneCurse";
 // UWAGA: pdf-lib jest ciezka (~400 kB) i potrzebna tylko przy imporcie/eksporcie
 // PDF, dlatego modul pdfIo ladujemy dynamicznie (import()) wewnatrz metod.
 // Tutaj importujemy wylacznie typy (kasowane przy kompilacji, brak kosztu).
@@ -553,8 +554,45 @@ export class DataManager {
     if (idx < 0) return false;
     const [removed] = this.modifiers.splice(idx, 1);
     if (removed.active) this.applyModifierStats(removed, -1);
+    // Klatwa usunieta recznie: zaklecia traca zapis kary, wiec nie wroci sama.
+    if (id === STONE_CURSE_ID) for (const s of Object.values(this.spells)) delete s.curse;
     this.afterModifiersChanged();
     return true;
+  }
+
+  // ----- Klatwa Kamienia (zaklecia Hashuta) ------------------------------
+
+  /** Zwinnosc bez obciecia do 0 (z modyfikatorami). */
+  rawAgility(): number {
+    const a = this.attributes.Zw;
+    if (!a) return 0;
+    return a.initial + a.advanced + (this.characteristicBonuses.Zw ?? 0) + (this.modifierBonuses.Zw ?? 0);
+  }
+
+  /**
+   * Nanosi kare Klatwy za wskazane zaklecia (bez zapisanej kary), w podanej kolejnosci.
+   * Zaklecie, ktore obnizyloby Szybkosc ponizej 0, zostaje bez kary (widoczne w Magii).
+   */
+  applyStoneCurse(names: string[]): void {
+    for (const name of names) {
+      const entry = this.spells[name];
+      if (!entry || entry.curse) continue;
+      if (wouldTurnToStone(entry.lore, this.rawAgility(), this.stats.movement)) continue;
+      const curse = spellCurse(entry.lore, this.rawAgility());
+      if (!curse) continue;
+      entry.curse = curse;
+      this.syncStoneCurse();
+    }
+  }
+
+  /** Dopasowuje modyfikator Klatwy do kar zapisanych przy zakleciach. */
+  syncStoneCurse(): void {
+    const prev = this.modifiers.find((m) => m.id === STONE_CURSE_ID);
+    const agility = this.rawAgility() - (prev?.active ? prev.characteristics.Zw ?? 0 : 0);
+    const next = stoneCurseModifier(Object.values(this.spells), agility, prev);
+    if (next && prev) this.updateModifier(STONE_CURSE_ID, next);
+    else if (next) this.addModifier(next);
+    else if (prev) this.removeModifier(STONE_CURSE_ID);
   }
 
   /** Wlacza/wylacza modyfikator bez usuwania go z postaci. */
@@ -1173,7 +1211,7 @@ export class DataManager {
   pdfEquipment(): Pick<PdfWritePayload, "weapons" | "armour" | "armourPoints" | "shield" | "encWeapons" | "encArmour"> {
     const sb = gameData.attributeBonus(this.attributes.S?.current ?? 0);
     const tb = gameData.attributeBonus(this.attributes.Wt?.current ?? 0);
-    const ap = armourPoints(this.armour);
+    const ap = armourPoints(this.armour, this.modifiers);
     return {
       weapons: this.weapons.map((w) => ({
         name: w.name,

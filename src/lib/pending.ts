@@ -373,6 +373,7 @@ export class PendingEngine {
     (kind === "spell" ? this.pending.new_spells : this.pending.new_miracles).add(entry.name);
     this.dm.experience.available -= entry.cost;
     this.spentDelta += entry.cost;
+    if (kind === "spell") this.dm.applyStoneCurse([entry.name]);
     return { ok: true, amount: entry.cost };
   }
 
@@ -385,6 +386,7 @@ export class PendingEngine {
     (kind === "spell" ? this.pending.new_spells : this.pending.new_miracles).delete(name);
     this.dm.experience.available += entry.cost;
     this.spentDelta -= entry.cost;
+    if (kind === "spell" && "curse" in entry) this.dm.syncStoneCurse();
     return { ok: true, amount: entry.cost };
   }
 
@@ -578,7 +580,9 @@ export class PendingEngine {
     for (const name of this.pending.new_talents) {
       delete this.dm.talents[name];
     }
+    const cursed = [...this.pending.new_spells].some((name) => this.dm.spells[name]?.curse);
     for (const name of this.pending.new_spells) delete this.dm.spells[name];
+    if (cursed) this.dm.syncStoneCurse();
     for (const name of this.pending.new_miracles) delete this.dm.miracles[name];
     // Awanse profesji: przywrocenie kariery sprzed pierwszego awansu.
     const snap = this.pending.career_snapshot;

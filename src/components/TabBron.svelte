@@ -25,7 +25,7 @@
   let weapons = $derived(store.weapons);
   let armour = $derived(store.armour);
   let st = $derived(store.strengthToughness);
-  let ap = $derived(armourPoints(armour));
+  let ap = $derived(armourPoints(armour, store.modifiers));
   let shield = $derived(shieldValue(weapons));
 
   const describe = (q: string) => gameData.equipmentQualityDescription(q);
@@ -248,7 +248,7 @@
     {/if}
     <div class="locs">
       {#each LOCATIONS as l (l.key)}
-        <div class="loc" title="PP pancerza / PP + Bonus z Wytrzymałości">
+        <div class="loc" title="PP pancerza i modyfikatorów / PP + Bonus z Wytrzymałości">
           <span class="text-dim small">{l.label}</span>
           <b>{ap[l.key]}</b><span class="text-dim small">/ {ap[l.key] + st.tb}</span>
         </div>

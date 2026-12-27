@@ -6,7 +6,7 @@
 
 import * as gameData from "./gameData";
 import type { PdfRawArmour, PdfRawWeapon } from "./pdfIo";
-import type { ArmourDef, CharArmour, CharWeapon, WeaponDef } from "./types";
+import type { ArmourDef, CharArmour, CharWeapon, CharacterModifier, WeaponDef } from "./types";
 
 /** Lokacje karty w kolejnosci (klucz -> etykieta). */
 export const LOCATIONS = [
@@ -278,13 +278,19 @@ export function weaponTestFor(
   return { skill, value: 0, trained: false, canUse: false, note: `Bez umiejętności ${skill} nie można strzelać z tej broni.` };
 }
 
-/** Laczne PP pancerza (zalozonego) na kazdej lokacji. */
-export function armourPoints(armour: CharArmour[]): Record<LocationKey, number> {
+/** Laczne PP na kazdej lokacji: zalozony pancerz i naturalne PP z aktywnych modyfikatorow. */
+export function armourPoints(armour: CharArmour[], modifiers: CharacterModifier[] = []): Record<LocationKey, number> {
   const out = Object.fromEntries(LOCATIONS.map((l) => [l.key, 0])) as Record<LocationKey, number>;
   for (const a of armour) {
     if (!a.worn) continue;
     for (const loc of a.locations) {
       for (const k of LOCATION_MAP[loc.toLowerCase()] ?? []) out[k] += a.ap;
+    }
+  }
+  for (const m of modifiers) {
+    if (!m.active) continue;
+    for (const [loc, n] of Object.entries(m.locationArmour ?? {})) {
+      for (const k of LOCATION_MAP[loc.toLowerCase()] ?? []) out[k] += n;
     }
   }
   return out;

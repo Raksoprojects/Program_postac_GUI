@@ -47,6 +47,7 @@ import {
   spellCost,
   type MagicProfile
 } from "./magic";
+import { STONE_CURSE_ID, isCursedLore, wouldTurnToStone } from "./stoneCurse";
 import type {
   AttributeEntry,
   CharacterModifier,
@@ -1148,7 +1149,32 @@ class CharacterStore {
     const note = this.magicFree ? "za darmo (decyzja MG)" : c.note;
     if (known) return { allowed: false, reason: "Już znane.", cost, note, known };
     if (!av.allowed && !this.magicGmApproved) return { ...av, cost, note, known };
+    if (wouldTurnToStone(def.lore, this.dm.rawAgility(), this.dm.stats.movement)) {
+      // Szybkosc 0 bez strat z Klatwy = nie wpisana (nowa postac bez rasy).
+      const reason = this.stoneCurse().modifier?.movement
+        ? "Klątwa Kamienia: Szybkość spadłaby poniżej 0 i postać zamieniłaby się w posąg."
+        : "Klątwa Kamienia obniża teraz Szybkość, a postać ma 0. Wpisz najpierw Szybkość w zakładce Cechy.";
+      return { allowed: false, reason, cost, note, known };
+    }
     return { allowed: true, reason: av.allowed ? undefined : `Zgoda MG: ${av.reason}`, cost, note, known };
+  }
+
+  /** Klatwa Kamienia: aktywny modyfikator i znane zaklecia Hashuta bez naniesionej kary. */
+  stoneCurse(): { modifier: CharacterModifier | undefined; missing: string[] } {
+    void this.tick;
+    return {
+      modifier: this.dm.modifiers.find((m) => m.id === STONE_CURSE_ID),
+      missing: Object.values(this.dm.spells).filter((s) => isCursedLore(s.lore) && !s.curse).map((s) => s.name)
+    };
+  }
+
+  /** Nanosi zalegle kary Klatwy Kamienia (postac sprzed automatu). */
+  applyMissingStoneCurse(): void {
+    const { missing } = this.stoneCurse();
+    if (!missing.length) return;
+    this.dm.applyStoneCurse(missing);
+    this.addHistory("Naniesiono Klątwę Kamienia", missing.join(", "));
+    this.touch();
   }
 
   /** Dostepnosc i koszt cudu. */
@@ -1200,7 +1226,10 @@ class CharacterStore {
     const entry = store[name];
     if (!entry) return;
     if (entry.is_new) this.engine.unlearn(kind, name);
-    else delete store[name];
+    else {
+      delete store[name];
+      if ("curse" in entry) this.dm.syncStoneCurse();
+    }
     this.addHistory(kind === "spell" ? "Usunięto zaklęcie" : "Usunięto cud", name);
     this.touch();
   }

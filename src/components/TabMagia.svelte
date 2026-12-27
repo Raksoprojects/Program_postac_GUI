@@ -2,6 +2,7 @@
   import { store } from "../lib/store.svelte";
   import * as gameData from "../lib/gameData";
   import { casterKind } from "../lib/magic";
+  import { modifierEffectLabels } from "../lib/modifiers";
   import type { PrayerDef, SpellDef } from "../lib/types";
   import ConditionNote from "./ConditionNote.svelte";
   import Modal from "./Modal.svelte";
@@ -17,6 +18,7 @@
   let spells = $derived(store.spellRows());
   let miracles = $derived(store.miracleRows());
   let blessings = $derived(store.blessings());
+  let curse = $derived(store.stoneCurse());
 
   // Sekcja: zaklecia albo modlitwy (domyslnie wg talentow postaci).
   let section = $state<"spells" | "prayers" | null>(null);
@@ -148,6 +150,15 @@
     {/if}
     {#if kind.spells && profile.invokes.length}
       <p class="val-warning small">Uwaga: postać ma jednocześnie magię i Inwokację — według zasad to się wyklucza.</p>
+    {/if}
+    {#if curse.modifier}
+      <p class="small"><b>Klątwa Kamienia</b>{curse.modifier.active ? "" : " (wyłączona)"}: {modifierEffectLabels(curse.modifier).join(" · ")}</p>
+    {/if}
+    {#if curse.missing.length}
+      <p class="val-warning small">
+        Zaklęcia Hashuta bez naniesionej Klątwy Kamienia: {curse.missing.join(", ")}. Jeśli kary są już wpisane ręcznie w cechach, nie nanoś ich drugi raz.
+        <button class="btn-sm" onclick={() => store.applyMissingStoneCurse()}>Nanieś kary</button>
+      </p>
     {/if}
     <div class="row1">
       <div class="seg" role="tablist">
